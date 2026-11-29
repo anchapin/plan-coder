@@ -39,7 +39,7 @@ class _FakeCargoPathMixin:
 
 
 class ClassifierTests(unittest.TestCase):
-    HEAVY = [
+    HEAVY = (
         "cargo check",
         "cargo check --message-format=json",
         "cargo test -q",
@@ -57,8 +57,8 @@ class ClassifierTests(unittest.TestCase):
         "env cargo check",
         "cargo fetch && cargo check",
         "cargo check\ncargo test -q",
-    ]
-    LIGHT = [
+    )
+    LIGHT = (
         "cargo fetch",
         "cargo fmt",
         "cargo fmt --check && cargo metadata",
@@ -72,7 +72,7 @@ class ClassifierTests(unittest.TestCase):
         "mycargo test",
         "ls && echo done",
         "",
-    ]
+    )
 
     def test_heavy_commands(self):
         for cmd in self.HEAVY:
