@@ -52,6 +52,14 @@
       "scrub_env": true,
       "allow_paths": []
     },
+    "cargo_semaphore": {
+      "_about": "Cargo semaphore spike (plan-coder #197, Phase 1): in Worker._exec, a command whose shell segments invoke cargo with a heavy subcommand (check, test, build, clippy, run, bench) first waits for one of max_concurrent flock slot files, held only for the duration of the subprocess run. The OS releases the lock if the holder dies, so there is no stale-lock state. Waiting happens before the subprocess starts and never eats the command timeout; past wait_timeout_seconds the command runs anyway (fail open, a broken semaphore never deadlocks a worker). Cargo-class only, because Phase 0 showed a blanket throttle would cost light repos throughput (7 concurrent pytest suites beat a cap-2 queue in total wall time) while 3 concurrent cold cargo checks timed out with zero completions. Ships disabled; enabling is a separate operator decision. slot_dir defaults to <state.dir>/cargo-semaphore, then ~/.local/state/plan-coder/cargo-semaphore.",
+      "enabled": false,
+      "max_concurrent": 2,
+      "wait_timeout_seconds": 3600,
+      "slot_dir": ""
+    },
+
     "failover": {
       "enabled": false,
       "failure_threshold": 2,
