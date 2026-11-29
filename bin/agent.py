@@ -30,6 +30,11 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
+try:
+    import fcntl
+except ImportError:  # non-POSIX: the cargo semaphore fails open without it
+    fcntl = None  # type: ignore[assignment]
+
 from codemap import (
     CODE_QUERY_TOOL,
     CodeMap,
@@ -960,11 +965,172 @@ def exec_guard_env(env: dict, cfg: dict | None = None) -> tuple[dict, list[str]]
     return kept, dropped
 
 
+# --- cargo semaphore (issue #197, Phase 1) ----------------------------------
+# Phase 0 measured why this exists: one cold fluxion `cargo check` solo took
+# 588.4s, and 3 concurrent cold checks all timed out at 1500s with zero
+# completions (RAM down to 135 MB free). Cargo already parallelises across
+# every visible core, so N workers running cargo at once is nested
+# oversubscription. The same census showed the opposite for light commands
+# (7 concurrent plan-coder pytest suites finished faster in total than a
+# cap-2 queue would), so this throttle is CARGO-CLASS ONLY: a command is
+# throttled only when one of its shell segments invokes cargo with a heavy
+# subcommand. Policy lives in deployment config workers.cargo_semaphore;
+# ships disabled, and disabled means _exec behaves exactly as before.
+#
+# The semaphore is a set of slot files, one per concurrent slot, held with
+# flock for exactly the duration of the subprocess run. There is no
+# stale-lock cleanup to get wrong: the OS releases an flock when the
+# holding process dies, however it dies, so a killed worker's slot frees
+# itself. Everything fails open: a broken slot dir, a missing flock, or a
+# wait longer than the configured cap all run the command unthrottled,
+# because a broken semaphore must never deadlock a worker (the same rule
+# as worktree_slots: a broken slot never blocks a dispatch).
+
+CARGO_HEAVY_SUBCOMMANDS = ("check", "test", "build", "clippy", "run", "bench")
+_CARGO_SEGMENT_SPLIT = re.compile(r"&&|\|\||[;|&\n]")
+
+
+def is_heavy_cargo_command(command: str) -> bool:
+    """Does any shell segment invoke cargo with a heavy subcommand?
+
+    Conservative by design: false negatives are acceptable (a missed
+    throttle only loses the optimisation), false positives on light
+    commands are not (they would throttle work Phase 0 showed should run
+    wide). So the cargo invocation must be the segment's command (after
+    env assignments), light subcommands (fetch, fmt, metadata, ...) never
+    count, and a cargo mention as another command's argument does not
+    count either.
+    """
+    if not command or "cargo" not in command:
+        return False
+    for segment in _CARGO_SEGMENT_SPLIT.split(command):
+        tokens = _exec_guard_tokens(segment)
+        i = 0
+        # Skip leading VAR=value assignments and `env` wrappers.
+        while i < len(tokens) and (
+                "=" in tokens[i] and not tokens[i].startswith("-")
+                or tokens[i] == "env"):
+            i += 1
+        if i >= len(tokens):
+            continue
+        if os.path.basename(tokens[i]) != "cargo":
+            continue
+        for tok in tokens[i + 1:]:
+            if tok.startswith("+"):
+                continue  # toolchain selector, e.g. cargo +nightly check
+            if tok.startswith("-"):
+                continue  # a global flag before the subcommand
+            if tok in CARGO_HEAVY_SUBCOMMANDS:
+                return True
+            break  # first bare word is the subcommand, and it is light
+    return False
+
+
+def _cargo_semaphore_cfg(cfg: dict | None) -> dict:
+    return cfg if isinstance(cfg, dict) else {}
+
+
+def cargo_semaphore_slot_dir(cfg: dict | None = None) -> str:
+    cfg = _cargo_semaphore_cfg(cfg)
+    if cfg.get("slot_dir"):
+        return os.path.expanduser(str(cfg["slot_dir"]))
+    state_dir = _cfg("state", "dir", default=None)
+    if state_dir:
+        return os.path.join(os.path.expanduser(str(state_dir)),
+                            "cargo-semaphore")
+    return os.path.expanduser("~/.local/state/plan-coder/cargo-semaphore")
+
+
+class CargoSlot:
+    """One acquired semaphore slot (or a fail-open non-acquisition)."""
+
+    def __init__(self):
+        self.acquired = False
+        self.gave_up = False
+        self.wait_seconds = 0.0
+        self._fh = None
+
+    def release(self):
+        fh, self._fh = self._fh, None
+        if fh is not None:
+            try:
+                fcntl.flock(fh, fcntl.LOCK_UN)
+            except OSError:
+                pass
+            try:
+                fh.close()
+            except OSError:
+                pass
+        self.acquired = False
+
+
+def acquire_cargo_slot(cfg: dict | None,
+                       poll_seconds: float = 0.25) -> CargoSlot:
+    """Wait for a free cargo slot. Never raises; fails open.
+
+    Returns a CargoSlot: acquired=True when a slot is held (release it
+    when the command finishes), gave_up=True when the wait cap passed
+    and the caller should run unthrottled.
+    """
+    slot = CargoSlot()
+    cfg = _cargo_semaphore_cfg(cfg)
+    if fcntl is None or not cfg.get("enabled"):
+        slot.gave_up = True
+        return slot
+    try:
+        max_concurrent = int(cfg.get("max_concurrent", 2) or 2)
+    except (TypeError, ValueError):
+        max_concurrent = 2
+    max_concurrent = max(1, max_concurrent)
+    try:
+        wait_cap = float(cfg.get("wait_timeout_seconds", 3600) or 3600)
+    except (TypeError, ValueError):
+        wait_cap = 3600.0
+    slot_dir = cargo_semaphore_slot_dir(cfg)
+    try:
+        os.makedirs(slot_dir, exist_ok=True)
+        handles = [open(os.path.join(slot_dir, f"slot-{i}.lock"), "a+")
+                   for i in range(max_concurrent)]
+    except OSError:
+        slot.gave_up = True  # broken slot dir: fail open
+        return slot
+    start = time.monotonic()
+    deadline = start + max(0.0, wait_cap)
+    try:
+        while True:
+            for fh in handles:
+                try:
+                    fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except OSError:
+                    continue
+                slot._fh = fh
+                handles.remove(fh)
+                slot.acquired = True
+                slot.wait_seconds = time.monotonic() - start
+                return slot
+            if time.monotonic() >= deadline:
+                slot.gave_up = True
+                slot.wait_seconds = time.monotonic() - start
+                return slot
+            time.sleep(poll_seconds)
+    except Exception:  # noqa: BLE001 - any semaphore fault fails open
+        slot.gave_up = True
+        slot.wait_seconds = time.monotonic() - start
+        return slot
+    finally:
+        for fh in handles:
+            try:
+                fh.close()
+            except OSError:
+                pass
+
+
 class Worker:
     def __init__(self, workdir: str, exec_timeout: int,
                  ctx_store: ContextStore | None = None,
                  codemap: CodeMap | None = None,
-                 exec_guard: dict | None = None):
+                 exec_guard: dict | None = None,
+                 cargo_semaphore: dict | None = None):
         self.workdir = os.path.realpath(workdir)
         self.exec_timeout = exec_timeout
         self.files_changed: list[str] = []
@@ -981,6 +1147,16 @@ class Worker:
         # pre-guard behaviour; see the exec-guard section comment for
         # exactly what the guard does and does not block.
         self.exec_guard = exec_guard if isinstance(exec_guard, dict) else {}
+        # Cargo semaphore (issue #197): the deployment config's
+        # workers.cargo_semaphore section. Absent or disabled means no
+        # throttling, exactly the pre-#197 behaviour. Wait totals are
+        # kept on the worker so they are visible to anything that later
+        # inspects the run; the per-command wait is also noted in the
+        # command's own result, after the exit line.
+        self.cargo_semaphore = (cargo_semaphore
+                                if isinstance(cargo_semaphore, dict) else {})
+        self.cargo_semaphore_wait_seconds = 0.0
+        self.cargo_semaphore_waits = 0
 
     def _safe(self, path: str) -> str:
         full = os.path.realpath(os.path.join(self.workdir, path))
@@ -1062,22 +1238,48 @@ class Worker:
         # Exec guard, Part A: drop credential-shaped variables from the
         # environment the command inherits.
         env, scrubbed = exec_guard_env(env, self.exec_guard)
+        # Cargo semaphore (issue #197): heavy cargo commands wait for a
+        # slot BEFORE the subprocess starts, so the wait never eats the
+        # command's own timeout. Disabled, a light command, or any
+        # semaphore fault leaves this path exactly as it was.
+        heavy_cargo = is_heavy_cargo_command(command)
+        slot = None
+        sem_note = ""
+        if heavy_cargo:
+            if self.cargo_semaphore.get("enabled"):
+                slot = acquire_cargo_slot(self.cargo_semaphore)
+                self.cargo_semaphore_wait_seconds += slot.wait_seconds
+                if slot.acquired and slot.wait_seconds >= 0.1:
+                    self.cargo_semaphore_waits += 1
+                    sem_note = (f"\n[cargo-semaphore] waited "
+                                f"{slot.wait_seconds:.1f}s for a cargo slot")
+                elif slot.gave_up and slot.wait_seconds >= 0.1:
+                    sem_note = (f"\n[cargo-semaphore] wait cap exceeded "
+                                f"after {slot.wait_seconds:.1f}s; ran "
+                                f"without a slot (fail open)")
         try:
             proc = subprocess.Popen(
                 command, shell=True, cwd=self.workdir, stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE, text=True, env=env, start_new_session=True)
-            stdout, stderr = proc.communicate(timeout=timeout)
-        except subprocess.TimeoutExpired:
-            return f"TIMEOUT after {timeout}s: {command}\n[exec] {_kill_process_group(proc)}"
+            try:
+                stdout, stderr = proc.communicate(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                return (f"TIMEOUT after {timeout}s: {command}\n"
+                        f"[exec] {_kill_process_group(proc)}{sem_note}")
+        finally:
+            # The slot is held for exactly the subprocess run: by here
+            # the process has finished or been killed, so release.
+            if slot is not None:
+                slot.release()
         out = (stdout or "") + (stderr or "")
         if scrubbed:
             out = (f"[exec-guard] scrubbed environment variables: "
                    f"{', '.join(scrubbed)}\n" + out)
         if self.ctx_store is not None:
-            return self._exec_stored(proc.returncode, out)
+            return self._exec_stored(proc.returncode, out) + sem_note
         if len(out) > 8000:
             out = out[:8000] + "\n...[truncated]"
-        return f"exit={proc.returncode}\n{out.strip()}"
+        return f"exit={proc.returncode}\n{out.strip()}{sem_note}"
 
     def _exec_stored(self, returncode: int, out: str) -> str:
         """Context Mode exec: the raw output goes to the store, the context
@@ -1559,6 +1761,8 @@ def main() -> int:
           "code_map": codemap is not None,
           "exec_guard": bool(_cfg("workers", "exec_guard", "enabled",
                                   default=False)),
+          "cargo_semaphore": bool(_cfg("workers", "cargo_semaphore",
+                                       "enabled", default=False)),
           "ctx_store_dir": ctx_store_dir or None})
 
     with open(args.brief, encoding="utf-8") as fh:
@@ -1566,7 +1770,9 @@ def main() -> int:
 
     worker = Worker(workdir, args.exec_timeout, ctx_store=ctx_store,
                     codemap=codemap,
-                    exec_guard=_cfg("workers", "exec_guard", default=None))
+                    exec_guard=_cfg("workers", "exec_guard", default=None),
+                    cargo_semaphore=_cfg("workers", "cargo_semaphore",
+                                         default=None))
     # Context Mode: the retrieval tool is advertised only when the mode is
     # on, so an off run is byte-for-byte the pre-#52 tool set.  The code
     # map tool follows the same rule: it is advertised only when the gate

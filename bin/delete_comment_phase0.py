@@ -261,11 +261,11 @@ def census(repo_root: str = REPO_ROOT, pattern: str = DEFAULT_GLOB) -> list:
 # ledger records which path classified each block (``method``).
 CLASSIFICATION_TABLE = {
     "bin/agent.py":
-        "77:K 103:D 133:K 140:K 143:K 301:K 316:D 320:D 323:K 328:D 378:K 568:K 578:D "
-        "588:K 626:K 732:D 762:K 798:K 813:K 823:K 869:D 940:D 972:T 976:T 979:K 1017:K "
-        "1055:D 1062:K 1097:D 1166:D 1188:D 1204:D 1229:D 1239:D 1259:D 1370:T 1381:D "
-        "1387:D 1456:K 1477:K 1495:T 1509:K 1528:K 1541:K 1570:K 1577:T 1597:D 1666:K "
-        "1679:T 1692:T 1726:K ",
+        "82:K 108:D 138:K 145:K 148:K 306:K 321:D 325:D 328:K 333:D 383:K 573:K "
+        "583:D 593:K 631:K 737:D 767:K 803:K 818:K 828:K 874:D 945:D 968:D 1009:T "
+        "1138:T 1142:T 1145:K 1150:K 1193:K 1231:D 1238:K 1241:D 1270:K 1299:D 1368:D 1390:D "
+        "1406:D 1431:D 1441:D 1461:D 1572:T 1583:D 1589:D 1658:K 1679:K 1697:T 1711:K 1730:K "
+        "1743:K 1776:K 1783:T 1803:D 1872:K 1885:T 1898:T 1932:K ",
     "bin/ast_grep_phase0_scan.py": "52:K 76:T 97:T 115:D 133:K",
     "bin/attention.py": "92:T 151:T 209:T 305:K 314:T 415:T",
     "bin/codemap.py":
