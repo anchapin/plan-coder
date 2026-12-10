@@ -1,0 +1,16 @@
+---
+module: taskman
+func_id: show-task
+---
+
+***conformance tests***
+
+# show-six-lines
+"show <identifier>" prints exactly six lines, in this order: "id: <identifier>", "title: <title>", "notes: <notes>", "priority: <priority>", "due: <due date or ->", "status: <open or done>".
+# show-rejects-unknown
+Showing an unknown identifier prints an error message to standard error and exits with status code 1.
+
+***acceptance tests***
+
+# show-all-fields
+Adding a task with notes "Call the client", priority high, and due date 2026-03-01, then running "show 1", prints all six lines with those values and status open.

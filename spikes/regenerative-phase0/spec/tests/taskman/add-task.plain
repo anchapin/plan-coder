@@ -1,0 +1,18 @@
+---
+module: taskman
+func_id: add-task
+---
+
+***conformance tests***
+
+# add-prints-confirmation
+Adding a :Task: prints "Added task <identifier>: <title>" and exits with status code 0.
+# add-rejects-invalid-input
+Adding a :Task: with an empty title, an unknown priority, or a malformed due date prints an error to standard error, exits with status code 1, and stores nothing.
+
+***acceptance tests***
+
+# sequential-identifiers
+Adding a :Task: titled "Write report" and then adding a second :Task: titled "Book flight" assigns identifiers 1 and 2 in that order.
+# invalid-adds-store-nothing
+Adding a :Task: with an empty title fails with status code 1, and a subsequent list shows no tasks; adding a :Task: with the malformed due date "2026-13-40" also fails with status code 1.

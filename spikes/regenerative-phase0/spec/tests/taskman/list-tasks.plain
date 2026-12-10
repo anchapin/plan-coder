@@ -1,0 +1,13 @@
+---
+module: taskman
+func_id: list-tasks
+---
+
+***conformance tests***
+
+# list-line-format
+Each displayed :Task: occupies one line in the form "<identifier>. [<status>] <title> | priority=<priority> | due=<due date or ->", ordered by identifier ascending.
+# empty-store-list
+When the store is empty, "list" prints nothing and exits with status code 0.
+
+***acceptance tests***

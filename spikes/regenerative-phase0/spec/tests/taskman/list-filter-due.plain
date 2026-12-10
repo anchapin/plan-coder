@@ -1,0 +1,18 @@
+---
+module: taskman
+func_id: list-filter-due
+---
+
+***conformance tests***
+
+# due-before-filter
+"list --due-before DATE" displays only entries whose due date is on or before DATE; entries without a due date are excluded.
+# overdue-filter
+"list --overdue" displays only uncompleted entries whose due date is before the current date.
+
+***acceptance tests***
+
+# due-before-window
+Adding tasks due 2026-01-01, due 2026-12-31, and with no due date, then running "list --due-before 2026-06-01", displays only the task due 2026-01-01.
+# overdue-membership
+An uncompleted task due 2000-01-01 is displayed by "list --overdue", while a completed task due 2000-01-01 and an uncompleted task due 2999-01-01 are not.

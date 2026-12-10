@@ -1,0 +1,14 @@
+---
+module: taskman
+func_id: list-filter-priority
+---
+
+***conformance tests***
+
+# priority-filter
+"list --priority P" displays only entries whose priority is P.
+
+***acceptance tests***
+
+# high-priority-only
+Adding one low priority task and one high priority task and running "list --priority high" displays only the high priority task.

@@ -1,0 +1,16 @@
+---
+module: taskman
+func_id: complete-task
+---
+
+***conformance tests***
+
+# done-prints-confirmation
+Completing a :Task: prints "Completed task <identifier>: <title>", marks it completed, and exits with status code 0.
+# done-rejects-unknown-or-done
+Completing an unknown identifier, or a :Task: that is already completed, prints an error to standard error, exits with status code 1, and changes nothing.
+
+***acceptance tests***
+
+# complete-then-list-done
+Adding a task, completing it, and running "list --status done" displays it; completing it a second time fails with status code 1.

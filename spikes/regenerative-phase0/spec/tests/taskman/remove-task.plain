@@ -1,0 +1,16 @@
+---
+module: taskman
+func_id: remove-task
+---
+
+***conformance tests***
+
+# remove-prints-confirmation
+Removing a :Task: prints "Removed task <identifier>: <title>", deletes it, and exits with status code 0.
+# remove-rejects-unknown
+Removing an unknown identifier prints an error to standard error, exits with status code 1, and changes nothing.
+
+***acceptance tests***
+
+# remove-then-list
+Adding two tasks, removing the first, and running "list" displays only the second task; removing the first identifier again fails with status code 1.
