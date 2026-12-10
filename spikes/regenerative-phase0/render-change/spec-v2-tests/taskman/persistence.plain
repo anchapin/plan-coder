@@ -1,0 +1,14 @@
+---
+module: taskman
+func_id: persistence
+---
+
+***conformance tests***
+
+# changes-survive-exit
+Every :Task: added, changed, or removed is persisted in the :TaskStore: before the invocation exits, and a later invocation sees the same identifiers and field values.
+
+***acceptance tests***
+
+# fields-survive-round-trip
+Adding a :Task: with notes, a high priority, and a due date in one invocation and then showing it in a separate later invocation displays the same notes, priority, and due date that were given at creation.

@@ -1,0 +1,4 @@
+- :ConformanceTests: use the pytest framework.
+- :ConformanceTests: are run with the command "python3 -m pytest" against the tests folder.
+- :ConformanceTests: must not access the network.
+- :ConformanceTests: invoke :TaskManagerApp: through its command-line interface in a temporary working directory, so a real tasks.json is never touched.

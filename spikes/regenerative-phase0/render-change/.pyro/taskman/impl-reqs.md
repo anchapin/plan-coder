@@ -1,0 +1,4 @@
+- :Implementation: is written in Python 3.12 using only the standard library, with no third-party dependencies.
+- :TaskManagerApp: has its entry point in a file named taskman.py, invoked as "python3 taskman.py <command> [arguments]".
+- :TaskStore: is created as an empty store on first use when tasks.json does not exist.
+- :UnitTests: use the pytest framework and are run with the command "python3 -m pytest" from the code folder.

@@ -1,0 +1,16 @@
+---
+module: taskman
+func_id: reopen-task
+---
+
+***conformance tests***
+
+# reopen-prints-confirmation
+Reopening a :Task: prints "Reopened task <identifier>: <title>", marks it uncompleted, and exits with status code 0.
+# reopen-rejects-unknown-or-open
+Reopening an unknown identifier, or a :Task: that is not completed, prints an error to standard error, exits with status code 1, and changes nothing.
+
+***acceptance tests***
+
+# reopen-restores-open
+Adding a task, completing it, reopening it, and running "list --status open" displays it as open.

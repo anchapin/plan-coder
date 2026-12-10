@@ -1,0 +1,14 @@
+---
+module: taskman
+func_id: list-filter-status
+---
+
+***conformance tests***
+
+# status-filter
+"list --status open" displays only uncompleted entries, "list --status done" displays only completed entries, and "list --status all" displays every entry.
+
+***acceptance tests***
+
+# open-and-done-split
+Adding two tasks, completing the first, and running "list --status open" displays only the second task, while "list --status done" displays only the first.

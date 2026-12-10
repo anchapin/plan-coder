@@ -1,0 +1,17 @@
+---
+module: taskman
+func_id: entry-point
+---
+
+***conformance tests***
+
+# no-arguments-usage
+Running :TaskManagerApp: with no arguments prints a usage message listing every command.
+  - The usage message goes to standard error.
+  - :TaskManagerApp: exits with status code 2.
+# unknown-command-usage
+Running :TaskManagerApp: with an unknown command prints the usage message.
+  - The usage message goes to standard error.
+  - :TaskManagerApp: exits with status code 2.
+
+***acceptance tests***
