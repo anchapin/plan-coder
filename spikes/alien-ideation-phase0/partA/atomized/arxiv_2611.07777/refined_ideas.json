@@ -1,0 +1,64 @@
+{
+ "ratings": [
+  {
+   "idea": "A second-order resistance-capacitance thermal model can represent a building zone using two states: indoor-air temperature and wall temperature. Heat exchange between these thermal masses captures thermal inertia, while outdoor temperature, occupancy, and solar irradiance enter as forecast disturbances and HVAC power is the control input. Forward-Euler discretization converts the continuous dynamics into a linear state-space model suitable for repeated online optimization.",
+   "rationale": "The idea is self-contained and clearly identifies the two thermal states, their physical interaction, the external disturbances, the control input, and the discretization mechanism. It explains why the resulting model is useful for repeated online optimization and would be understandable to researchers in control, energy systems, or building automation.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Economic model predictive control can unify multiple HVAC objectives in one convex quadratic program: tracking a desired indoor temperature, penalizing excessive control effort, and minimizing the time-varying electricity cost of heating or cooling. The program also enforces predicted thermal dynamics, indoor-temperature comfort bounds, and actuator limits. Positive-definite tracking and control weights make the objective strictly convex, so a feasible problem has a unique minimizer.",
+   "rationale": "This is a complete and transferable formulation of economic model predictive control. It explains the mechanism by which comfort, control effort, and electricity costs are combined, identifies the enforced constraints, and correctly states the uniqueness implication of a strictly convex objective over a convex feasible set.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Stacked model-predictive-control formulations convert a horizon of predicted states and controls into a single quadratic-program decision vector. The quadratic objective matrix and constraint matrices remain fixed, while the linear term changes with the current state, disturbance forecasts, and electricity-price forecasts. This structure creates a sequence of related optimization problems in which information from one solution can potentially warm-start the next.",
+   "rationale": "The idea clearly explains what stacking does, which parts of the resulting quadratic program are fixed, and which quantities vary between online solves. Its connection to warm-starting is operationally meaningful and transfers directly to other linear model predictive control applications.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Thermal inertia creates a timing conflict in building control: the building's response to heating or cooling unfolds slowly, but embedded controllers may have limited time to compute the command needed for the current sampling interval. Treating HVAC control as an online optimization problem addresses this conflict by using a limited number of fast optimization iterations and applying the first available control action rather than waiting for full convergence.",
+   "rationale": "The timing conflict and its relevance to embedded HVAC control are understandable, but the proposed resolution is stated somewhat procedurally. It does not explain that the early control action is generally an approximate solution to the receding-horizon problem, nor does it identify safeguards such as warm starts, feasible projections, or fallback controls needed when only a few iterations can be completed.",
+   "quality": "medium",
+   "revised_idea": "Thermal inertia makes building response slow even when an embedded controller has little time to solve an optimization problem, creating a conflict between model fidelity and real-time computation. A receding-horizon controller can mitigate this conflict by warm-starting from the previous solution, running a bounded number of iterations, and applying a feasible approximate first action rather than waiting for full convergence."
+  },
+  {
+   "idea": "Projected gradient descent can solve a convex quadratic program over an intersection of affine dynamics constraints and box constraints by alternating between projection onto the affine set and clipping onto the box. The affine projection uses a matrix formula whose inverse can be precomputed offline because the model and horizon remain fixed, leaving only inexpensive matrix-vector operations during online use.",
+   "rationale": "The computational insight is valuable, but the description conflates ordinary projected gradient descent with uncorrected alternating projections. Simple alternation can converge to a feasible point under suitable assumptions, but it does not generally compute the projection onto the intersection or preserve the optimality properties of projected gradient descent unless an appropriate correction, such as Dykstra's algorithm, is used. It should also state that precomputing the affine-projection inverse requires the relevant matrix to be invertible.",
+   "quality": "medium",
+   "revised_idea": "A convex quadratic program with affine dynamics constraints and box bounds can be approached by projected gradient descent whose feasibility projection onto the intersection is computed by alternating affine and box projections; when the affine-projection matrix is invertible, its inverse can be precomputed for fast online updates. Dykstra-style correction is needed if the alternating procedure must approximate the closest point in the intersection rather than merely converge to a feasible point."
+  },
+  {
+   "idea": "Alternating projection is useful when the exact projection onto a combined feasible set would itself require a costly quadratic program. Repeatedly projecting onto each simpler constraint set produces an approximate point in their intersection, allowing a constraint structure with both equalities and bounds to be handled through closed-form operations rather than a separate full-scale constrained solve.",
+   "rationale": "The idea identifies a broadly useful decomposition of a difficult projection into simpler closed-form projections and explains why it is computationally valuable for mixed equality and bound constraints. Although convergence depends on appropriate assumptions about the sets, the core mechanism and its purpose are clearly conveyed.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A projected primal-dual method can treat equality and bound constraints asymmetrically. It projects every primal iterate directly onto the box constraints so that comfort and actuator limits are satisfied at each iteration, while equality violations are corrected through a penalty term and a dual variable updated from the current model residual. This provides a simpler iteration at the cost of enforcing the equality constraints only approximately.",
+   "rationale": "The idea explains the projected primal-dual mechanism rather than relying on the method name alone. It clearly identifies which constraints receive direct enforcement, how the remaining equality constraints are handled, and the resulting trade-off between simpler iterations and approximate model consistency.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Constraint handling in optimization reflects different operational priorities. Projected gradient descent seeks a point close to simultaneous projection onto all constraints, treating physical model equations and safety bounds as one common feasible set. A projected primal-dual scheme gives bounds direct priority and handles model equations indirectly through dual feedback and penalties. The choice is therefore a trade-off between unified feasibility enforcement and simpler, bound-safe iterations.",
+   "rationale": "This is a clear, transferable comparison between two constraint-handling philosophies. It explains the distinct roles of equality and bound constraints in each scheme and highlights the practical trade-off, making it useful even to readers unfamiliar with the source application.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Receding-horizon control operates by solving for a sequence of future actions but implementing only the first action, then repeating the optimization when new measurements and forecasts become available. For HVAC systems, this feedback pattern allows electricity prices, occupancy, solar conditions, and outdoor temperature to influence future decisions without committing to an outdated plan.",
+   "rationale": "The idea defines receding-horizon control directly, explains the solve-apply-repeat mechanism, and illustrates its value through the HVAC disturbances and prices that can change between cycles. It is concise, self-contained, and broadly transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A linear economic model-predictive-control problem can be made suitable for embedded real-time use by separating fixed structure from time-varying data. The thermal model, horizon, quadratic weights, and constraint matrices can be prepared offline, while each online cycle only updates the state, forecasts, prices, linear objective term, and equality right-hand side before running a bounded number of optimization iterations.",
+   "rationale": "The idea clearly articulates the fixed-versus-time-varying decomposition that makes linear economic model predictive control practical on embedded hardware. It identifies the offline and online work explicitly and explains the real-time benefit without relying on unexplained source-specific terminology.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

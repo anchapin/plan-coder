@@ -1,0 +1,106 @@
+{
+ "ratings": [
+  {
+   "idea": "Active motion sampling can convert spatial texture into temporal signals: translating a textured image across a photoreceptor array makes orientation, pitch, and phase structure appear as changes in receptor activity over time. Sampling multiple movement directions and speeds is important because a single trajectory does not uniquely determine which spatial frequencies produce the observed temporal variation.",
+   "rationale": "The idea clearly explains the conversion of spatial structure into temporal activity and identifies why multiple trajectories are needed to disambiguate spatial frequencies. The mechanism, context, and significance are all explicit, making it understandable to researchers from fields such as computational neuroscience, computer vision, and signal processing.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A moving retinal representation can be made compact by summarizing neural responses with mean activity, temporal variability, and spatial variation for each cell type across multiple trajectories. Such summaries retain both temporal dynamics and spatial organization while preventing downstream models from accessing the full high-dimensional neural simulation.",
+   "rationale": "The central insight\u2014compressing simulated neural responses while preserving temporal and spatial information\u2014is transferable and well motivated. However, the exact meaning of the three summary types, especially \"spatial variation for each cell type,\" is underspecified, and the claim that these summaries necessarily preserve spatial organization depends on how those quantities are computed.",
+   "quality": "medium",
+   "revised_idea": "A high-dimensional simulation of retinal responses to moving images can be compressed by computing interpretable summary statistics\u2014such as mean response, response variability over time, and spatial response profiles\u2014for each cell type across several trajectories. This gives downstream models access to temporal dynamics and spatial organization without requiring the full simulated neural activity tensor."
+  },
+  {
+   "idea": "Connectome-constrained processing can be adapted to a new vision task without retraining the underlying biological circuit. The circuit wiring remains frozen while a small task-specific spatial readout, or a limited set of physiological parameters such as gains and time constants, is fitted to the target task.",
+   "rationale": "The idea explicitly defines what remains fixed and what is adapted, and it identifies two concrete adaptation mechanisms. It is self-contained, explains the purpose of the constraint, and transfers naturally to questions about modularity, frozen feature extractors, and parameter-efficient adaptation.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "One-exemplar material matching can be formulated as within-sheet visual correspondence rather than conventional class recognition. Each material category is represented by a legend swatch, and candidate regions are matched to those swatches by comparing descriptors, avoiding the need to learn category names or memorize class prototypes from labeled examples.",
+   "rationale": "The reframing from class recognition to visual correspondence is explicit, and the roles of legend swatches, candidate regions, and descriptors are clear. The idea also explains the practical advantage of not requiring category names or multiple learned prototypes, making it readily transferable to few-shot and exemplar-based vision problems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Unlabeled examples from the same document can be used for transductive descriptor normalization before exemplar matching. Standardizing query and reference features using the shared sheet distribution accounts for document-level rendering and scanning variability, although the resulting method is no longer an isolated single-window classifier.",
+   "rationale": "The idea explains both the mechanism\u2014feature standardization using a shared document distribution\u2014and the reason for using it: reducing document-specific rendering and scanning variation. It also states the important limitation that the representation is adapted transductively using the target sheet rather than learned independently for each image window.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A receptors-only control can separate information encoded by active sampling from information added by subsequent neural processing. The control uses the same moving photoreceptor signals as the full model but removes the downstream circuit, allowing both representations to be evaluated on exactly the same sensory input.",
+   "rationale": "The control is clearly specified and isolates a specific contribution: the information present in receptor-level motion signals versus that produced by downstream circuitry. Holding the sensory input exactly constant is explained, and the purpose of the comparison is unambiguous.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Circuit placement can be tested independently of decoder choice by placing a biological circuit and a raw-input baseline in front of the same trainable decoder. If only the circuit input changes, differences in downstream behavior cannot be attributed merely to a more powerful task-specific decoder.",
+   "rationale": "The idea identifies the relevant confound and gives a clean experimental design for controlling it. A foreign reader can understand what is held fixed, what is varied, and why the resulting comparison supports an inference about circuit placement rather than decoder capacity.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Temporal-processing claims can be tested by independently varying observation duration and spatial pooling area. Extending a motion sequence while holding the receptor footprint constant distinguishes the use of complete temporal cycles and phase information from apparent gains caused only by finer spatial resolution.",
+   "rationale": "The proposed two-factor comparison is a sound way to separate temporal from spatial explanations. However, \"spatial pooling area\" and \"phase information\" are not explicitly defined, so the reader must infer that the former means the spatial support combined from receptor samples and the latter refers to the temporal phase of the observed motion signal.",
+   "quality": "medium",
+   "revised_idea": "Temporal-processing claims can be tested by independently varying the duration of a motion sequence and the spatial area pooled by the input representation. Keeping the receptor footprint fixed while extending the sequence reveals whether performance depends on observing additional motion cycles or temporal phase, rather than merely on a change in spatial resolution."
+  },
+  {
+   "idea": "Motion-specific controls can distinguish the presence of temporal variation from the direction of movement. Comparing drifting frames with repeated static frames tests whether motion matters, while reversing or reordering frames tests whether the original temporal direction carries meaningful information.",
+   "rationale": "The idea provides two concise and interpretable controls with distinct purposes. It explains what each comparison isolates\u2014motion versus temporal variation, and original direction versus altered temporal order\u2014and the terminology is accessible without source-specific knowledge.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Connectome null models can test whether a particular wiring topology is responsible for a computation. Rewired graphs can preserve individual structural properties such as edge count, node degree, cell-type pair counts, connection signs, or contact summaries, allowing topology-dependent effects to be separated from generic graph effects.",
+   "rationale": "The idea clearly states the causal question, the null-model mechanism, and the structural properties that can be controlled. It is self-contained and broadly applicable to analyses of biological, neural, and other constraint-based networks.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Positive controls are necessary when structural ablations fail. Deliberately perturbing a circuit component with a known role establishes that the analysis is sensitive to meaningful wiring changes; without this check, a null result could reflect an insensitive evaluation rather than biological robustness.",
+   "rationale": "The idea explains both the mechanism and the inferential logic: an ablation null result is ambiguous unless a positive perturbation demonstrates that the evaluation would detect a relevant change. This is a broadly transferable principle for causal and sensitivity analyses.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Cell-type silencing can localize a circuit-level computation more precisely than removing the entire network. Disabling selected populations one at a time, including motion-selective output types and earlier processing stages, tests which part of the pathway contributes to the task, while matched random multi-type perturbations control for the nonspecific magnitude of disruption.",
+   "rationale": "The idea explains how targeted perturbations improve localization and how random matched perturbations address a key confound\u2014the overall amount of disruption. The comparison between population-level and whole-network removal is explicit and meaningful beyond neuroscience.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Matched sensory baselines can make architectural comparisons more interpretable by giving every model the same underlying receptor samples. When convolutional networks and biologically constrained circuits receive identical lattice-based inputs, performance differences are less confounded by unequal access to image detail than comparisons against a full-resolution network.",
+   "rationale": "The core control principle is clear: architectures should receive matched sensory information when their processing is being compared. However, \"lattice-based inputs\" is not defined, and the claim about equality of detail could benefit from specifying that the models share the same sampling grid and effective spatial resolution.",
+   "quality": "medium",
+   "revised_idea": "Architectural comparisons are more interpretable when every model receives the same photoreceptor samples from a common sampling lattice at the same effective spatial resolution. This prevents differences between convolutional networks and biologically constrained circuits from being confounded by unequal access to image detail."
+  },
+  {
+   "idea": "Synthetic benchmark generation can prevent geometric metadata from leaking into material labels. Assigning materials independently of wall thickness, piece size, or other geometric features, and verifying that every class pair is visually distinguishable, reduces the risk that a model solves the task through spurious generator correlations.",
+   "rationale": "The idea identifies a common benchmark failure mode and gives two concrete safeguards: decorrelating labels from generator attributes and checking class separability. The mechanism and its purpose are clear, making the insight transferable to synthetic-data design generally.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Evaluation leakage can be reduced by grouping related documents during model development and opening the final test set only once under a preregistered protocol. Source-level grouping prevents repeated or related versions of the same drawing from appearing independent during resampling, while pre-fixed comparison rules and thresholds protect the final test from adaptive selection.",
+   "rationale": "The idea distinguishes two distinct leakage mechanisms\u2014related samples crossing resampling boundaries and adaptive reuse of the test set\u2014and specifies a corresponding safeguard for each. It is self-contained and applies broadly to document, media, and source-based evaluation.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Partial annotations should be treated as different kinds of ground truth rather than interchangeable labels. Dense CAD layers can provide complete wall geometry, rasterized fill regions may omit line-only partitions, and sparse area annotations cannot be interpreted as verified negatives; each source therefore requires an evaluation protocol matched to its annotation authority.",
+   "rationale": "The idea explains why annotation completeness matters and gives concrete examples of how different sources encode or omit information. The distinction between unannotated and verified-negative regions is especially useful, and the recommendation to align evaluation with annotation authority is broadly transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A frozen biological representation can support dense spatial prediction through a lightweight trainable readout. The upstream circuit converts image evidence into a fixed population code, and a spatial head maps that code to one prediction per receptor location, limiting task-specific parameters while preserving the circuit's imposed computation.",
+   "rationale": "The idea clearly identifies the fixed representation, the trainable component, the spatial output structure, and the reason for using this design: parameter efficiency without discarding the circuit's computation. It is concise, self-contained, and applicable to frozen-representation learning in vision and neuroscience.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "ratings": [
+  {
+   "idea": "Native CAD models can be evaluated beyond final boundary geometry by retaining construction history such as feature trees, sketch constraints, driving dimensions, dependencies, reference geometry, rebuild status, and body topology. This information supports process-level auditing: an evaluator can determine not only what shape was produced, but also which modeling decisions created it.",
+   "rationale": "This is a clear, self-contained insight that distinguishes final geometry from the structured process used to produce it. It explains both what historical information is retained and why it enables richer, process-level auditing. The listed CAD concepts are understandable in context and the principle transfers to other design systems that preserve structured intermediate representations.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A CAD benchmark can convert native reference models into executable Python programs by reconstructing their feature histories through a SolidWorks API. The recovered programs are validated by rebuilding them and checking body count, bounding box, volume, surface area, topology, and feature-tree consistency against the source model, yielding artifacts that can be executed and inspected rather than merely viewed.",
+   "rationale": "The idea is understandable without reading the source paper and clearly explains a benchmark construction mechanism: recover executable feature histories, rebuild them, and compare multiple geometric and structural properties. Although it names a specific commercial CAD system, the underlying transfer strategy\u2014turning reference artifacts into executable, inspectable representations\u2014extends beyond SolidWorks.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "CAD generation can be evaluated through a fixed acceptance checklist in which each condition has a binary verdict and supporting evidence. The checklist specifies required structure, dimensions, spatial relationships, feature counts, modifications, and preserved properties, while candidate-specific probes select the faces, edges, sketches, dimensions, and feature records needed to verify each condition.",
+   "rationale": "This gives a complete, standalone account of checklist-based CAD evaluation, including the representation of verdicts, the kinds of requirements covered, and the mechanism for gathering evidence from each candidate model. The distinction between fixed criteria and candidate-specific inspection is especially useful and transfers to other verifiable-design domains.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Fixed acceptance criteria can be combined with adaptive verification procedures so that functionally equivalent CAD constructions remain acceptable. For example, the requirement for a centered through hole may be checked through different geometric objects and operations, but every candidate must still demonstrate the same functional properties such as diameter, location, and penetration through the solid.",
+   "rationale": "The idea clearly explains why fixed requirements need not dictate a single modeling procedure. It provides a concrete example showing how different constructions can satisfy the same functional properties, making the distinction between acceptance criteria and verification implementation both accessible and transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Requirement satisfaction in CAD generation can be computed as the proportion of explicitly defined engineering conditions that pass, with invalid or nonexistent geometry receiving no credit. This condition-level scoring exposes partial functional correctness that an aggregate geometric similarity score would conceal.",
+   "rationale": "This defines a simple scoring mechanism and explains both the invalid-geometry rule and its purpose. Unlike a holistic similarity measure, the score decomposes correctness across explicit requirements, so a researcher can immediately understand why the metric is informative and where it could apply elsewhere.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A CAD modeling process can be decomposed into six diagnostic dimensions: intent coverage, modeling plan, sketch contour, sketch parameters, spatial placement, and feature construction. Separating these dimensions localizes failures to distinct stages and distinguishes errors in requirement interpretation, construction strategy, 2D geometry, dimensioning, positioning, and 3D operation setup.",
+   "rationale": "The six dimensions are explicitly listed and mapped to distinct failure types. The central insight\u2014decomposing an end-to-end modeling process into stages for error localization\u2014is self-contained, mechanism-rich, and useful for diagnosis beyond CAD.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Intent coverage evaluates whether a CAD generator's interpretation accounts for every explicit requirement before construction begins. This interpretation-level check is useful because an omitted or misread specification can cause downstream geometric and feature errors that would otherwise appear to be execution mistakes.",
+   "rationale": "The idea defines the evaluated property and explains its diagnostic significance with a clear causal distinction between interpretation failures and execution failures. It is concise, self-contained, and transferable as an upstream requirement-alignment check.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Contour, parameter, placement, and feature checks can reveal different meanings of an apparently correct CAD program. Contour checks determine whether sketch geometry is suitable for the intended solid operation; parameter checks verify dimensions, units, constraints, and their attachment to entities; placement checks verify reference planes, axes, and orientations; feature checks validate operation types, end conditions, target bodies, and Boolean behavior.",
+   "rationale": "The idea clearly names four complementary checks and explains what each one verifies. This turns the broad notion of program correctness into distinct semantic categories and shows why superficially plausible geometry may still fail because of contour, parameter, placement, or feature-definition errors.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Error propagation in generated CAD models can be represented as an evidence-backed directed graph between failed process dimensions. Links such as planning to contour or contour to feature construction are established only when intermediate program, sketch, and model records support them, allowing downstream symptoms to be connected to upstream design decisions rather than inferred from the final shape alone.",
+   "rationale": "This defines the graph representation, gives representative edges, specifies the evidence requirement for adding edges, and explains the benefit over inferring causality from the final shape. The mechanism is sufficiently concrete to be understood and used independently of the paper.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Conditional propagation rates can quantify how often a failed process dimension directly causes failure in another dimension. For a source dimension k and downstream dimension l, the rate is the number of outputs containing a direct k-to-l propagation link divided by the number of outputs that fail dimension k, with each output counted at most once per link type.",
+   "rationale": "The variables, numerator, denominator, and counting rule are explicitly defined, so the conditional rate can be calculated without additional context. The explanation also identifies the causal relationship being measured, making this a precise and reusable quantitative diagnostic.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "CAuses or corrections that address several CAD defects can be grouped so that downstream symptoms are not treated as independent errors. This grouping supports a causal account of failures and can guide revisions toward the earliest shared decision, such as an unsuitable contour or incorrectly specified parameter, that explains multiple observed faults.",
+   "rationale": "The underlying insight is valuable: multiple observed defects may share an upstream cause, so grouping them can direct revision toward an earlier decision rather than triggering several independent repairs. However, the original wording uses the unexplained phrase \"CAuses or corrections,\" does not specify how grouping is performed, and leaves the distinction between a cause and a corrective edit somewhat vague.",
+   "quality": "medium",
+   "revised_idea": "Multiple CAD defects that can be traced to the same upstream modeling decision should be treated as a shared causal cluster rather than as independent errors. Revising that earliest decision\u2014such as an unsuitable sketch contour or incorrectly specified parameter\u2014can therefore repair several downstream symptoms with one coordinated correction."
+  },
+  {
+   "idea": "Agentic CAD revisions can be evaluated as transitions between consecutive valid builds rather than only as first-versus-last comparisons. Requirement satisfaction gain, correction of previously unmet conditions, creation of new errors, and mixed revisions distinguish targeted repair from changes that improve one property while damaging another.",
+   "rationale": "The idea clearly defines the unit of analysis as a transition between valid builds and identifies the measurements that characterize each transition. It also explains why first-versus-last comparisons are insufficient, making the insight useful for evaluating iterative repair in CAD and other artifact-editing systems.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

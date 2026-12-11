@@ -1,0 +1,76 @@
+{
+ "ratings": [
+  {
+   "idea": "Artifact-centered evaluation can test whether a generated engineering artifact is genuinely usable rather than merely whether its producing code executes. In parametric CAD, the evaluated artifact is a native feature-based document containing editable sketches, constraints, and feature dependencies that yield exactly one solid; visually similar meshes, exported boundary-representation files, baked shapes, and standalone scripts do not satisfy this contract because they discard the model history needed for upstream parameter changes to propagate.",
+   "rationale": "The idea clearly distinguishes evaluating an executable program from evaluating the engineering artifact it produces. It defines the required artifact structure and explains why editable feature history is necessary for downstream parameter changes, making the insight transferable to other design and modeling tasks. Although it uses CAD-specific terms such as parametric CAD and boundary-representation files, their role is sufficiently explained by the surrounding mechanism.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Reference artifacts and grading specifications can be hidden in a verifier environment that is isolated from the solver environment. The solver receives only task inputs and tools, while the verifier receives reference geometry, hidden requirements, and task-specific checks. This separation prevents answer leakage and permits deterministic inspection of submitted artifacts after construction.",
+   "rationale": "The mechanism and its purpose are both explicit: separating solver access from verifier-only information prevents leakage while enabling repeatable inspection. The idea applies broadly to benchmark and evaluation design, not only CAD, and requires no unstated context to understand.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Geometric agreement can be assessed through complementary shape measurements rather than a single distance metric. One weighted combination may compare solid volume, total surface area, surface-type areas, and normalized inertia, after which an ICP-based alignment term serves as a spatial multiplier. This design rewards models that agree in both measured physical properties and spatial arrangement while still allowing partial credit for imperfect reconstructions.",
+   "rationale": "The idea identifies a useful decomposition between shape properties and spatial arrangement and explains why a composite score is more informative than a single distance. However, ICP is not expanded, and 'surface-type areas' is somewhat vague, so a reader unfamiliar with geometric evaluation may not fully understand the descriptors or how the alignment term affects the final score.",
+   "quality": "medium",
+   "revised_idea": "Geometric agreement can be evaluated by combining complementary descriptors\u2014solid volume, total surface area, area classified by surface type, and normalized inertia\u2014and multiplying the resulting score by a spatial-alignment factor computed through iterative closest point (ICP), which repeatedly aligns nearby points between two shapes. The descriptors test whether reconstructed objects have comparable physical properties, while the ICP factor checks whether those properties occupy the correct spatial arrangement, preserving partial credit for imperfect reconstructions."
+  },
+  {
+   "idea": "Structural validity gates can override continuous similarity scores when a candidate artifact violates fundamental task requirements. For example, a CAD reconstruction may receive zero geometric credit if it lacks one valid solid, uses a prohibited baked shape holder, exceeds a face-count limit, or differs excessively in face and vertex count from the reference. Such gates distinguish a degraded but structurally interpretable solution from an artifact that cannot support the intended downstream analysis.",
+   "rationale": "The idea gives concrete examples of hard validity constraints and clearly explains why violating them should override graded similarity. The distinction between a structurally interpretable but inaccurate artifact and one unusable for downstream analysis is valuable, general, and fully understandable without source-specific context.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Thresholded, interpolated error functions can turn continuous geometric discrepancies into graded evidence. Volume, area, inertia, and surface-type measurements can receive full credit below a tight error threshold, no credit beyond a looser threshold, and logarithmically interpolated partial credit between them. This provides finer evaluation than exact matching without treating small and large deviations identically.",
+   "rationale": "The mechanism is clearly specified: tight and loose thresholds define where scoring saturates, and logarithmic interpolation assigns graded credit in between. The rationale explains how this improves on binary matching, and the insight applies to any evaluation involving continuously varying errors.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Specification consistency provides a distinct evaluation axis from geometric similarity. A verifier can parse named engineering parameters from a candidate model and check dimensions, hole positions, thicknesses, angular relationships, radial values, and cross-feature constraints, often by binding each parameter to witness geometry. This catches models that resemble the intended shape but contain incorrect or missing engineering values.",
+   "rationale": "The idea clearly separates visual or geometric resemblance from compliance with engineering specifications. It explains the mechanism by which parameters are extracted and checked against both values and associated geometry, and it states the failure mode this axis detects. The phrase 'witness geometry' is understandable in context as geometry that evidences a parameter.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Capping the denominator in a parameter-consistency score prevents numerous correct properties from diluting a small number of serious failures. If a specification contains n checked parameters and f are missing or inconsistent, a score of max(0, 1 - f/min(n,10)) makes each failure cost 1/n for small specifications and 0.1 once ten parameters are present. The mechanism preserves partial credit while ensuring that large specifications cannot conceal critical omissions.",
+   "rationale": "The variables, formula, and intended effect are all explicit. The idea offers a transferable scoring principle for preventing large checklists from hiding a few consequential errors while retaining partial-credit behavior, and no external source context is needed to interpret it.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A harmonic mean can combine evaluation axes so that strength in one cannot fully compensate for failure in another. When geometric similarity is g and specification consistency is s, combining them as 2gs/(g+s), with a zero score if either component is zero, penalizes solutions that are visually convincing but dimensionally wrong or numerically correct but geometrically wrong.",
+   "rationale": "The idea provides the formula, defines the component variables, and explains the key consequence: a zero on either axis forces a zero aggregate score. This is a concise, transferable principle for combining qualitatively distinct evaluation dimensions without allowing severe failure in one dimension to be hidden by success in another.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Nested harmonic aggregation can enforce sequential deliverables in multi-stage tasks. If a base artifact and a revised artifact are each scored by the harmonic mean of geometry and specification consistency, the overall task score can take the harmonic mean of those two task-level scores. A strong revised output therefore cannot completely rescue an invalid base output, and vice versa.",
+   "rationale": "The hierarchical scoring structure is explicit and easily understandable. The idea explains both how the aggregation works and why it is useful: every required stage must be reasonably successful, so quality in one stage cannot entirely compensate for failure in another.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Saved outputs can demonstrate required deliverable structure without necessarily proving the solver's editing process. Submitting both an original and revised document verifies that both states exist and meet their respective requirements, but it does not establish that the revision reused the original feature history. Distinguishing outcome evidence from provenance evidence is important when designing evaluations of model-editing systems.",
+   "rationale": "The idea identifies an important epistemic distinction: observable artifacts can establish that required outputs exist, but not how those outputs were produced. It gives a concrete example of why both original and revised documents are insufficient to prove preservation of edit history, making the insight broadly applicable to evaluations of generative and editing systems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Continuous reward aggregation can summarize performance without reducing each task to a binary outcome. Task rewards between zero and one can be averaged within workflow cohorts and then combined using predefined cohort weights, while execution exceptions contribute zero. Reporting the fraction of tasks with perfect rewards separately preserves information about fully solved instances without conflating it with Pass@1-style success.",
+   "rationale": "The core mechanism is useful and understandable, including the treatment of execution failures and the distinction between average reward and strict completion. However, 'workflow cohorts' is not explicitly defined, and the comparison to 'Pass@1-style success' assumes familiarity with that terminology, so a small revision would improve standalone clarity.",
+   "quality": "medium",
+   "revised_idea": "Continuous rewards can summarize performance by averaging task-level scores within groups of tasks that use the same workflow, then combining those group averages with predefined weights; tasks that raise execution exceptions receive zero reward. Reporting the fraction of tasks with perfect scores alongside the aggregate preserves strict completion information rather than reducing the entire benchmark to a single binary success rate."
+  },
+  {
+   "idea": "Workflow-specific information availability can define distinct reconstruction problems. Text-to-CAD creation supplies prose dimensions and parameter lists, text-to-CAD editing supplies both a base description and a modification instruction, and image-to-CAD supplies only engineering drawings containing orthographic, sectional, and isometric views. These modalities require different kinds of inference, allowing a benchmark to evaluate language-grounded construction, design revision, and cross-view visual reconstruction separately.",
+   "rationale": "The idea clearly defines three benchmark modalities by the information available to the solver and connects each to a distinct inference problem. The examples of orthographic, sectional, and isometric views make the image-based task understandable, and the central transferable insight is that benchmarks should separate tasks according to their available evidence and required reasoning.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}
