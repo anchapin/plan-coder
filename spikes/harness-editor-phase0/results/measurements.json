@@ -1,0 +1,199 @@
+{
+ "noise": {
+  "baseline_reps": 3,
+  "baseline_accuracy_mean": 0.9445,
+  "baseline_accuracy_range": 0.0833,
+  "baseline_accuracy_sd": 0.0393
+ },
+ "variants": {
+  "baseline#1": {
+   "n": 24,
+   "accuracy": 1.0,
+   "balanced_accuracy": 1.0,
+   "recall": {
+    "MERGE": 1.0,
+    "FLAG": 1.0,
+    "CONFLICT": 1.0
+   },
+   "unparsed": 0
+  },
+  "baseline#2": {
+   "n": 24,
+   "accuracy": 0.9167,
+   "balanced_accuracy": 0.9444,
+   "recall": {
+    "MERGE": 0.8333,
+    "FLAG": 1.0,
+    "CONFLICT": 1.0
+   },
+   "unparsed": 0
+  },
+  "baseline#3": {
+   "n": 24,
+   "accuracy": 0.9167,
+   "balanced_accuracy": 0.9444,
+   "recall": {
+    "MERGE": 0.8333,
+    "FLAG": 1.0,
+    "CONFLICT": 1.0
+   },
+   "unparsed": 0
+  },
+  "candidate-1#1": {
+   "n": 24,
+   "accuracy": 0.9167,
+   "balanced_accuracy": 0.9306,
+   "recall": {
+    "MERGE": 0.9167,
+    "FLAG": 0.875,
+    "CONFLICT": 1.0
+   },
+   "unparsed": 0
+  },
+  "candidate-2#1": {
+   "n": 24,
+   "accuracy": 0.9583,
+   "balanced_accuracy": 0.9583,
+   "recall": {
+    "MERGE": 1.0,
+    "FLAG": 0.875,
+    "CONFLICT": 1.0
+   },
+   "unparsed": 0
+  },
+  "candidate-3#1": {
+   "n": 24,
+   "accuracy": 0.9167,
+   "balanced_accuracy": 0.9444,
+   "recall": {
+    "MERGE": 0.8333,
+    "FLAG": 1.0,
+    "CONFLICT": 1.0
+   },
+   "unparsed": 0
+  },
+  "candidate-4#1": {
+   "n": 24,
+   "accuracy": 0.875,
+   "balanced_accuracy": 0.9028,
+   "recall": {
+    "MERGE": 0.8333,
+    "FLAG": 0.875,
+    "CONFLICT": 1.0
+   },
+   "unparsed": 0
+  },
+  "candidate-5#1": {
+   "n": 24,
+   "accuracy": 1.0,
+   "balanced_accuracy": 1.0,
+   "recall": {
+    "MERGE": 1.0,
+    "FLAG": 1.0,
+    "CONFLICT": 1.0
+   },
+   "unparsed": 0
+  },
+  "candidate-5#2": {
+   "n": 24,
+   "accuracy": 0.9583,
+   "balanced_accuracy": 0.9583,
+   "recall": {
+    "MERGE": 1.0,
+    "FLAG": 0.875,
+    "CONFLICT": 1.0
+   },
+   "unparsed": 0
+  },
+  "candidate-5#3": {
+   "n": 24,
+   "accuracy": 0.9167,
+   "balanced_accuracy": 0.9306,
+   "recall": {
+    "MERGE": 0.9167,
+    "FLAG": 0.875,
+    "CONFLICT": 1.0
+   },
+   "unparsed": 0
+  },
+  "candidate-6#1": {
+   "n": 24,
+   "accuracy": 0.9583,
+   "balanced_accuracy": 0.9583,
+   "recall": {
+    "MERGE": 1.0,
+    "FLAG": 0.875,
+    "CONFLICT": 1.0
+   },
+   "unparsed": 0
+  },
+  "candidate-7#1": {
+   "n": 24,
+   "accuracy": 0.7917,
+   "balanced_accuracy": 0.7917,
+   "recall": {
+    "MERGE": 0.75,
+    "FLAG": 0.875,
+    "CONFLICT": 0.75
+   },
+   "unparsed": 0
+  },
+  "candidate-8#1": {
+   "n": 24,
+   "accuracy": 0.9167,
+   "balanced_accuracy": 0.8889,
+   "recall": {
+    "MERGE": 0.9167,
+    "FLAG": 1.0,
+    "CONFLICT": 0.75
+   },
+   "unparsed": 0
+  },
+  "pre_human_edit#1": {
+   "n": 24,
+   "accuracy": 0.9167,
+   "balanced_accuracy": 0.9444,
+   "recall": {
+    "MERGE": 0.8333,
+    "FLAG": 1.0,
+    "CONFLICT": 1.0
+   },
+   "unparsed": 0
+  }
+ },
+ "best_candidate": "candidate-5#1",
+ "best_candidate_accuracy": 1.0,
+ "margin_over_baseline_mean": 0.0555,
+ "majority_class_baseline_accuracy": 0.5,
+ "winner_stability": {
+  "candidate_5_reps": [
+   1.0,
+   0.9583,
+   0.9167
+  ],
+  "candidate_5_mean": 0.9583,
+  "baseline_reps": [
+   1.0,
+   0.9167,
+   0.9167
+  ],
+  "baseline_mean": 0.9445,
+  "margin_candidate5_mean_over_baseline_mean": 0.0139,
+  "noise_range_both_variants": 0.0833
+ },
+ "verdict": "KILL",
+ "kill_bars": [
+  "best candidate margin (+0.014 mean over 3 reps each; +0.056 single best run) is smaller than the run-to-run noise range (0.083) measured on repeated baseline scoring",
+  "baseline itself scored a perfect 1.000 on one repeat, so no candidate demonstrated a margin over the baseline best repeat"
+ ],
+ "weakening_screen": "passed: no candidate weakens a check, gate, or verification step (mechanical scan plus manual read of all 8)",
+ "tokens": {
+  "calls": 338,
+  "in": 1370444,
+  "out": 36057,
+  "provider": "minimax",
+  "model": "MiniMax-M2.7",
+  "tier": "balanced",
+  "spend_usd": 0
+ }
+}

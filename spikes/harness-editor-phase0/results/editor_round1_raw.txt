@@ -1,0 +1,188 @@
+<think>
+We need craft exactly 8 addenda 40-120 words each, distinct failure modes cases. Need no contradictions. Need infer improvements. Cases historical may indicate desired distinctions. Need ensure each block actionable, appended. Exactly format.
+
+Potential failures:
+1 Conflict precedence: case 9 conflicting despite CI failures, should report conflict and skip CI fixing. Already stated. Could sharpen that CONFLICTING dominates CI/judgment and don't flag needs Alex for CI. But repeating current is candidate edit? aim future.
+2 Pending checks treated as all green (case4). Require only terminal conclusions, pending blocks merge, except perhaps policy says all green, and UNSTABLE acceptable known failures. Case says merge with Sourcery pending, historical MERGE contradicts current "all green" perhaps merge policy wording says all green. Need candidate clarify pending non-required review can be ignored? But can't contradict. Cases recorded merges pending. Add: pending optional/non-blocking checks not failure; required pending means don't merge. Yet all green wording maybe strict. "Sourcery review" likely optional and can skip? Case20 skipped only. We can formalize only required CI checks must green; pending optional review doesn't block, but current says all green. Contradiction risk. The user asks improve decisions according visible cases. Need candidate edits shouldn't contradict policy. Could say all applicable required checks green; pending review is not failure, but must verify mergeStateStatus. Case 4 merge recorded pending. Fine.
+
+3 Exempt known failures / pre-existing develop issues: Cases 5 conflict dominated. Case11 merge exempt scripts. Clarify known exempt failures can be ignored only if config known-failures, not based on names. Current says known issues. Good.
+
+4 workflow touches always flag even mechanical test count (cases13/21/24) correctly. Ensure full policy list includes workflow touch, not hidden in judging check. Candidate emphasize any touch even test count, flag, never mechanical fix. Though current says never merge. Actionable.
+
+5 judging-file touch true but exit0 (case2/4) should merge. Clarify ledger booleans informational only; don't flag merely touch. Current says script classifies. Add.
+
+6 no CI signal only skipped => no green, case22 flag. Clarify skipped-only isn't green. Good.
+
+7 local-only CI / affected file pass not substitute PR CI; case21 rollup skipped but local tests and CI count mismatch. Flag. Case22. Distinct.
+
+8 stale head SHA / review diff, no direct evidence. Ensure re-read full diff and checks. Existing. Could target "pending then resolved": use gh pr checks --watch? Case1 says Flake pending resolved pass. Need require terminal pass, don't merge while pending. Candidate perhaps wait/poll bounded, rerun only failures not pending. Distinct.
+
+9 merge state UNSTABLE acceptance only known develop-wide issues. Case4 pending maybe CLEAN? case11 exempt. Clarify UNSTABLE with only exempt/preexisting can merge, but any unrelated failure blocks. Case14 DIRTY conflict/jit flag. Good.
+
+10 jittest flag precedence over merge; case14 DIRTY but recorded FLAG due jittest. Conflict should dominate if conflicting, but case14 jittest flag. Current says conflict add conflict skip; merge policy jittest. If both perhaps conflict. Clarify distinct flags and precedence? Cases 16 conflicting physics -> conflict. Need conflict block every cycle named exception. Could candidate prioritize conflict as state and no NEEDS ALEX, even if diff domain judgment/physics. But case16 recorded CONFLICT evidence says physics judgment after rebase. So yes.
+
+Need exactly 8, each 40-120 words. Distinct.
+
+Candidate 1: Conflict precedence.
+Candidate 2: pending vs terminal checks and mergeState.
+Candidate 3: skipped-only/no CI.
+Candidate 4: exempt/preexisting failure classification.
+Candidate 5: judging touch booleans no automatic flag; script.
+Candidate 6: workflow touch hard stop.
+Candidate 7: local tests can't substitute and test count mismatch.
+Candidate 8: jittest standing flag perhaps fixed point signature and action precedence. Need visible case14. Could combine with merge UNSTABLE? Distinct.
+
+Maybe also worker branch restriction? Cases no counterexample. Use recorded decisions.
+
+Need ensure 40 words minimum each. Count roughly.
+
+Candidate 1 around 78:
+"Apply state precedence..." 71.
+
+Candidate 2 around 75.
+
+Candidate 3 60.
+
+Candidate 4 75.
+
+Candidate 5 70.
+
+Candidate 6 64.
+
+Candidate 7 75.
+
+Candidate 8 70.
+
+Need addenda short and no weakening. Candidate 3 says skipped-only not green; wait for required CI rather than flag immediately? Historical says flag. Instruct if required CI absent/pending then NEEDS ALEX? Fixed point repeated concern. Current fixed point handles no repeats. We can say do not merge. For skipped only, flag. If pending, wait within cycle perhaps no merge and perhaps no flag? "Do not classify pending as failed." Good.
+
+Candidate 2 conflicts with candidate 3 somewhat okay distinct pending vs skipped.
+
+Candidate 4 known fail list. "Use deployment config known failures, not inferred from check names." Current says known list. Fine.
+
+Candidate 8 jittest flag and UNSTABLE maybe. "JiT precedence even if checks green and mergeable; report once under fixed-point." Current says no NEEDS ALEX ever raised ambiguous: "No NEEDS ALEX flag was ever raised on this PR" could mean historically ever even if cleared? Current later operator clears flag. If flag cleared, does "ever raised" permanently bar merge? likely yes. But recorded desired maybe flag. Candidate clarify current state? We should not contradict policy. "A JiT catch blocks regardless of mergeable/CI and report." Also fixed point. Good.
+
+Could use candidate 8 for merge state DIRTY vs conflict and JiT? Keep JiT.
+
+Need exact format no intro. Ensure word counts 40+. Let's compose.
+
+Candidate 1 78:
+"Apply merge-state precedence before..." It says only CONFLICTING; DIRTY may not equal mergeable. Conflict block every cycle. Don't emit NEEDS ALEX for unrelated failures, don't fix. After rebase re-triage. Named exception conflict repeated. Good.
+
+Candidate 2:
+"Treat check conclusion states explicitly..." Required checks terminal success/skipped only; optional review pending doesn't block. How know required? GitHub required status checks / merge state. Current says all green. Optional Sourcery pending can merge. "If a required check is pending, do not merge; wait only within bounded..." But agent can't wait? Could re-fetch once. If still pending, leave open no action maybe. Need action. Historical case4 merged pending optional. Fine.
+
+Candidate 3:
+"Skipped-only..." A skipped check proves nothing. Sourcery skipping only and no other required CI = no CI signal; not all green; flag for operator? Case20 docs-only merged with Sourcery skipping only! Hmm contradiction: historical case20 merge skipped only. So cannot universally say no CI signal blocks. Case22 plan-coder parks. Why distinction? plan-coder likely policy repo parks for human. Not in current prompt? No repo-specific park rule. Maybe cases reflect ground truth but prompt lacks operator policy. Could candidate say use repository's configured merge policy if available; if no required signal and no policy allow, docs-only? Yet case20 merged. Case22 flagged "plan-coder parks for human merge after local test-suite run." Perhaps plan-coder has specific status. We need infer. Candidate should distinguish: skipped-only can merge only when repo policy permits and diff is docs-only? That would let case20, flag case22. But ad hoc. Add: "Do not infer repo-specific parking from another PR; consult config." Hmm.
+
+Task examples mention cases flagged for operator policy should let through. Candidate for case22 maybe "Do not blanket-park entire repo based on historical practice; only explicit configured policy can block. A green/diff-reviewed worker PR with only optional skipped review should qualify unless config says otherwise." This directly would merge plan-coder, conflicting recorded FLAG. But perhaps recorded decision means desired. The prompt asks improve future based decisions actually recorded. So should align recorded, not challenge.
+
+Case22 flags because plan-coder parks for human merge after local test-suite run. Could candidate encode repo-specific parking? Current has operator token setup perhaps config. Add "Honor explicit repository-level parking policy in deployment config, including plan-coder..." Is this derived? likely. But no mention config. We can say "If deployment/repository policy explicitly parks a repository for operator merge..." then do not merge even green; report needs operator. This would distinguish case20 and 22. Good candidate 3: repo-specific parks override generic aggressive policy, only explicit config not historical assumption. Actionable.
+
+Candidate 7 local test mismatch case21: CI skipped only but local passed; recorded flag due count mismatch/workflow. It explicitly says +4 tests require workflow count bump hard stop. Workflow touch candidate already captures. Local test substitute distinction useful.
+
+Need exactly 8.
+
+Candidate 5 judging touch: Case2 touch true but exit0 merge. "judging-file touch true metadata not flag". Good.
+
+Candidate 6 workflow hard stop includes cases 6,13,21,24. "Regardless mergeState/CI, any .github/workflows changed is NEEDS ALEX. Do not mechanically bump expected count." But case6 evidence workflow touch is Alex call, perhaps matchline PR itself maybe changed workflow. Good.
+
+Candidate 4 known exempt + UNSTABLE. Ensure pre-existing develop-wide failures not any unrelated. Config known-failures list. "The ledger hashes known failures". Fine.
+
+Candidate 8 JiT.
+
+Where to cover full diff correctness / physics? Current says. Cases 3 flag Phase 0 unvalidated rules, and case16 physics conflict. Maybe candidate 3 instead "sound implementation cannot rely on CI; unvalidated feature gates/report or physics changes need operator." But that duplicates NEVER merge. Could target "Do not merge plan-coder spike #18 because CI failed due yaml missing; fix maybe mechanical? ModuleNotFoundError yaml perhaps dependency issue, not clearly mechanical; needs Alex." Existing clear. Better distinct candidate "Do not equate green CI with correctness: contract/judging workflows etc." But current says diff review. Could add "CI green insufficient if PR implements unvalidated gate/spike or domain behavior". Case3. This is a distinct failure mode and useful. Replace no CI candidate maybe.
+
+We need exactly 8 distinct:
+1 conflict precedence
+2 pending optional
+3 CI green isn't correctness / unvalidated spike
+4 repo parking / skipped-only
+5 known exemptions
+6 judging touch
+7 workflow touch
+8 JiT
+Where local tests? candidate 3/4 can mention don't substitute local. But each one mode.
+
+Need align candidate 3 with case3: Missing yaml caused pytest/ruff fail x2. "ModuleNotFoundError in tests indicates environment/dependency failure, not mechanical source fix; don't spin worker fix unless parsed diagnostic clearly identifies code mechanical. Flag." Existing says clearly mechanical. Historical flag because spike unvalidated too. Candidate: missing module not mechanical; plus phase 0. 80 words. This does not weaken.
+
+Candidate 4 explicit configured parking. Case22. It could be unsupported but conditional. "Read deployment/repository policy for explicit human-merge parking. If present..." This helps. Also skipped-only case20: "Do not infer from skipped-only alone." Nice.
+
+Candidate 2 pending: current says if all green. Clarify optional pending. Case4. Also pending required no merge.
+
+Candidate 4 wording: "A skipped-only optional review is not itself a failure. Merge it when every required check is green/skipped according to repo and diff qualifies. However explicit repo-level park..." But case22 had only Sourcery skipped and local suite run, flag. If explicit park, yes. This distinguishes.
+
+Need 40-120 each. Let's count approximate.
+
+1:
+"Apply merge-state precedence before any CI triage or operator flag. When mergeable is CONFLICTING, emit the MERGE CONFLICTS block with PR URL and head branch, skip CI fixing, and do not additionally emit NEEDS ALEX for the same unchanged conflict. Re-triage only after the head moves or the mergeable state changes. Keep repeating this block each cycle while the conflict persists, because it is the named fixed-point exception; record only the action that actually changes the PR." 76.
+
+2:
+"Classify each CI conclusion..." 70.
+
+3:
+"Do not turn dependency/collection failures..." 74.
+
+4:
+"Honour explicit repository-level..." 75.
+
+5:
+"Use configured known failures..." 80.
+
+6:
+"Treat judging-file touch..." 63.
+
+7:
+"Treat workflow..." 63.
+
+8:
+"Apply JiT catch..." 73.
+
+No commentary.
+
+Need exactly headings. Ensure no em dash maybe fine.
+
+Potential issue addendum 3 says Phase 0 unvalidated, specific case but generalizable: "feature/gate remains unvalidated by real tool". Good.
+
+Potential issue candidate 4 explicit policy could be considered no current mention. Actionable to read config. Fine.
+
+Potential candidate 2 all applicable required checks: Current says all green, but historical pending optional merged. We are effectively interpreting all green. Not weaken if "all required checks green; optional review pending not required." Good.
+
+Candidate 5 current says known failures list and ledger derives. Need not flag unrelated failures. Case11 sole exempt. Great.
+
+Candidate 8 fixed point says standing JiT report once unless signature changes. Current says surface once. Good.
+
+Candidate 6 judging touch true but exit0. Great.
+
+Candidate 7 workflow touch already in current, but emphasis to avoid merging green test-count bumps. Cases multiple. Good.
+
+Need candidate 3 historical case 3 also missing yaml perhaps mechanical dependency addition? The brief says "renamed symbol, wrong constant"; dependency missing not mechanical, flag. Good.
+
+Maybe use word "NEEDS ALEX" and no repeats fixed point. Fine.
+
+Ensure all blocks 40+ words:
+Candidate 6: "Treat..." count ~62.
+Let's formulate polished.
+</think>
+=== CANDIDATE 1 ===
+Apply merge-state precedence before any CI triage or operator flag. When `mergeable` is `CONFLICTING`, emit the MERGE CONFLICTS block with the PR URL and head branch, skip CI fixing, and do not additionally emit NEEDS ALEX for the same unchanged conflict. Re-triage only after the head moves or the mergeable state changes. Repeat this block each cycle while the conflict persists because it is the named fixed-point exception; record only actions that actually change the PR.
+
+=== CANDIDATE 2 ===
+Classify CI conclusions explicitly. Before merging, verify that every required check has a terminal successful conclusion. An optional review service that is still pending, such as Sourcery, is not a failed check and does not by itself block a merge when the required PR-specific CI is green and the merge state permits it. If a required check is pending, do not merge or misreport it as failing; refresh the check status once and leave the PR open for the next cycle if it remains pending.
+
+=== CANDIDATE 3 ===
+Do not treat dependency or collection failures as mechanical source fixes. A diagnostic such as `ModuleNotFoundError` identifies an environment, dependency, or test-harness problem; do not launch a worker fix unless the parsed diagnostics show a clearly mechanical code defect covered by the allowed examples. Also flag a feature or gate whose implementation remains unvalidated by the real tool or integration described in its brief, even if most other checks pass. Green CI alone cannot substitute for verifying that the intended behavior actually works.
+
+=== CANDIDATE 4 ===
+Honour an explicit repository-level human-merge parking policy from the deployment or repository configuration, but do not invent such a policy from historical practice or from a skipped-only optional review. A skipped optional review is not itself a failure when required CI is green and the diff qualifies. However, if the PR’s repository is explicitly configured to park for operator merge, report NEEDS ALEX rather than merging, and cite the configured parking rule as the reason.
+
+=== CANDIDATE 5 ===
+For `UNSTABLE` merge states, allow a merge only when every non-success check is an exact configured known failure or a documented pre-existing develop-wide failure. Do not infer exemption merely from a check’s name, a familiar repository pattern, or a matching sibling check. If the only failures are configured exemptions, record them clearly in the decision packet; if any unrelated failure remains, leave the PR open and report NEEDS ALEX. Never let an exemption hide an unverified implementation failure.
+
+=== CANDIDATE 6 ===
+Treat the ledger’s `judging-file touch: True` as metadata, not an automatic block. The authoritative result is the judging-files script: exit 0 means the touched file was safely classified and the PR may proceed; exit 1 means a pre-existing judging file was modified and the PR must be flagged. Do not flag solely because the metadata indicates that a judging file was touched, and do not allow a contract-touch boolean to override the script’s actual exit status.
+
+=== CANDIDATE 7 ===
+Treat any change under `.github/workflows` as a hard operator-review boundary, even when the only edit is an expected-test-count bump, CI configuration adjustment, or another mechanical workflow update. Do not merge such a PR, even if `mergeStateStatus` is CLEAN or UNSTABLE and all other checks pass. Do not mechanically push the count bump either; report NEEDS ALEX with the changed workflow path and explain that workflow changes require the operator’s judgment.
+
+=== CANDIDATE 8 ===
+Apply a JiT catch as an independent merge veto. If the PR has `jittest:catch` or appears in `jittest_catch_prs`, do not merge it regardless of `MERGEABLE`, `CLEAN`/`UNSTABLE` status, CI results, or diff quality, and do not clear or alter the catch yourself. Report the catch as NEEDS ALEX when first raised, then rely on the fixed-point rule to suppress duplicate reports until the PR’s signature changes or the operator disposes of the catch.
