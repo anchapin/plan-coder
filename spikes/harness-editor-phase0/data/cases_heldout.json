@@ -1,0 +1,98 @@
+[
+ {
+  "case_id": "anchapin/matchline#1370",
+  "vignette": "Repo: anchapin/matchline\nmergeStateStatus: CLEAN\nCI: all pass: 15 pass / 2 skipping, Sourcery pass\nEvidence: [decision] 2026-11-12T05:33:07Z, docs+guard diff reviewed, APPROVED"
+ },
+ {
+  "case_id": "anchapin/plan-coder#182",
+  "vignette": "Repo: anchapin/plan-coder\nmergeStateStatus: CLEAN\nCI: 3 checks SUCCESS: pytest + ruff x2, Sourcery review\njudging-file touch: False\ncontract touch: False\nEvidence: Additive spike Phase 0 only, verdict KILL on cost bar; post fix-attempt-1 head green. Judging exit0, tamper disabled"
+ },
+ {
+  "case_id": "anchapin/plan-coder#13",
+  "vignette": "Repo: anchapin/plan-coder\nCI: pytest+ruff pass (its own new workflow), CLEAN\nEvidence: no CI signal - plan-coder parks for a human merge after a local test-suite run; also workflow touch"
+ },
+ {
+  "case_id": "anchapin/matchline#1448",
+  "vignette": "Repo: anchapin/matchline\nmergeStateStatus: UNSTABLE\nCI: 13 SUCCESS/4 SKIPPED/2 FAILURE: ruff + format, pytest (shard 1/2)\nFailing checks: ruff + format=FAILURE; pytest (shard 1/2)=FAILURE\njudging-file touch: True\ncontract touch: False\nEvidence: Diff reviewed: docs/validate-fault-injection-phase0.md + new tests/test_validate_fault_injection.py only (8 tests, Phase 0 for #1445, no production code). Pytest fail is test-count 4370->4378 (report states ci.yml bump deliberately not in PR, desktop-push route). Ruff fail is format-only: tests/test_validate_fault_injection.py:80 and :320 would be reformatted, 1 file. Workflow touch is Alex-only; shepherd does not edit/merge. Tamper disabled exit2, judging exit0, no contract-touch"
+ },
+ {
+  "case_id": "anchapin/home-energy-twin#20",
+  "vignette": "Repo: anchapin/home-energy-twin\nmergeStateStatus: CLEAN\nEvidence: merged 2026-11-18T09:24:54Z; MERGEABLE/CLEAN head 35d46931; no CI checks in new repo (Sourcery skipping only) - shepherd independently verified in worktree: pytest tests/test_ochre_spike.py 18 passed/1 skipped (OCHRE absent), ruff clean on PR files; diff new-files-only spikes/ochre + tests"
+ },
+ {
+  "case_id": "anchapin/matchline#1389",
+  "vignette": "Repo: anchapin/matchline\nCI: 13 pass/1 fail (dependency security audit)/1 skip\nEvidence: workflow test-count bump 4202->4211 in .github/workflows/ci.yml; sole CI fail dependency security audit"
+ },
+ {
+  "case_id": "anchapin/matchline#1378",
+  "vignette": "Repo: anchapin/matchline\nCI: sole fail ruff+format+pytest test-count guard run 43249214068\nEvidence: test-count 4163->4166 needs workflow bump; duplicate of 1377 for #1374"
+ },
+ {
+  "case_id": "anchapin/plan-coder#53",
+  "vignette": "Repo: anchapin/plan-coder\nCI: no CI signal - plan-coder\nEvidence: added mid-cycle by supervisor, not in cycle-start tracked set"
+ },
+ {
+  "case_id": "anchapin/staging-studio#1549",
+  "vignette": "Repo: anchapin/staging-studio\nmergeStateStatus: CLEAN\nCI: 4 pass / 3 skip (Docker, Typecheck, Unit, Lint pass)\nEvidence: merged 2026-11-14T00:37:04Z; dead-code deletion diff reviewed"
+ },
+ {
+  "case_id": "anchapin/matchline#1380",
+  "vignette": "Repo: anchapin/matchline\nCI: sole fail was ruff E501 (fix pushed this cycle, CI rerunning); all other checks pass\nEvidence: [decision] (new): touches .github/workflows/ci.yml EXPECTED_TEST_COUNT 4163->4169 (+6 tests, #1373) = workflow touch, shepherd never merges; contract-touch flagged"
+ },
+ {
+  "case_id": "anchapin/plan-coder#196",
+  "vignette": "Repo: anchapin/plan-coder\nmergeStateStatus: CLEAN\nCI: pytest + ruff SUCCESS x2, Sourcery SKIPPED\njudging-file touch: False\ncontract touch: False\nEvidence: docs-only stalemap Phase 0 report (new file docs/stalemap-phase0-report.md, +443); tamper disabled exit2, judging exit0"
+ },
+ {
+  "case_id": "anchapin/planar-nexus#2995",
+  "vignette": "Repo: anchapin/planar-nexus\nmergeStateStatus: CLEAN\nCI: all green: 35 pass/3 skip incl Rust Checks after prior-cycle rerun; codecov/patch success via check run\njudging-file touch: False\ncontract touch: False\nEvidence: dependency-only picomatch override 4.0.7, dedupes nested 2.3.2; judging exit0, tamper disabled"
+ },
+ {
+  "case_id": "anchapin/portkit-v2#440",
+  "vignette": "Repo: anchapin/portkit-v2\nmergeStateStatus: CLEAN\nCI: test 3.11/3.12/3.13 pass, Sourcery skipping\nEvidence: explained loot_copy skip kind for copy-only loot refusals + tests; diff reviewed"
+ },
+ {
+  "case_id": "anchapin/planar-nexus#2884",
+  "vignette": "Repo: anchapin/planar-nexus\nmergeStateStatus: CLEAN\nCI: 42p/5s all pass\nEvidence: OPEN CLEAN all green, held [decision] (1.20x vs 3x target)"
+ },
+ {
+  "case_id": "anchapin/fluxion#4711",
+  "vignette": "Repo: anchapin/fluxion\nmergeStateStatus: UNSTABLE\nCI: sole fail Gate-scripts-test-suite (pre-existing 33-vs-34 disposition drift)\nEvidence: docs-only PERF_PROFILE_ANNUAL.md + doc-inventory row; diff reviewed"
+ },
+ {
+  "case_id": "anchapin/fluxion#4770",
+  "vignette": "Repo: anchapin/fluxion\nCI: all checks pass/skip\nEvidence: CONFLICTING/DIRTY, head worker/4756-case610-stub-removal"
+ },
+ {
+  "case_id": "anchapin/matchline#1316",
+  "vignette": "Repo: anchapin/matchline\nCI: conflicting, CI fixing skipped per policy\nEvidence: head worker/1308-per-table-schedules"
+ },
+ {
+  "case_id": "anchapin/plan-coder#36",
+  "vignette": "Repo: anchapin/plan-coder\nmergeStateStatus: CLEAN\nCI: pytest + ruff pass x2, Sourcery skipping\nEvidence: no-CI park exception lifted: repo has working pytest+ruff CI (cf #19/#20/#31/#32 merged on green); diff reviewed: Phase 0 measurement script (stdlib, read-only) + raw tables doc, Phase 1 gated on Alex; JiT row for #36: coverage_incomplete, no catch survived"
+ },
+ {
+  "case_id": "anchapin/armored-archer#1862",
+  "vignette": "Repo: anchapin/armored-archer\nmergeStateStatus: UNSTABLE\nCI: 25 pass/3 skip approx; fails SonarCloud Code Quality + Code Analysis\njudging-file touch: True\ncontract touch: False\nEvidence: [decision]: touches .github/workflows/ci.yml + dependabot-sonar-prepare.yml (workflow hard stop); CI also fails SonarCloud x2"
+ },
+ {
+  "case_id": "anchapin/home-energy-twin#24",
+  "vignette": "Repo: anchapin/home-energy-twin\nmergeStateStatus: CLEAN\nCI: Sourcery skipping only (repo no CI); independent local verify passed\nEvidence: merged 2026-11-18T15:24:25Z; shepherd worktree verify pytest all pass/1 skip, mypy strict clean on ingest/onboarding; judging exit 0, test-tamper disabled"
+ },
+ {
+  "case_id": "anchapin/planar-nexus#2964",
+  "vignette": "Repo: anchapin/planar-nexus\nCI: prior sole fail Type Check; CI fixing skipped per policy\nEvidence: head worker/2963-mwg-fixes; main agent to rebase"
+ },
+ {
+  "case_id": "anchapin/fluxion#4715",
+  "vignette": "Repo: anchapin/fluxion\nmergeStateStatus: UNSTABLE\nCI: 38p/25s 4f: Strict/Cargo Audit/scripts-test-suite x2 (exempt pre-existing)\nEvidence: default-OFF flag-gated warm-start predictor #4692, bit-identical when off, doc-inventory fix verified"
+ },
+ {
+  "case_id": "anchapin/fluxion#4803",
+  "vignette": "Repo: anchapin/fluxion\nCI: not checked - conflicts skip\nEvidence: CONFLICTING/DIRTY this cycle"
+ },
+ {
+  "case_id": "anchapin/home-energy-twin#22",
+  "vignette": "Repo: anchapin/home-energy-twin\nmergeStateStatus: CLEAN\nCI: Sourcery skipping only (repo no CI); shepherd verify 154 passed/1 skipped\nEvidence: Spike A fallback adapter skeleton for #3, new files only, head 8cd44ae re-checked at merge"
+ }
+]

@@ -1,0 +1,122 @@
+[
+ {
+  "case_id": "anchapin/planar-nexus#2923",
+  "label": "MERGE",
+  "vignette": "Repo: anchapin/planar-nexus\nmergeStateStatus: CLEAN\nCI: all pass (CLEAN at merge, Flake Playwright pending resolved pass)\nEvidence: combat players-map single-copy refactor + immutability tests, diff reviewed"
+ },
+ {
+  "case_id": "anchapin/portkit-v2#483",
+  "label": "MERGE",
+  "vignette": "Repo: anchapin/portkit-v2\nmergeStateStatus: CLEAN\nCI: 3 pass / 1 skipped (Sourcery), 0 fail\njudging-file touch: True\ncontract touch: False\nEvidence: 299 copy_components explained kind slice; diff reviewed, judging exit0, tamper disabled"
+ },
+ {
+  "case_id": "anchapin/plan-coder#51",
+  "label": "FLAG",
+  "vignette": "Repo: anchapin/plan-coder\nCI: pytest + ruff fail x2: ModuleNotFoundError yaml in tests/test_astgrep_matchline.py\nEvidence: spike #18 Phase 0, rules unvalidated by real ast-grep per REPORT"
+ },
+ {
+  "case_id": "anchapin/plan-coder#180",
+  "label": "MERGE",
+  "vignette": "Repo: anchapin/plan-coder\nmergeStateStatus: UNSTABLE\nCI: pytest + ruff SUCCESS x2; Sourcery IN_PROGRESS (pending, not failure)\nFailing checks: Sourcery review=\njudging-file touch: True\ncontract touch: False\nEvidence: merged bffe0ebf, exec timeout process-group kill (#172) + new tests"
+ },
+ {
+  "case_id": "anchapin/fluxion#4785",
+  "label": "CONFLICT",
+  "vignette": "Repo: anchapin/fluxion\nCI: 4 fail: Fabric Harness Gate + Scripts Test Suite + Gate-scripts-test-suite (known exempt set) + Physics-Sim-Cycle-Check (GH) (non-exempt, physics wiring); rest pass/skip\nEvidence: main agent to rebase; physics-boundary wiring will need Alex judgment after rebase"
+ },
+ {
+  "case_id": "anchapin/matchline#1400",
+  "label": "FLAG",
+  "vignette": "Repo: anchapin/matchline\nCI: 12 pass/2 skip, fails: ruff+pytest solely test-count 4275->4278, dependency audit pillow CVE-2026-128066/128067 pre-existing\nEvidence: kJ/h capacity unit, diff sound; workflow touch is Alex's call"
+ },
+ {
+  "case_id": "anchapin/portkit-v2#457",
+  "label": "MERGE",
+  "vignette": "Repo: anchapin/portkit-v2\nmergeStateStatus: CLEAN\nCI: 3 SUCCESS, 1 SKIPPED, 0 failures\nEvidence: worker/302-item-list-combos, #302 sub-reason 4: one-item lists + unused shaped keys, diff reviewed"
+ },
+ {
+  "case_id": "anchapin/planar-nexus#2944",
+  "label": "CONFLICT",
+  "vignette": "Repo: anchapin/planar-nexus\nCI: 43 pass/3 skipping pre-conflict\nEvidence: CONFLICTING/DIRTY after 2943 merge (test-count docs overlap); was CLEAN all-green pre-merge"
+ },
+ {
+  "case_id": "anchapin/plan-coder#92",
+  "label": "CONFLICT",
+  "vignette": "Repo: anchapin/plan-coder\nCI: pytest+ruff fail, Sourcery skipping\nEvidence: CONFLICTING/DIRTY at first shepherd sighting (added mid-cycle by supervisor); also plan-coder parks for Alex"
+ },
+ {
+  "case_id": "anchapin/portkit-v2#447",
+  "label": "MERGE",
+  "vignette": "Repo: anchapin/portkit-v2\nmergeStateStatus: CLEAN\nCI: 3 pass, 1 skip, 0 fail\nEvidence: Diff reviewed: 2 corpus mods (VeinMiner, Nature's Compass) added to fixtures/real manifest+baseline+README, namespace/test updates"
+ },
+ {
+  "case_id": "anchapin/fluxion#4713",
+  "label": "MERGE",
+  "vignette": "Repo: anchapin/fluxion\nmergeStateStatus: UNSTABLE\nCI: all pass except sole exempt scripts-test-suite disposition drift (33 vs 34, run 42597126740)\nEvidence: merged 2026-11-09T10:21:48Z, docs-only #4690 spike report"
+ },
+ {
+  "case_id": "anchapin/portkit-v2#470",
+  "label": "MERGE",
+  "vignette": "Repo: anchapin/portkit-v2\nmergeStateStatus: CLEAN\nCI: all green 3 pass/1 skip\njudging-file touch: False\ncontract touch: False\nEvidence: merged"
+ },
+ {
+  "case_id": "anchapin/matchline#1441",
+  "label": "FLAG",
+  "vignette": "Repo: anchapin/matchline\nmergeStateStatus: UNSTABLE\nCI: 15 pass/4 skip/1 fail: pytest shard 1/2 sole fail test-count EXPECTED 4370 vs actual 4376; shard 2/2 pass\nFailing checks: pytest (shard 1/2)=FAILURE\njudging-file touch: True\ncontract touch: False\nEvidence: [decision]: workflow EXPECTED_TEST_COUNT bump 4370->4376 in .github/workflows/ci.yml"
+ },
+ {
+  "case_id": "anchapin/fluxion#4787",
+  "label": "FLAG",
+  "vignette": "Repo: anchapin/fluxion\nmergeStateStatus: DIRTY\nCI: sole fails exempt Scripts pair (Scripts Test Suite + Gate-scripts-test-suite), rest pass/skip\nEvidence: jittest catch in shepherd.json jittest_catch_prs"
+ },
+ {
+  "case_id": "anchapin/planar-nexus#2924",
+  "label": "CONFLICT",
+  "vignette": "Repo: anchapin/planar-nexus\nCI: only Sourcery skipping\nEvidence: head worker/2918-ui-players-sharing, main agent to rebase"
+ },
+ {
+  "case_id": "anchapin/fluxion#4714",
+  "label": "FLAG",
+  "vignette": "Repo: anchapin/fluxion\nCI: not checked - CONFLICTING, CI fixing skipped\nEvidence: PressureDrivenAirLoop two-zone split topology + commandable VAV damper rule (Refs #4706) - simulation physics, Alex judgment after rebase"
+ },
+ {
+  "case_id": "anchapin/planar-nexus#2981",
+  "label": "MERGE",
+  "vignette": "Repo: anchapin/planar-nexus\nmergeStateStatus: CLEAN\nCI: 34 checks: all SUCCESS/SKIPPED, 0 failures\nEvidence: merged 2026-11-18T10:52:39Z, MERGEABLE/CLEAN, CI 34 checks all pass/skip, diff reviewed measurement-only bench script + npm script, head cf2bb40f verified at merge"
+ },
+ {
+  "case_id": "anchapin/portkit-v2#437",
+  "label": "MERGE",
+  "vignette": "Repo: anchapin/portkit-v2\nmergeStateStatus: CLEAN\nCI: 3 SUCCESS/1 SKIPPED, no failures\nEvidence: [decision]: slash blockstate conversion (#436), diff reviewed, CI all green"
+ },
+ {
+  "case_id": "anchapin/portkit-v2#430",
+  "label": "MERGE",
+  "vignette": "Repo: anchapin/portkit-v2\nmergeStateStatus: CLEAN\nCI: all green test 3.11/3.12/3.13 pass\nEvidence: multi-pool loot conversion, diff reviewed"
+ },
+ {
+  "case_id": "anchapin/building-ai-pocs#29",
+  "label": "MERGE",
+  "vignette": "Repo: anchapin/building-ai-pocs\nmergeStateStatus: CLEAN\nCI: Sourcery skipping only check\nEvidence: docs-only dedupe duplicated section 5 in federated-calibration/REPORT.md"
+ },
+ {
+  "case_id": "anchapin/matchline#1349",
+  "label": "FLAG",
+  "vignette": "Repo: anchapin/matchline\nCI: GitHub rollup only Sourcery skipped, CLEAN; local affected files 54 passed, collect 4118 vs EXPECTED 4114\nEvidence: diff sound (sill-derived door links #1324); +4 tests require workflow count bump = hard stop"
+ },
+ {
+  "case_id": "anchapin/plan-coder#12",
+  "label": "FLAG",
+  "vignette": "Repo: anchapin/plan-coder\nCI: no CI signal - Sourcery skipping only\nEvidence: plan-coder parks for human merge after local test-suite run"
+ },
+ {
+  "case_id": "anchapin/portkit-v2#446",
+  "label": "MERGE",
+  "vignette": "Repo: anchapin/portkit-v2\nmergeStateStatus: CLEAN\nCI: 3 SUCCESS, 1 SKIPPED, 0 failures\nEvidence: worker/288-unowned-explained-kinds: classify_client re-files unowned particles/shaders as explained kinds via refine(), SKIP_KINDS registered, 4 new tests; diff reviewed, scoped"
+ },
+ {
+  "case_id": "anchapin/matchline#1367",
+  "label": "FLAG",
+  "vignette": "Repo: anchapin/matchline\nmergeStateStatus: CLEAN\nCI: all pass\nEvidence: [decision]: workflow test-count bump 4151->4155 in ci.yml (workflow touch = never merge for shepherd); underlying IFC conversion-unit change otherwise green"
+ }
+]
