@@ -173,6 +173,12 @@ def load_list_at_base(repo_dir: str, base_sha: str,
 def classify_pr(changed: list[tuple[str, str]],
                 extra: set[str] | None = None,
                 exclude: set[str] | None = None) -> dict:
+    """Classify a PR's changed files into judging-file dispositions.
+
+    A contract flag's one-line reason is "edits CONTRACT.md" (issue #216)
+    — the same string the shepherd prompt's step 2f emits, so the
+    script's reason and the prompt's merge policy never disagree.
+    """
     extra = extra or set()
     exclude = exclude or set()
     per_file = []
@@ -195,13 +201,18 @@ def classify_pr(changed: list[tuple[str, str]],
                 counts["creation"] = counts.get("creation", 0) + 1
             elif status in ("M", "D"):
                 disposition = "flag"
+                if cls == "contract":
+                    flag_reason = "edits CONTRACT.md"
+                else:
+                    flag_reason = (
+                        f"{path} ({FLAG_CLASSES[cls]}): pre-existing "
+                        f"{cls.replace('_', ' ')} modified by this PR")
                 flags.append({
                     "path": path,
                     "status": status,
                     "judge_class": cls,
                     "flag_class": FLAG_CLASSES[cls],
-                    "reason": f"{path} ({FLAG_CLASSES[cls]}): pre-existing "
-                              f"{cls.replace('_', ' ')} modified by this PR",
+                    "reason": flag_reason,
                 })
         elif cls in ROUTINE_CLASSES:
             disposition = "routine"
@@ -209,9 +220,12 @@ def classify_pr(changed: list[tuple[str, str]],
                          "judge_class": cls, "disposition": disposition})
     reason = ""
     if flags:
-        named = "; ".join(f["reason"] for f in flags)
-        reason = (f"judging-file flag: {len(flags)} pre-existing judging "
-                  f"file(s) modified — {named}")
+        if all(f["judge_class"] == "contract" for f in flags):
+            reason = "edits CONTRACT.md"
+        else:
+            named = "; ".join(f["reason"] for f in flags)
+            reason = (f"judging-file flag: {len(flags)} pre-existing judging "
+                      f"file(s) modified — {named}")
     return {"flagged": bool(flags), "reason": reason, "flags": flags,
             "counts": counts, "files": per_file}
 
