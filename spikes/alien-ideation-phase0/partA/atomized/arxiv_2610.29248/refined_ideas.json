@@ -1,0 +1,52 @@
+{
+ "ratings": [
+  {
+   "idea": "One-step image editing can stabilize its control field by estimating source-to-target transport fields at two nearby diffusion-noise levels and combining them with fixed temporal weights. The resulting field supplies both a local edit direction and a local edit magnitude, reducing sensitivity to the choice of a single noise level while preserving spatial update semantics.",
+   "rationale": "The idea is self-contained and describes both the mechanism\u2014averaging transport estimates from nearby diffusion-noise levels\u2014and its purpose: reducing noise-level sensitivity while retaining local direction and magnitude information. Although it uses diffusion-editing terminology, a reader can understand the transferable principle of stabilizing a spatial update signal through nearby independent estimates.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Local reliability can be estimated by comparing two independently constructed endpoint fields at each spatial location. A useful consistency score normalizes their discrepancy by the magnitude of the original control signal, so absolute disagreement is interpreted relative to the strength of the edit rather than treated as an absolute error. The score measures field stability, not semantic correctness or explicit object membership.",
+   "rationale": "The atom clearly defines the reliability signal, explains the normalization and why it matters, and importantly distinguishes stability from semantic validity. The comparison between independently constructed endpoint fields is specific enough to be operational without relying on an unexplained method name.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A reliability score can be incorporated into control-field optimization as a spatially varying penalty: control energy placed at locations with low endpoint agreement is more costly than energy placed at consistent locations. Combining this penalty with a distance-to-original-field objective produces a redistribution that retains the original field's local directions while modifying their strengths according to reliability.",
+   "rationale": "This presents a complete optimization mechanism and explains its effect: reliability-dependent costs redistribute magnitude while preserving direction. It is transferable across applications that regularize spatial fields using a local confidence or consistency estimate, and it contains no major unexplained references.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Preserving the total squared magnitude of an editing control field during spatial redistribution prevents a system from improving locality merely by weakening the entire edit. Under an equal-energy constraint, energy removed from unreliable regions must be reallocated to other regions, making the update a genuine change in spatial energy allocation rather than a global attenuation.",
+   "rationale": "The insight is fully standalone and identifies an important distinction between reallocating and merely attenuating an edit. It explains the constraint, the resulting transfer of energy, and why the distinction matters for evaluating locality improvements.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A global equal-energy constraint over spatial locations can yield a closed-form local scaling rule. If each location has a penalty coefficient a_p, the optimal field is u_ER(p) = u_C(p)/(a_p + eta), where one shared scalar eta is selected so that the sum of local squared magnitudes equals the original total energy. All local multipliers are positive, so the optimization preserves each control direction and changes only its magnitude.",
+   "rationale": "The mathematical mechanism is valuable and largely understandable, but the symbols u_ER and u_C are not explicitly identified, and the relationship between a_p and the reliability penalty is only implicit. A reader unfamiliar with the source paper would need to infer that u_C is the unconstrained or baseline control field. Defining the symbols and the role of a_p would make the atom fully self-contained.",
+   "quality": "medium",
+   "revised_idea": "For a baseline control field u_C and positive location-dependent penalty coefficients a_p, equal-energy constrained optimization yields u_ER(p) = u_C(p)/(a_p + eta), where the shared scalar eta is chosen so that sum_p ||u_ER(p)||^2 equals the baseline field's total squared magnitude. Because every multiplier 1/(a_p + eta) is positive, the update preserves each local direction and changes only its magnitude."
+  },
+  {
+   "idea": "The shared scalar required by equal-energy spatial rescaling can be found efficiently with one-dimensional bisection because the total rescaled energy is a continuous, strictly decreasing function of the scalar over its feasible interval. This reduces the redistribution to channel reductions, element-wise arithmetic, and O(KCHW) work for K bisection iterations on a C-by-H-by-W latent tensor, without requiring additional neural-network evaluations, training, inversion trajectories, or backpropagation.",
+   "rationale": "The atom explains why bisection is valid through continuity and strict monotonicity, gives the computational cost, and makes the practical advantage explicit. The tensor dimensions and iteration count are defined, so the idea is standalone and highly transferable to constrained rescaling problems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Reliability-guided field rescaling differs from mask-based editing because it does not explicitly decide which semantic region may be edited. Instead, it determines where the available editing energy should be allocated among locations already proposed by a transport field. Consequently, it can suppress or amplify existing directions but cannot correct an intrinsically wrong edit direction, making it complementary to semantic localization or direction-changing mechanisms.",
+   "rationale": "The idea clearly contrasts two intervention types and articulates a crucial limitation: magnitude rescaling cannot repair an incorrect direction. Its explanation of the transport field as the source of proposed edits is sufficient, and the insight transfers broadly to confidence-guided scaling versus semantic selection or direction correction.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Spatial control-energy shares provide a quantitative view of reliability-guided redistribution. If pi_p is a location's original fraction of total control energy and m_p is its rescaling multiplier, its new share is m_p^2 times the original share. This expresses the method's purpose as changing the distribution of editing strength while keeping the aggregate strength fixed, rather than increasing the overall edit budget.",
+   "rationale": "The atom defines the original energy share and rescaling multiplier, gives the resulting share relation, and interprets its consequence. It is concise, mathematically self-contained, and captures the transferable distinction between redistribution of a fixed energy budget and increasing that budget.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

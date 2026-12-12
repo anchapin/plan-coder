@@ -1,0 +1,70 @@
+{
+ "ratings": [
+  {
+   "idea": "A complex engineering task can be represented by an executable recipe that serves as its single source of truth. The recipe declares a task family, parameterized design operations, linked constraints, resolved parameter values, and a random seed. Executing it deterministically reconstructs the design and every associated artifact, which provides provenance, reproducibility, and synchronization across inputs and references.",
+   "rationale": "The idea is self-contained and clearly identifies both the mechanism\u2014a parameterized, seeded executable recipe\u2014and its benefits, including reproducibility, provenance, and artifact synchronization. The components of the recipe are explained well enough for a reader outside the source domain, and the insight transfers to other generative or provenance-sensitive systems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Constrained generators should model feasible relationships among parameters rather than sample variables independently. For example, feature dimensions may determine connectivity, wall thickness, clearance, or mating compatibility, while shared fit parameters must propagate across an assembly. Encoding these dependencies in the generation space produces geometrically meaningful candidates and reduces the need for downstream rejection of disconnected or physically implausible designs.",
+   "rationale": "The contrast between independent sampling and dependency-aware generation is explicit, and the examples show what the constraints represent and why they matter. The idea is understandable to a foreign reader and captures a broadly transferable principle for constrained generation.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A single shared semantic and geometric state can serve as the origin for multiple task representations. Exact boundary-representation geometry may be accompanied by feature operations, dimensions, locations, required-material regions, clearance regions, component identities, connector frames, mates, contacts, and degrees of freedom. Public observations such as drawings, masked annotations, and unplaced parts can then be projected from this state rather than authored independently, preventing contradictory artifacts.",
+   "rationale": "The idea clearly defines the shared state and explains how different representations are derived from it. Although it contains several engineering-specific terms, the surrounding explanation makes their roles apparent, and the general principle\u2014that independently authored outputs should be projections of one authoritative state\u2014has clear cross-domain value.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Assembly constraints can be represented as a mate graph whose edges define relationships between component connector frames. Poses are propagated deterministically from a grounded component, and alternative paths through the graph can be checked for agreement. This graph-level consistency test detects ambiguous or contradictory assemblies that would pass a check based only on the first placement computed.",
+   "rationale": "The mechanism is mostly clear: graph edges encode relational constraints, poses are propagated from a fixed component, and multiple graph paths provide an internal consistency check. However, the term \"grounded component\" is not explicitly defined, and the distinction between deterministic propagation and ambiguity detection would be clearer if the fixed reference frame were stated. The insight is valuable and readily repairable.",
+   "quality": "medium",
+   "revised_idea": "Assembly constraints can be encoded as a mate graph whose edges relate the connector frames of different components. Propagating component poses from a component fixed in a reference frame and checking whether alternative constraint paths yield the same poses can expose contradictory or ambiguous assemblies that a single placement calculation would miss."
+  },
+  {
+   "idea": "Task difficulty can be varied by controlling what information is exposed from a fully specified design. Masking numerical callout fields while retaining leaders, symbols, or slot identifiers creates progressively easier annotation-recovery tasks without changing the underlying ground truth. Similarly, partitioning a design into an unplaced component set, an assembly drawing, and a bill of materials exposes different structural evidence while withholding the solved arrangement.",
+   "rationale": "The idea explicitly connects information exposure to controlled task difficulty while preserving a common ground truth. It gives concrete examples of masking and partitioning, and the mechanism and purpose are easy to understand even for a researcher unfamiliar with engineering drawings.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Stage-wise validation can separate construction correctness from agreement among derived artifacts. Geometry checks test Boolean validity, solid count, connectivity, feature constraints, connector compatibility, interference, contact, and kinematic consistency, while artifact checks test drawing coverage, callout placement, export freshness, and cross-file correspondence. This distinguishes an invalid design from a valid design packaged with incomplete or inconsistent annotations.",
+   "rationale": "The idea clearly divides validation into geometric correctness and presentation or artifact consistency, explains the relevant checks, and states the diagnostic value of that separation. The checklist-like detail does not obscure the underlying transferable insight, and the distinction remains understandable outside engineering.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Constraint-guided local regeneration can repair a failing candidate without discarding the entire generation run. Feedback can target an invalid feature, a conflicting placement, or an overcrowded drawing layout, after which changes are propagated to every dependent artifact. This approach combines constraint-based synthesis with validation-driven repair while preserving consistency through a shared underlying design state.",
+   "rationale": "The idea identifies a reusable repair strategy, explains how validation feedback localizes the change, and makes the consistency mechanism explicit through propagation from a shared state. It communicates both what the approach does and why it is preferable to restarting an entire generation run.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A public-private artifact contract makes task generation auditable by separating solver-visible observations from hidden references. Public bundles contain only the required inputs and instructions, whereas private bundles contain exact geometry, topology, semantic relationships, or annotation records. Validating the reference submission through the same packaging and scoring path used for solver submissions ensures that every generated task is complete and mechanically evaluable.",
+   "rationale": "The idea defines both sides of the contract, explains the auditability benefit, and provides a concrete mechanism for guaranteeing evaluability. The separation between visible inputs and hidden references is broadly applicable to benchmark and task-generation systems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Reconstruction can be evaluated without a learned visual judge by aligning a valid candidate and reference under one rigid transformation and scoring shape agreement, local interface agreement, and topology agreement separately. Shape can combine bidirectional surface matching with volumetric intersection, interfaces can test required material and forbidden clearance regions, and topology can compare connected components, handles or cycles, and enclosed voids. This decomposition distinguishes globally similar models from solutions that preserve both overall form and critical local structure.",
+   "rationale": "The idea clearly explains the evaluation decomposition, provides operational details for each component of the score, and states why separate metrics are more diagnostic than a holistic visual judgment. Terms such as surface matching, volumetric intersection, and topology features are explained sufficiently by context, making the insight understandable and transferable to other reconstruction tasks.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Structured annotation prediction can be scored through one-to-one matching of predicted callouts to reference records by page and location, with optional slot identifiers resolving ambiguous positions. Numerical values are compared under role-specific tolerances, such as millimeter tolerances for lengths and degree tolerances for angles, while counts may require exact equality. Including extra predicted fields in the denominator discourages selective guessing and rewards complete recovery.",
+   "rationale": "The matching rule, treatment of ambiguity, role-dependent numeric comparison, and penalty for extras are all explicit. The idea explains why each choice supports fair mechanical evaluation, and its structure transfers to structured prediction tasks beyond engineering drawings.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Assembly solutions can provide two independently checkable forms of evidence: structured relational declarations and assembled boundary-representation geometry. The structured evidence describes component inventory, instance poses, mate endpoints, connector frames, interference and contact relationships, and residual degrees of freedom, while the geometry is decomposed into solids and compared with the hidden assembly. Evaluating the sources independently permits partial credit without allowing an incorrect relational record to mask correct geometric placement or vice versa.",
+   "rationale": "The idea defines the two evidence channels, explains what each contains, and clearly states why independent evaluation is preferable to a single fused score. The distinction between declarative relationships and realized geometry is understandable to a foreign reader and generalizes to tasks with multiple partially correct representations.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "ratings": [
+  {
+   "idea": "Analytic token freezing in rectified-flow diffusion replaces repeated neural-network evaluations with a predetermined Euler trajectory. When a token at state x_k is assigned a fixed destination c, the velocity v = (x_k - c) / \u03c3_k makes the remaining state satisfy x_t - c = (\u03c3_t / \u03c3_k)(x_k - c), so the token reaches c exactly when the noise level reaches zero. This turns an unchanged region into a mathematically deterministic computation rather than an approximate cache.",
+   "rationale": "The idea gives a concrete mathematical mechanism, defines the relevant state variables, and explains both how and why a frozen token can be advanced without another neural-network evaluation. Although rectified-flow diffusion is a specialized setting, the relation between the velocity, noise level, and destination makes the insight understandable to a researcher from adjacent generative-modeling or numerical-methods fields.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A robust edit-region selector can identify active tokens by comparing one-step clean-image predictions with a reference image and measuring the average prediction distance over several warm-up steps. A median-plus-two-MAD threshold separates high-deviation active tokens from likely unchanged tokens, while one-token dilation reduces artifacts caused by attention and decoder mixing. If the median deviation indicates that most of the image changed, the system can disable spatial freezing and fall back to processing the whole image.",
+   "rationale": "The underlying idea\u2014robustly detecting which spatial regions require computation and safely falling back when the presumed edit region is too large\u2014is transferable. However, the original wording is highly procedural and assumes that the reader knows what warm-up steps, one-token dilation, and spatial freezing mean in this particular editing pipeline, limiting its standalone value.",
+   "quality": "medium",
+   "revised_idea": "A robust edit-region selector can estimate which image tokens need further computation by comparing model-generated clean-image predictions with a reference during early denoising steps and flagging tokens whose deviations exceed a median-plus-two-median-absolute-deviation threshold. Dilating the detected region by one token can compensate for contextual mixing, while a high overall deviation should trigger full-image processing rather than freezing a region that is probably still changing."
+  },
+  {
+   "idea": "Frozen diffusion regions can use the model's one-step clean-latent estimate as their destination instead of copying the reference image. This preserves the model's own predicted trajectory for unchanged regions and avoids forcing a pixel-exact reference outcome that may differ from what the full generative model would have produced. The destination, or anchor, is selected during warm-up and can be replaced during a later refresh step.",
+   "rationale": "The idea clearly distinguishes two plausible destination definitions and explains the central consequence: anchoring to a model prediction preserves generative consistency better than copying an external reference. The warm-up and refresh qualifications are understandable, and the insight transfers to systems that freeze or reuse partial computations in generative models.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Frozen tokens can remain semantically available to active tokens without being recomputed by storing their key and value representations in a prefix attention cache. When a token is frozen, its key and value vectors are computed once and appended to the cached instruction or image context; later active tokens attend to those entries while the frozen latent itself follows an analytical trajectory. This separates a token's state update, which can be predetermined, from its contextual influence on other tokens, which can be reused.",
+   "rationale": "The idea explains the mechanism and its purpose clearly: cached key-value representations preserve a frozen token's influence on attention even though its own latent state is advanced analytically. The explicit distinction between state evolution and contextual influence makes this a useful, broadly applicable insight about accelerating transformer-based generation.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "First-order temporal feature caching can accelerate denoising by forecasting a token's next feature from its recent feature derivative rather than copying the previous feature unchanged. A change threshold controls the approximation-computation trade-off: lower thresholds cause more features to be recomputed, while higher thresholds permit more aggressive extrapolation. Applying this cache only to an active edit region limits approximation to tokens whose features are still changing.",
+   "rationale": "The idea presents a clear reusable mechanism, identifies the controlling approximation-versus-computation trade-off, and explains why restricting the approximation to changing regions reduces risk. Although the term first-order extrapolation comes from numerical methods, the forecasting mechanism and threshold behavior are sufficiently explained for a foreign reader.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Spatial redundancy and temporal redundancy can be combined as complementary forms of inference acceleration. Spatial freezing reduces the cost of every remaining token computation by assigning settled regions predetermined trajectories, while temporal caching reduces the cost of successive denoising steps for the still-active region. Because spatial reduction lowers the price of cache approximation, the temporal cache can use a more conservative threshold without bearing the entire acceleration burden by itself.",
+   "rationale": "The central insight\u2014that spatial and temporal reuse solve different parts of the computation problem and can be composed\u2014is valuable. However, the wording assumes familiarity with the source system's definitions of active regions, spatial freezing, and temporal-cache thresholds, and it does not explicitly describe the approximation risk involved in using a more conservative threshold.",
+   "quality": "medium",
+   "revised_idea": "Spatial and temporal redundancy offer complementary acceleration: analytically freezing unchanged image regions reduces the cost of every subsequent token computation, while temporal feature caching reduces the cost of repeated denoising steps within regions that are still changing. Combining them permits conservative temporal approximations because the spatial mechanism has already removed much of the computation and therefore absorbs a larger share of the approximation risk."
+  },
+  {
+   "idea": "The maximum achievable speed-up of a diffusion-editing schedule is bounded by the number of unavoidable full transformer steps, even if every compact or cached step were free. A latency model of the form T = T_fixed + n_full C + n_comp(\u03c1\u0304C + o) + n_cache c exposes this ceiling: full steps determine the best possible acceleration, the active-token fraction \u03c1\u0304 determines compact-step cost, and cache-step cost c determines the value of temporal reuse.",
+   "rationale": "The idea usefully frames acceleration as a latency-budget problem rather than an isolated algorithmic comparison, and the ceiling argument is clear. However, the equation is not fully standalone because it does not explicitly define the fixed overhead, full-step cost, compact-step overhead, number of cache steps, or precisely how the average active-token fraction scales compact-step cost.",
+   "quality": "medium",
+   "revised_idea": "The maximum speed-up of a diffusion-editing schedule is determined by its unavoidable full-transformer steps, even if every reduced or cached step were free. In the latency model T = T_fixed + n_full C + n_comp(\u03c1\u0304C + o) + n_cache c, T_fixed is fixed overhead, C is the cost of a full step, n_full and n_comp count full and compact steps, \u03c1\u0304 is the average fraction of tokens processed in a compact step, o is compact-step overhead, n_cache is the number of cached steps, and c is the cost per cached step."
+  },
+  {
+   "idea": "An optional full refresh provides a mechanism for reconciling long-horizon spatial freezing with a changing active trajectory. A later full transformer step recomputes clean-latent anchors and replaces the cached key and value states of frozen tokens, allowing their destinations and contextual representations to adapt to the current denoising state. Removing the refresh lowers the number of full steps and raises the theoretical speed ceiling, whereas retaining it provides a way to revise stale frozen-region information.",
+   "rationale": "The idea clearly states the accuracy-versus-latency trade-off and explains how refreshing stale anchors and attention-cache states restores consistency with the current denoising trajectory. All major components are understandable without external context, and the principle generalizes to other systems that cache or freeze intermediate representations over long iterative computations.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

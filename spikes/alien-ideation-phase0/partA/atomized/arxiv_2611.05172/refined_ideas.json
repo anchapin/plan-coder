@@ -1,0 +1,76 @@
+{
+ "ratings": [
+  {
+   "idea": "PadLoc treats indoor localization against a known floor plan as partial geometric registration rather than as a dense search over all three-dimensional poses. Depth rays are projected into a local two-dimensional scan containing wall-hit, observed-free, and unobserved cells. This representation preserves the distinction between positive evidence of a wall, negative evidence of free space, and missing evidence caused by sensor limitations.",
+   "rationale": "The idea clearly reframes indoor localization as partial registration against a known map and explains the three-cell representation used to achieve it. A foreign researcher can understand how wall, free-space, and unknown evidence differ and why preserving that distinction matters. Although PadLoc is named, the method name is not doing the explanatory work.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Masked normalized cross-correlation allows a partial observation to be registered against a complete reference map without penalizing unobserved regions. Correlation statistics are computed only over overlapping observed cells, with wall hits weighted more heavily than observed free space. This lets a sensor that sees only part of a room match the corresponding portion of a floor plan while ignoring areas that were never measured.",
+   "rationale": "The mechanism, the role of masking, and the importance of weighting wall hits are all explained. The idea is self-contained, transferable to other partial-map matching problems, and clearly connects the statistical treatment of overlap to robust registration.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "FFT-based masked correlation converts exhaustive planar matching into a dense translation field with computational cost proportional to the size of the reference map times its logarithm. Reference transforms can be cached, and translations with insufficient overlap can be rejected. The complete correlation field is retained because it contains alternative plausible registrations that a single maximum-score location would discard.",
+   "rationale": "The idea explains both the efficiency mechanism and a consequential design choice: retaining the full correlation field rather than only its global maximum. The stated computational scaling, caching opportunity, and overlap rejection make the insight useful beyond the original localization system.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A compact heading shortlist can replace exhaustive rotation search by exploiting the dominant orientations of indoor walls. PadLoc accumulates wall segments with a Hough transform, builds a modulo-180-degree orientation histogram, and correlates it with a similar histogram from the floor plan. A smoothed von Mises mixture and exponential moving average track the orientation over time, while adding each 180-degree counterpart preserves which side of a wall or corridor the sensor occupies.",
+   "rationale": "The core transferable insight\u2014restricting heading search by correlating dominant structural orientations\u2014is clear, and the procedural mechanisms are mostly explained. However, the final claim about adding 180-degree counterparts is ambiguous: such counterparts ordinarily preserve the symmetry ambiguity of wall-like geometry rather than identifying which side of a wall the sensor occupies. Terms such as the von Mises mixture and exponential moving average also require more context, making the idea only moderately self-contained as written.",
+   "quality": "medium",
+   "revised_idea": "A compact set of candidate headings can replace exhaustive rotation search by correlating the sensor's distribution of wall-segment orientations with the floor plan's dominant orientations. Because parallel or collinear walls create 180-degree symmetry, the heading representation should explicitly retain the corresponding alternative headings, while temporal smoothing of the circular orientation distribution stabilizes estimates over time."
+  },
+  {
+   "idea": "A dense geometric-matching field can be converted into a multi-hypothesis measurement by retaining local maxima through non-maximum suppression. Each peak receives a normalized confidence and a covariance derived from the Hessian of the correlation surface: sharp peaks receive small uncertainty and flat peaks receive large uncertainty. Invalid Hessians or boundary peaks fall back to isotropic uncertainty, yielding explicit geometric observations for probabilistic filtering.",
+   "rationale": "The idea gives a complete and transferable conversion from a dense score surface into uncertainty-aware probabilistic measurements. It defines the relationship between surface curvature and covariance, explains the role of non-maximum suppression, and provides sensible behavior for numerically invalid or truncated peaks.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A Gaussian-mixture filter can track relative planar motion while preserving multiple plausible localization hypotheses. Each mixture component is predicted using odometry displacement and process noise, associated with new geometric measurements through a Mahalanobis gate, and updated using Gaussian-product formulas. Redundant components are merged and the number of components is capped, providing bounded state for online localization.",
+   "rationale": "This is a self-contained description of a multi-hypothesis probabilistic filter, including prediction, association, update, redundancy removal, and component limiting. The explanation makes clear why a mixture is useful for ambiguous localization and why merging and capping keep online computation bounded.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Association gates for multi-hypothesis localization should remain difficult to enter when an observation merely claims high uncertainty. PadLoc evaluates the squared Mahalanobis distance using the dominant component's covariance rather than adding the observation covariance to the gate covariance. This prevents broad, uncertain correlation peaks from being accepted merely because their own uncertainty estimates are large.",
+   "rationale": "The idea identifies a subtle but broadly transferable gating principle and explains the exact covariance choice responsible for it. Although the dominant component is not formally defined, its meaning is readily inferred as the hypothesis with the greatest current probability weight. The mechanism and its risk-control rationale are otherwise clear.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Absolute localization can be separated from relative trajectory tracking by aligning raw correlation fields rather than only using filtered pose estimates. Relative motion estimates determine how each field should be shifted into a common frame, while a consensus surface aggregates the geometric evidence from many windows. The maximum of this consensus identifies the absolute map anchor, from which poses can subsequently be reconstructed using cumulative relative displacement.",
+   "rationale": "The idea clearly presents a useful division of labor between relative odometry and absolute geometric anchoring. It explains how raw evidence is aligned, aggregated, and converted into map-referenced poses, making the architecture understandable without knowledge of the source paper.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Consensus-based trajectory healing limits the propagation of erroneous local associations. If a relative filter update disagrees strongly with available odometry, the inconsistent step is replaced by the odometry step before correlation fields are aligned. This mechanism preserves long-term field alignment by preventing one large association error from distorting the coordinate frame used to aggregate later observations.",
+   "rationale": "The idea defines the inconsistency condition, the corrective action, and the mechanism by which the correction limits error propagation. It is a concise and transferable strategy for protecting long-horizon alignment from catastrophic local updates.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A running consensus surface can identify a globally supported localization without storing every previous measurement. Each correlation field is centered over its valid support, shifted into the current coordinate frame, and added to a running sum, while a second running sum records how many fields support each location. Requiring a minimum support fraction prevents weakly observed regions from becoming the anchor, and incremental accumulation keeps storage bounded as trajectory length grows.",
+   "rationale": "The central efficiency and robustness insight is understandable: aggregate aligned evidence and its coverage incrementally instead of retaining all measurements. However, phrases such as 'centered over its valid support' and 'minimum support fraction' are not fully defined, so a reader may not know exactly how fields are normalized or how support is counted. These details can be supplied without changing the core mechanism.",
+   "quality": "medium",
+   "revised_idea": "A bounded-memory consensus surface can identify a globally supported map anchor by incrementally aggregating geometric correlation fields rather than retaining every measurement. For each field, normalize its coordinates over the region where the map and observation overlap, shift it into a shared frame using relative motion, and accumulate both its score and an overlap-support count; require a minimum fraction of contributing fields before treating a location as the anchor."
+  },
+  {
+   "idea": "PadLoc decomposes localization into three specialized representations: masked cross-correlation for geometric evidence, a bounded Gaussian mixture for motion-consistent hypothesis tracking, and a running consensus for absolute anchoring. This division allows each mechanism to handle the failure mode for which it is best suited while avoiding a persistent dense posterior over position and orientation.",
+   "rationale": "The idea states a clear architectural principle and assigns a distinct role to each representation: partial-map evidence, temporal multi-hypothesis tracking, and global absolute anchoring. Although it summarizes rather than fully derives each component, it remains understandable and captures a transferable systems-design insight rather than relying on the PadLoc name.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A localization back-end can remain independent of the depth-sensing front-end when its inputs are standardized as depth profiles and relative planar motion. The same geometric back-end can therefore consume monocular, LiDAR, RGB-D, ray-cast, or multiview depth. Fusion windows are aligned with the front-end's reconstruction batches so that a target does not mix incompatible portions of separate depth reconstructions.",
+   "rationale": "The interface-based decoupling insight is useful, and the warning about matching fusion windows to reconstruction batches captures an important implementation constraint. However, 'depth profiles' is not defined, so the reader cannot infer the required spatial representation without prior context. The list of sensors also makes the claim somewhat source-specific rather than maximally transferable.",
+   "quality": "medium",
+   "revised_idea": "A geometric localization back-end can be decoupled from its sensing front-end by accepting a standardized interface consisting of local 2D depth profiles and relative planar motion. Any front-end that can produce these representations\u2014including LiDAR, RGB-D, monocular, ray-cast, or multiview depth\u2014can then use the same back-end, provided each fusion window corresponds to one coherent depth reconstruction."
+  }
+ ]
+}

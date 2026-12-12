@@ -1,0 +1,76 @@
+{
+ "ratings": [
+  {
+   "idea": "A multi-view correspondence benchmark can be constructed by deriving orthographic engineering drawings and shaded perspective-like renders from the same CAD geometry using a shared coordinate system and camera rig. Because each image pair originates from one 3D model and known viewpoints, the data provides exact ground truth for whether two 2D representations depict the same object.",
+   "rationale": "The idea is fully self-contained and clearly explains both the data-generation mechanism and why it provides reliable correspondence labels. The terms orthographic drawing, CAD geometry, and shared coordinate system are understandable to an interdisciplinary reader, and the insight transfers to other synthetic multimodal benchmarks that need controlled viewpoint correspondences.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "View alignment can be evaluated separately from cross-view recognition by defining two retrieval conditions: a view-agnostic condition in which a query drawing is compared with renders from every camera direction, and a view-aligned condition in which only renders captured from the corresponding direction are compared. The decomposition distinguishes failures caused by viewpoint mismatch from failures of cross-modal representation.",
+   "rationale": "The two conditions and their purpose are explicitly defined. The idea offers a transferable evaluation design that isolates viewpoint sensitivity from failures to connect fundamentally different visual modalities, and it would be applicable to any cross-view retrieval task.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Cross-modal visual embeddings can be normalized separately for each image modality by mean-centering descriptor vectors over a reference gallery and scaling them to unit length. This reduces modality-specific offsets and scale differences before computing drawing-to-render similarity, preventing one modality's systematic bias from dominating retrieval.",
+   "rationale": "The normalization procedure is concrete, and the mechanism by which it improves cross-modal comparison is explained. Mean-centering and unit-length scaling are standard concepts but are sufficiently described to make the idea independently understandable, and the broader lesson about removing modality-specific statistical biases is transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Multi-view image matching can aggregate similarity across all possible drawing\u2013render viewpoint pairs using either the maximum pairwise similarity or the mean similarity followed by renormalization. Maximum aggregation rewards a strong match under any viewpoint, whereas mean aggregation requires broadly compatible evidence across views and can penalize inconsistent representations.",
+   "rationale": "The idea defines two aggregation strategies and clearly contrasts their behavior. Maximum and mean pooling are recognizable operations, while the explanation makes clear why the distinction matters for multi-view matching, giving the atom broad applicability.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A silhouette-based retrieval baseline can represent each mechanical part with low-resolution foreground masks and aspect ratio. Comparing this non-learned descriptor with pretrained visual embeddings reveals whether matching information is available from projected outlines alone or requires higher-level learned visual features.",
+   "rationale": "The descriptor is explicitly specified, and the baseline supports a meaningful ablation between outline-level information and learned appearance features. Although the conclusion is not perfectly exclusive, the idea is standalone, technically clear, and transferable as a method for diagnosing where cross-view matching information resides.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Controlled annotation clutter can be introduced by generating two versions of every orthographic drawing: one containing only projected visible and hidden geometry, and another adding dimensional lines and text. Evaluating both versions with identical renders isolates the effect of engineering annotations that have no direct pixel-level counterpart in shaded images.",
+   "rationale": "The controlled manipulation is well defined: geometry-only and annotation-enriched drawings are paired with the same renders. The purpose\u2014isolating sensitivity to annotations absent from the target modality\u2014is explicit, making this a strong and transferable experimental-design principle.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Paired-image verification converts cross-modal object matching into a binary semantic judgment by asking a vision-language model whether an engineering drawing and a shaded render depict the same physical part, potentially from different viewpoints. Hard negatives can be selected from parts with similar surface-type composition, forcing the model to distinguish structural differences rather than merely detect broad category mismatches.",
+   "rationale": "The idea clearly reframes retrieval as binary semantic verification and explains why semantically plausible hard negatives are needed. The terms vision-language model and surface-type composition are understandable in context, and the insight transfers to any multimodal task where superficial category cues could undermine evaluation.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A four-way multiple-choice retrieval protocol can test direct visual reasoning by presenting one engineering drawing and four candidate renders, exactly one of which comes from the same model. This formulation replaces embedding-space nearest-neighbor search with explicit candidate comparison through language generation while retaining a measurable retrieval objective.",
+   "rationale": "The protocol, its ground truth, and its distinction from embedding retrieval are all explicit. The idea offers a concrete way to evaluate whether a generative model can reason across visual modalities rather than merely associate embeddings, and it could be adapted to other small-candidate retrieval settings.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "An unguided visual-complexity probe can ask a vision-language model to label a complete set of orthographic views as simple or complex without defining the criterion in the prompt. Correlating such judgments with boundary-representation properties tests whether the model's implicit perceptual complexity aligns with geometric complexity defined by surface and topological structure.",
+   "rationale": "The experimental logic is clear: unconstrained subjective judgments are compared with objective geometric measures. However, boundary-representation properties and the notion of a complete set of orthographic views are not defined, so a reader unfamiliar with engineering geometry may not know exactly what is measured. The idea is valuable but benefits from a modest clarification.",
+   "quality": "medium",
+   "revised_idea": "An unguided visual-complexity probe can ask a vision-language model to classify a set of orthographic projections of an object as simple or complex without specifying a complexity criterion. Correlating these subjective judgments with explicit boundary-representation measures\u2014such as face count, surface types, and topological loops\u2014tests whether the model's implicit perception aligns with objective geometric complexity."
+  },
+  {
+   "idea": "A boundary-representation complexity score can combine freeform-face ratio, total face count, nonplanar-surface ratio, surface-type entropy, inner-loop count, curved-edge ratio, and sphericity. This converts heterogeneous geometric descriptors into a continuous measure for constructing balanced cohorts of geometrically simple and geometrically complex parts.",
+   "rationale": "The idea identifies useful geometric signals and states a clear downstream purpose, but it does not explain several specialized descriptors, such as freeform-face ratio, surface-type entropy, inner-loop count, or sphericity, nor how disparate quantities are combined into a meaningful score. Without that context, a foreign reader could not readily reproduce or generalize the measure.",
+   "quality": "medium",
+   "revised_idea": "A boundary-representation complexity score can standardize and combine complementary geometric descriptors: the proportion of freeform faces, total face count, proportion of nonplanar surfaces, diversity of surface types, number of internal boundary loops, proportion of curved edges, and degree of sphericity. The resulting composite score enables researchers to construct balanced cohorts of geometrically simple and complex objects for controlled evaluation."
+  },
+  {
+   "idea": "Hard training negatives for drawing\u2013render verification can be mined by silhouette similarity: a render is treated as misleading when its projected outline resembles the query drawing even though the two renders come from different CAD models. This training signal emphasizes subtle shape-level distinctions that are likely to be confused by outline matching.",
+   "rationale": "The hard-negative mining rule is explicit and logically tied to a known failure mode of silhouette-based matching. The idea is concise, independently understandable, and transferable to tasks where superficially similar examples should be used to train discrimination of finer structural differences.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Dataset splits for multi-view 3D assets should be performed at the underlying model or object level rather than at the individual image level. Grouping all views and drawing variants of the same CAD model within one split prevents near-duplicate leakage while allowing the same object to contribute multiple viewpoints to training or evaluation.",
+   "rationale": "The grouping unit, the leakage risk, and the benefit of retaining multiple views within each grouped split are all clearly explained. This is a fully self-contained and broadly applicable principle for any dataset in which images share a common underlying instance.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

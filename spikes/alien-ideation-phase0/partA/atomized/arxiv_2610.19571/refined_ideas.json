@@ -1,0 +1,64 @@
+{
+ "ratings": [
+  {
+   "idea": "Engineering-drawing understanding can be decomposed into four ordered capabilities: local evidence extraction, association of evidence with the correct object, reconstruction of spatial or engineering relations across views, and integration of the recovered evidence into a complete engineering answer. This decomposition distinguishes reading isolated symbols or numbers from solving the cross-referential task posed by a complete technical drawing.",
+   "rationale": "The idea is self-contained and transferable beyond engineering drawings. It defines four distinguishable capabilities, explains their order, and clarifies why recognizing isolated visual elements is insufficient for answering questions that require cross-view, relational reasoning. A reader can understand the decomposition without access to the source paper.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Purpose-driven benchmark curation selects complex source artifacts according to the information needs they can support rather than simply maximizing image volume. For engineering drawings, suitable sheets are legible, contain unambiguously groundable evidence, support several distinct questions, and permit defensible reasoning paths; incomplete, corrupted, duplicated, or excessively ambiguous artifacts are excluded.",
+   "rationale": "This presents a general benchmark-design principle and grounds it with concrete inclusion and exclusion criteria. It explains both the mechanism\u2014selecting artifacts for the kinds of evidence and reasoning they enable\u2014and the purpose of avoiding a misleading emphasis on dataset size or quantity.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Expert-led, model-assisted annotation uses human domain experts to define the target task, required evidence, reasoning relations, and mandatory answer fields, while language models draft questions, reference answers, wording alternatives, and possible evidence dependencies. Every generated item is then verified against the source artifact, preserving expert control over ground truth while using models to increase annotation efficiency.",
+   "rationale": "The division of labor between experts and models is explicit, as are the verification and control mechanisms. The idea is self-contained, explains why the approach matters, and offers a broadly transferable pattern for scaling high-quality annotation without delegating ground-truth authority to a model.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Relative question difficulty can be defined by the breadth and interdependence of the evidence required, rather than by an arbitrary separation into perception tasks and reasoning tasks. Medium tasks use bounded evidence sets or one-step calculations, whereas hard tasks require combining evidence from distant regions, multiple views, or ordered chains and applying several constraints jointly.",
+   "rationale": "The proposed definition is operational, self-contained, and transferable to document, diagram, and multimodal reasoning benchmarks. It replaces a potentially misleading process label with concrete distinctions based on evidence scope and dependency structure.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "All-or-nothing answer scoring can operationalize practical correctness in domains where incomplete or internally inconsistent outputs are unusable. A response receives credit only when every indispensable field is correct, including values, units, tolerances, identifiers, object associations, directions, and relations; semantically equivalent wording and equivalent units are accepted, but missing or swapped content is not.",
+   "rationale": "This clearly explains when strict scoring is appropriate, how indispensable answer components are handled, and how superficial differences in wording or units do not count as errors. It is a complete, transferable principle for evaluating outputs whose components must be jointly usable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Blinded multi-judge evaluation can reduce identity bias and unsupported adjudication by giving independent language-model judges the question, reference answer, mandatory answer components, and candidate response without showing the evaluated model's identity or the original source image. Majority voting among valid judgments determines the score, unresolved judgments are excluded, and missing terminal answers count as incorrect.",
+   "rationale": "The core mechanism is understandable and the purpose\u2014reducing identity-driven evaluation\u2014is clear. However, the term \"valid judgments\" is undefined: it could refer to technically completed judgments, judgments that follow a specified rubric, or judgments that pass an adjudication check. Because the rule for determining which judgments enter the majority vote is consequential, the idea needs a modest clarification.",
+   "quality": "medium",
+   "revised_idea": "Blinded multi-judge evaluation can reduce identity bias by giving independent language-model judges the question, reference answer, required answer components, and candidate response without revealing the evaluated model's identity. Judges apply a predefined rubric, their usable judgments are combined by majority vote, and unresolved or noncompliant judgments are excluded while responses lacking a terminal answer are scored as incorrect."
+  },
+  {
+   "idea": "Repeated benchmark runs should measure ordinary answer variability rather than an optimized best-case response. Running each system independently under the same prompt three times, scoring every response separately, and pooling response-level outcomes preserves failures across runs instead of selecting the best answer or using majority voting across a model's outputs.",
+   "rationale": "The idea clearly distinguishes ordinary run-to-run performance from best-of-run optimization and explains why response-level pooling is more informative than cherry-picking. Although the example uses three runs, the underlying evaluation principle is self-contained and transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Macro-averaging performance across heterogeneous domains prevents larger domains from dominating an aggregate score. When an engineering benchmark contains mechanical, architectural, and transportation questions, the headline accuracy is the unweighted mean of the three domain accuracies, and the same aggregation is applied to difficulty-defined subsets so that each domain contributes equally.",
+   "rationale": "The mechanism and its purpose are both explicit: calculate an accuracy for each domain and average those accuracies with equal weight. The example makes the approach concrete, and the principle transfers directly to other heterogeneous benchmark collections.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Multi-pass visual access can be introduced as a controlled intervention for evaluating systems on large, information-dense images. Fixed overlapping high-resolution crops increase access to potentially relevant regions, locate-then-reread procedures first identify a small number of likely targets and inspect them in a second pass, and search-then-reread procedures first identify several disconnected evidence sites before detailed reinspection.",
+   "rationale": "The idea defines the intervention, explains how it increases access to fine visual evidence, and distinguishes two search strategies by the number and distribution of candidate regions. It is self-contained, procedurally concrete, and transferable to document and diagram analysis.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Independent, drawing-grounded prompting can test whether a system can answer from a complete visual source without external shortcuts. Each question is presented in a fresh context with the full image but no demonstrations, retrieved regions, reference answer, or outside standards, and the model is instructed to preserve identifiers, numbers, units, tolerances, directions, and object-value bindings while reporting answerability and confidence separately from correctness.",
+   "rationale": "The idea specifies the controlled context, the excluded external aids, the details that must remain grounded, and the distinction between confidence or perceived answerability and actual correctness. This provides a clear, transferable evaluation design for testing visual reasoning rather than retrieval-assisted performance.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

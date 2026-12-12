@@ -1,0 +1,82 @@
+{
+ "ratings": [
+  {
+   "idea": "Scan-to-BIM reconstruction can be formulated as semantic cuboid assembly: walls, doors, windows, beams, and columns are represented as category-labeled volumetric primitives, allowing the model to recover building elements directly instead of first extracting planes or surface segments.",
+   "rationale": "The idea clearly defines the input problem, the primitive representation, the object categories, and the advantage of bypassing intermediate plane or surface extraction. The mechanism and its relevance to editable building reconstruction are understandable without source-paper context.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Architectural cuboids can use a centerline-based parameterization that stores a component's bottom-axis endpoints, thickness, and height separately. This makes longitudinal extent distinct from cross-sectional thickness and keeps properties such as wall thickness directly editable rather than implicit in paired surfaces.",
+   "rationale": "The central insight is transferable and well motivated, but the phrase \"bottom-axis endpoints\" is ambiguous to readers unfamiliar with architectural geometry, and the spatial orientation of the endpoints is not fully specified. The idea is still mostly self-contained and readily repairable.",
+   "quality": "medium",
+   "revised_idea": "Architectural cuboids can be parameterized by the two endpoints of their horizontal centerline together with independent thickness and height parameters. This separates each element's longitudinal extent from its cross-sectional size and makes properties such as wall thickness explicitly editable rather than implicit in paired boundary surfaces."
+  },
+  {
+   "idea": "A coarse-to-fine reconstruction architecture can divide component discovery from structural reasoning: a proposal network generates an initial set of semantic cuboids from a point cloud, while a second network refines their geometry and predicts how they connect. This separation prevents an initial component detector from having to solve detection, geometry correction, and relationship inference simultaneously.",
+   "rationale": "The division of labor between proposal generation and relational geometric refinement is explicit, and the rationale explains why decomposing these tasks can improve learning and representation. All necessary components are named and their roles are clear.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "An autoregressive transformer can convert a point-cloud scene into a sequence of architectural components by adapting point features into decoder tokens and generating one category-labeled cuboid at a time until an end-of-sequence token is emitted. The sequence therefore serves as a compact, ordered description of the scene's building elements.",
+   "rationale": "The idea identifies the sequence representation, explains how point-cloud information enters the decoder, describes the stopping condition, and states why the resulting sequence is useful. Although transformer-specific, it is fully understandable as a general mechanism for structured scene reconstruction.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Iterative geometric refinement can be implemented with relation-aware flow matching, where a velocity network predicts continuous updates that accumulate from coarse cuboid proposals toward refined geometry. Encoding the refinement timestep and structural context allows the update trajectory to preserve consistency among related components.",
+   "rationale": "The idea explains the operative mechanism: a context-conditioned velocity field supplies continuous updates across refinement steps, while timestep and relation information constrain the trajectory. This provides enough detail to distinguish the approach from ordinary independent coordinate regression and highlights its structural-consistency benefit.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A component representation can support selective human editing by assigning every cuboid a fixed-or-editable change flag. During refinement, fixed components act as anchors while editable components are updated, allowing users to intervene on selected elements without requiring the entire reconstruction to be regenerated.",
+   "rationale": "The mechanism is concrete and self-contained: a per-component state variable controls whether geometry refinement may alter a cuboid, and fixed elements provide anchors for the remaining updates. The benefit\u2014selective intervention without full reconstruction\u2014is clearly stated.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Geometry refinement can combine three complementary attention scopes: intra-component attention coordinates related dimensions within one cuboid, inter-component attention exchanges context among neighboring elements, and cuboid-to-point cross-attention grounds the refined shapes in the observed scan. This allows each component to be judged simultaneously for internal coherence, architectural compatibility, and agreement with sensor evidence.",
+   "rationale": "The three attention scopes are explicitly distinguished by their information flow and corresponding evaluation role. The idea gives both a detailed mechanism and a clear rationale, making it transferable to structured 3D reconstruction and geometry editing beyond architecture.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Pairwise structural relations can be predicted from symmetric feature combinations such as summed embeddings, absolute differences, and element-wise products. Using order-invariant features produces an undirected graph that can encode relations such as a door or window hosted by a wall and adjacent wall segments without hard-coded geometric matching rules.",
+   "rationale": "The feature construction, permutation invariance, and resulting graph semantics are all explained. The examples clarify what the learned relations represent, while the comparison with hard-coded geometric matching identifies the practical advantage.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Structural relationship information can be integrated into geometry estimation rather than appended afterward, allowing relation-aware tokens to influence the attention used for cuboid refinement. This supports coordinated edits in which moving or resizing one element affects the placement or dimensions of related elements.",
+   "rationale": "The idea distinguishes joint relational reasoning from merely adding relation labels after geometry has been estimated and explains the consequence for coordinated editing. Although related to the other attention idea, it is independently understandable and actionable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Human-in-the-loop Scan-to-BIM can use coarse manual interventions for semantic information missing from sparse observations, such as inserting a wall absent from the scan or creating an opening, and then let a learned assembly model align those edits with sensor geometry and infer their structural relations.",
+   "rationale": "The role of human input is clearly defined as supplying missing semantic structure, and the learned model's responsibilities\u2014alignment with observed geometry and relation inference\u2014are explicit. The idea connects incomplete sensing, manual correction, and automated refinement in a transferable way.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A learned cuboid relation graph can be converted into editable BIM topology by trimming or extending wall segments at wall junctions, detecting cycles of at least four wall segments as rooms, and attaching doors and windows to host walls through opening-wall relations. This creates parametric IFC elements rather than disconnected geometric boxes.",
+   "rationale": "The conversion rules are concrete, and the examples explain how geometric primitives acquire semantic topology. The final contrast with disconnected boxes makes the significance for editable BIM and IFC output clear; the cycle-length condition is a design choice rather than an unresolved detail.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Training for semantic building reconstruction can use component-level supervision that records each element's category, instance identity, position, orientation, and dimensions together with pairwise structural relations. Such labels align training targets with the geometric and relational outputs required for editable BIM reconstruction.",
+   "rationale": "The supervision targets, their components, and their connection to editable BIM outputs are all specified. The idea is self-contained and presents a broadly applicable principle for training systems that must jointly predict geometry and structure.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Synthetic component datasets can broaden architectural supervision by systematically varying building scale, wall thickness, outer contours, non-Manhattan boundaries, and corridor layouts such as straight, bent, notched, T-shaped, H-shaped, and ring-like patterns. Virtual scanning converts these controlled scenes into corresponding point-cloud observations.",
+   "rationale": "The idea identifies both the controlled dimensions of synthetic variation and the mechanism that converts them into scan-like training observations. Its emphasis on systematic coverage explains how synthetic data can compensate for the scarcity and limited diversity of real building scans.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

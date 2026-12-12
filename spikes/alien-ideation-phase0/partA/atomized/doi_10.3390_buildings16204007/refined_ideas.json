@@ -1,0 +1,88 @@
+{
+ "ratings": [
+  {
+   "idea": "Validation must be aligned with the intended deployment estimand: interpolating new observations from known entities, transferring to an unseen entity, or transferring across a broad domain shift are distinct scientific questions. A model can be strong on one target while failing on another, so the meaning of \"unseen\" should determine the split structure before models are compared.",
+   "rationale": "This clearly distinguishes three recognizable generalization targets and explains why choosing the validation split is itself a scientific decision. The mechanism\u2014matching the data partition to the intended deployment target\u2014is transferable beyond the examples of buildings or organizations.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Record-wise cross-validation estimates performance on new observations drawn from populations already represented in training. It is inappropriate when deployment requires prediction for an entirely unseen building, organization, site, or other persistent entity, because measurements from that entity can leak across the train-test boundary through shared conditions or collection procedures.",
+   "rationale": "The idea identifies what record-wise cross-validation actually estimates and explains why it can overstate performance for deployment on a new persistent entity. The examples make the distinction concrete without sacrificing generality.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Grouped holdout validation assigns every observation from an entity, such as a building, to the same fold. This preserves the deployment boundary for a new entity and also prevents the entity from influencing training-only procedures such as imputation, categorical encoding, feature selection, and hyperparameter tuning.",
+   "rationale": "The core insight\u2014grouping observations by persistent entity to simulate deployment on a new entity\u2014is clear and transferable. However, grouping alone does not prevent leakage from preprocessing that was fitted on the full dataset; that protection also requires fitting each data-dependent procedure using only the training portion of each fold.",
+   "quality": "medium",
+   "revised_idea": "Grouped holdout validation assigns all observations from each persistent entity, such as a building, to the same fold so that evaluation simulates prediction for a new entity. Data-dependent preprocessing must additionally be fitted only on the training portion of each fold, because grouping observations alone cannot prevent leakage from full-dataset preprocessing."
+  },
+  {
+   "idea": "A domain-level holdout can test whether a model transfers across a large source shift, such as a new geographic region. It evaluates the combined effect of changes in environment, architecture, operation, population, and data collection, but it does not by itself reveal which shifted factor caused the change.",
+   "rationale": "This clearly explains both the capability and the interpretive limitation of domain-level holdouts. Its contrast with factor-specific analyses is broadly applicable to distribution-shift research.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "All data-dependent preprocessing should be fitted within each training fold rather than on the full dataset. Fold-specific median imputation, one-hot encoding, rare-category grouping, and unknown-category handling prevent held-out observations from influencing the representation used to predict them.",
+   "rationale": "The idea states the general leakage-prevention principle, supplies concrete examples, and explains how fitting on the full dataset would contaminate the evaluation representation. It is self-contained and useful across supervised-learning domains.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Nested cross-validation separates model selection from final evaluation by placing hyperparameter search inside the training portion of every outer fold. The inner validation split should preserve the outer split's grouping structure, ensuring that test entities remain isolated from every fitting and selection step.",
+   "rationale": "This explains the mechanism by which nested cross-validation prevents hyperparameter-selection bias and adds the important requirement that inner and outer splits preserve entity groups. It is complete and transferable to any grouped predictive-validation setting.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Record-weighted and group-macro averaging answer different questions. Giving every observation equal weight estimates error over the sampled volume of records, whereas calculating error within each entity and then averaging entities equally prevents large entities from dominating and evaluates performance across the portfolio of sampled entities.",
+   "rationale": "The distinction between observation-weighted and entity-macro performance is precisely stated, with both interpretations and the effect of large entities explained. This is a broadly useful evaluation principle.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Uncertainty for clustered observations should be estimated by resampling the shared entity rather than individual records. A building-level bootstrap retains all records from each sampled building together, preserving within-building dependence while quantifying sampling variation across buildings.",
+   "rationale": "The rationale correctly identifies the dependence that ordinary record-level resampling ignores and gives the exact mechanism used to preserve it. The distinction between within-entity variation and uncertainty across sampled entities is clear and transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A matched-data comparator strengthens a model comparison by ensuring that the reference method and learned model are trained on the same eligible observations. When only a subset of records has reference labels, restricting the learned model's training data to that subset removes a sample-population mismatch that could otherwise be mistaken for a modeling advantage.",
+   "rationale": "This identifies a common confound in model benchmarking and explains how matching training populations isolates the effect of the modeling approach. It is concise, self-contained, and broadly applicable to comparative evaluations.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Contextual metadata can be evaluated through ablation by comparing otherwise identical models with and without contextual variables. This tests whether information such as season, region, climate class, building type, or operating strategy contributes beyond physical measurements, although usefulness within the sampled domains does not establish portability to new domains.",
+   "rationale": "The idea defines the ablation comparison, explains what it measures, and appropriately limits the resulting claim from local usefulness to cross-domain portability. It would be understandable to a researcher outside the source domain.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Permutation importance measures how much a fitted predictive model relies on a feature by shuffling that feature and recording the increase in prediction error. It is descriptive rather than causal: the resulting ranking depends on the fitted model and validation population and does not establish physical causality or persistence under distribution shift.",
+   "rationale": "The mechanism of permutation importance is explicitly explained, and the distinction between model reliance, physical causality, and robustness to distribution shift is important. The idea is complete and transferable across predictive-modeling fields.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A regional residual offset provides a simple form of post-deployment correction: predictions in a target region are shifted by a statistic learned from labeled observations in that region, and the corrected model is evaluated on different target-region entities. This estimates broad local recalibration rather than adaptation to a single site, because feedback is pooled across multiple entities.",
+   "rationale": "The idea defines the correction mechanism, distinguishes pooled regional recalibration from site-specific adaptation, and specifies that evaluation entities must differ from those supplying correction labels. These details make the inference and its leakage boundary clear.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Same-entity label-budget sensitivity analysis evaluates how prediction error changes when a fixed number of labeled responses from an entity are available after training. Predictions can be adjusted using the mean or median residual from those labels without retraining, revealing how performance varies from minimal to richer local feedback without claiming that a particular label count is universally sufficient.",
+   "rationale": "This clearly states the question being tested, the residual-based correction mechanism, and why the result should be interpreted as context-dependent rather than as a universal sample-size rule. It is concise and methodologically transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Retrospective predictive validation and prospective operational validation answer different questions. Offline cross-validation can assess interpolation or transfer of comfort predictions, but safe use in live control also requires prospective testing of sensor drift, actuator dynamics, timing, energy consumption, occupant overrides, and failure conditions.",
+   "rationale": "The idea distinguishes predictive accuracy from operational safety and gives concrete system-level factors that retrospective validation cannot reveal. Although some examples are domain-specific, the underlying separation between offline prediction assessment and live-system validation is broadly transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}
