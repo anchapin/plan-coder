@@ -1,0 +1,242 @@
+{
+ "P52": {
+  "kind": "alien",
+  "idx": 1
+ },
+ "P41": {
+  "kind": "alien",
+  "idx": 2
+ },
+ "P18": {
+  "kind": "alien",
+  "idx": 3
+ },
+ "P06": {
+  "kind": "alien",
+  "idx": 4
+ },
+ "P04": {
+  "kind": "alien",
+  "idx": 5
+ },
+ "P03": {
+  "kind": "alien",
+  "idx": 6
+ },
+ "P22": {
+  "kind": "alien",
+  "idx": 7
+ },
+ "P01": {
+  "kind": "alien",
+  "idx": 8
+ },
+ "P20": {
+  "kind": "alien",
+  "idx": 9
+ },
+ "P33": {
+  "kind": "alien",
+  "idx": 10
+ },
+ "P27": {
+  "kind": "alien",
+  "idx": 11
+ },
+ "P25": {
+  "kind": "alien",
+  "idx": 12
+ },
+ "P30": {
+  "kind": "alien",
+  "idx": 13
+ },
+ "P26": {
+  "kind": "alien",
+  "idx": 14
+ },
+ "P35": {
+  "kind": "alien",
+  "idx": 15
+ },
+ "P46": {
+  "kind": "alien",
+  "idx": 16
+ },
+ "P47": {
+  "kind": "alien",
+  "idx": 17
+ },
+ "P56": {
+  "kind": "alien",
+  "idx": 18
+ },
+ "P11": {
+  "kind": "alien",
+  "idx": 19
+ },
+ "P53": {
+  "kind": "alien",
+  "idx": 20
+ },
+ "P32": {
+  "kind": "alien",
+  "idx": 21
+ },
+ "P44": {
+  "kind": "alien",
+  "idx": 22
+ },
+ "P60": {
+  "kind": "alien",
+  "idx": 23
+ },
+ "P28": {
+  "kind": "alien",
+  "idx": 24
+ },
+ "P42": {
+  "kind": "alien",
+  "idx": 25
+ },
+ "P58": {
+  "kind": "alien",
+  "idx": 26
+ },
+ "P29": {
+  "kind": "alien",
+  "idx": 27
+ },
+ "P16": {
+  "kind": "alien",
+  "idx": 28
+ },
+ "P31": {
+  "kind": "alien",
+  "idx": 29
+ },
+ "P23": {
+  "kind": "alien",
+  "idx": 30
+ },
+ "P51": {
+  "kind": "baseline",
+  "idx": 1
+ },
+ "P37": {
+  "kind": "baseline",
+  "idx": 2
+ },
+ "P49": {
+  "kind": "baseline",
+  "idx": 3
+ },
+ "P40": {
+  "kind": "baseline",
+  "idx": 4
+ },
+ "P43": {
+  "kind": "baseline",
+  "idx": 5
+ },
+ "P21": {
+  "kind": "baseline",
+  "idx": 6
+ },
+ "P45": {
+  "kind": "baseline",
+  "idx": 7
+ },
+ "P10": {
+  "kind": "baseline",
+  "idx": 8
+ },
+ "P34": {
+  "kind": "baseline",
+  "idx": 9
+ },
+ "P19": {
+  "kind": "baseline",
+  "idx": 10
+ },
+ "P17": {
+  "kind": "baseline",
+  "idx": 11
+ },
+ "P12": {
+  "kind": "baseline",
+  "idx": 12
+ },
+ "P55": {
+  "kind": "baseline",
+  "idx": 13
+ },
+ "P02": {
+  "kind": "baseline",
+  "idx": 14
+ },
+ "P50": {
+  "kind": "baseline",
+  "idx": 15
+ },
+ "P54": {
+  "kind": "baseline",
+  "idx": 16
+ },
+ "P07": {
+  "kind": "baseline",
+  "idx": 17
+ },
+ "P59": {
+  "kind": "baseline",
+  "idx": 18
+ },
+ "P36": {
+  "kind": "baseline",
+  "idx": 19
+ },
+ "P39": {
+  "kind": "baseline",
+  "idx": 20
+ },
+ "P15": {
+  "kind": "baseline",
+  "idx": 21
+ },
+ "P24": {
+  "kind": "baseline",
+  "idx": 22
+ },
+ "P13": {
+  "kind": "baseline",
+  "idx": 23
+ },
+ "P05": {
+  "kind": "baseline",
+  "idx": 24
+ },
+ "P57": {
+  "kind": "baseline",
+  "idx": 25
+ },
+ "P08": {
+  "kind": "baseline",
+  "idx": 26
+ },
+ "P09": {
+  "kind": "baseline",
+  "idx": 27
+ },
+ "P38": {
+  "kind": "baseline",
+  "idx": 28
+ },
+ "P14": {
+  "kind": "baseline",
+  "idx": 29
+ },
+ "P48": {
+  "kind": "baseline",
+  "idx": 30
+ }
+}

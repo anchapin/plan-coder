@@ -1,0 +1,82 @@
+{
+ "ratings": [
+  {
+   "idea": "Treating comfort as a hard constraint and treating comfort as a penalized cost define fundamentally different control problems. A hard formulation minimizes energy subject to zero violation at every step, whereas a soft formulation minimizes energy plus a nonnegative weighted violation cost, making the trade-off explicit and preserving feasibility when the comfort requirement is impossible to satisfy.",
+   "rationale": "The idea clearly contrasts the mechanisms and consequences of hard and soft constraints, including the important case in which the requirement cannot be met. It is self-contained, transferable beyond building control, and already explains why the distinction matters.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A linear violation cost enables an exact-penalty interpretation of hard constraints. If violating a requirement incurs cost proportional to the violation, assigning the constraint a sufficiently large finite penalty reproduces the hard-constrained solution whenever that solution exists. If the hard problem is infeasible, the penalized solution instead prioritizes the least achievable violation as the penalty increases.",
+   "rationale": "The idea presents a useful optimization principle, but its central guarantee requires assumptions that are not stated, such as a convex optimization problem, bounded violations, and an appropriate penalty function. For a general nonconvex or unbounded problem, a sufficiently large finite penalty need not reproduce the hard-constrained optimum, and the claimed behavior as the penalty increases is likewise conditional.",
+   "quality": "medium",
+   "revised_idea": "When the hard-constrained optimization problem is convex and the violation function is bounded and suitable for exact-penalty theory, adding a sufficiently large linear penalty for violation can make a hard-feasible optimum optimal for the penalized problem as well. Without these conditions, no finite penalty is guaranteed to reproduce the hard constraint; if the problem is infeasible but has a bounded minimum violation, increasing the penalty can prioritize that minimum violation over energy use."
+  },
+  {
+   "idea": "Comfort violations can be represented by a piecewise-linear hinge cost: violation is zero inside an admissible temperature interval and equals the distance outside that interval otherwise. Integrating this cost over time with the sampling interval yields a physically interpretable degree-hour measure that distinguishes short, severe excursions from prolonged, moderate ones.",
+   "rationale": "The definition of the hinge cost and its interpretation as accumulated exposure are clear and useful. However, the final claim is overstated: a linear time integral measures total severity-duration, so a short severe excursion and a prolonged moderate excursion with the same integrated deviation contribute equally. The formulation exposes accumulated exposure but does not distinguish excursions with equal degree-hour totals.",
+   "quality": "medium",
+   "revised_idea": "A piecewise-linear hinge cost assigns zero violation within an admissible temperature interval and measures the distance outside it. Summing this violation over time using the sampling interval produces a degree-hour exposure that accumulates severity and duration, although excursions with the same total deviation have the same cost regardless of their temporal shape."
+  },
+  {
+   "idea": "Model predictive control can enforce comfort using repeated finite-horizon optimization. A model predicts future temperatures and disturbances, an optimization selects a sequence of actuator commands under comfort and actuator constraints, only the first command is applied, and the process is repeated after updating the state estimate. This receding-horizon mechanism allows decisions to adapt continuously to forecasts and measurement corrections.",
+   "rationale": "The idea fully explains the predict-optimize-apply-update mechanism of model predictive control and why receding horizons permit continual adaptation. It is understandable to readers outside the source domain and generalizes to many sequential control problems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A building-control optimization can combine discrete and continuous actuator behavior in a mixed-integer linear program. A binary variable represents whether a compressor is active, a continuous variable represents its modulation level, and a slack variable represents allowable comfort violation. The formulation therefore preserves operational mode decisions while retaining tractable linear dynamics and costs.",
+   "rationale": "The roles of the integer, continuous, and slack variables are explicitly defined, and the insight about retaining logical operating modes while preserving linear optimization structure is transferable. The mechanism and its practical significance are both clear.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A nonlinear state-estimation method such as an unscented Kalman filter can provide model predictive control with a current estimate of hidden thermal states from noisy measurements. Combining this estimate with short-horizon forecasts allows the controller to optimize future heating actions without directly measuring every internal temperature relevant to the building dynamics.",
+   "rationale": "The role of state estimation in supplying uncertain building states to a controller is clear, but the unscented Kalman filter is named without explaining how it estimates nonlinear state distributions. A reader unfamiliar with the method would have to rely on the name for the filtering mechanism.",
+   "quality": "medium",
+   "revised_idea": "An unscented Kalman filter estimates the distribution of hidden states in a nonlinear system by propagating a set of deterministically chosen sigma points through the state-transition model and updating them using noisy measurements. Supplying this estimate and a forecast of future disturbances to model predictive control enables action optimization without directly measuring every internal state variable."
+  },
+  {
+   "idea": "In reinforcement learning, a safety or service requirement can be encoded directly in the reward as a weighted violation cost. Maximizing the discounted return of the negative energy cost minus the weighted violation cost then produces a policy that balances efficiency against the requirement rather than treating the requirement as an absolute constraint.",
+   "rationale": "The idea explicitly explains how a requirement becomes part of the optimization objective and what behavior the resulting policy is intended to balance. It is self-contained, technically accurate at a high level, and transferable to other reward-based control or decision problems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Constrained reinforcement learning can separate the task reward from a constraint cost and optimize both through a Lagrangian. A nonnegative multiplier acts as an adaptive price for violations: it increases when expected violation exceeds the allowed level and decreases when violation is below that level. This mechanism adapts the effective trade-off without manually specifying a fixed penalty weight.",
+   "rationale": "The mechanism and direction of the adaptive update are both stated, making the Lagrangian interpretation understandable without prior knowledge of constrained reinforcement learning. The idea also clearly identifies the benefit and the meaningful distinction from a fixed reward penalty.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Projected dual ascent updates a constraint multiplier by clipping its update to a minimum of zero and a maximum finite value. The lower bound preserves the multiplier's interpretation as a nonnegative penalty, while the upper bound prevents runaway values when the constraint is infeasible or difficult to estimate. A capped multiplier consequently implements a bounded soft constraint rather than a literal absolute constraint.",
+   "rationale": "The idea explains the projection step, the function of each bound, and the resulting semantics of the capped multiplier. It is standalone and transferable, and it appropriately notes that clipping produces a bounded soft-constraint mechanism rather than guaranteeing exact feasibility.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A constraint expressed as an expected discounted cumulative cost is not equivalent to requiring that cost to remain below a threshold at every time step. The former controls an average over trajectories and time, while the latter can be violated by any individual trajectory or instant. Distinguishing these interpretations is essential when comparing constrained and step-wise safety formulations.",
+   "rationale": "The idea identifies a consequential and often overlooked distinction between trajectory-level expected risk and pointwise or sample-wise safety. It explains what each constraint controls and why they should not be conflated, making it useful across reinforcement learning, control, and risk-sensitive decision making.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "To compare control algorithms fairly, researchers can hold the plant, disturbance forecasts, observation information, and comfort definition fixed while varying only the mathematical constraint formulation. This separation reveals whether behavioral differences arise from the optimization problem, such as hard versus soft comfort, rather than from the solver or learning algorithm itself.",
+   "rationale": "The idea proposes a clear experimental isolation principle and identifies the variables that should be controlled. However, claiming that only the constraint formulation should vary is slightly too strong: solver settings, tuning budgets, computational limits, and algorithm hyperparameters may also need to be matched or reported for the comparison to be genuinely fair.",
+   "quality": "medium",
+   "revised_idea": "To isolate the effect of a constraint formulation, researchers can use the same plant, forecasts, observations, requirement definition, tuning budget, and evaluation protocol while changing hard versus soft formulations or related mathematical choices. With solver settings and computational resources also matched or reported, behavioral differences can be attributed more credibly to the formulation rather than to experimental confounders."
+  },
+  {
+   "idea": "Continuous-action reinforcement learning can address saturation by penalizing actions near actuator limits while training. Without such a penalty, a policy may learn to produce many out-of-range commands that are later clipped, wasting optimization effort and obscuring whether the policy has learned a valid actuator strategy. A separate bound penalty encourages the network to concentrate on feasible continuous actions.",
+   "rationale": "The idea explains a meaningful action-boundary mechanism and why penalizing invalid continuous outputs can improve learning. However, it alternates between actions near limits and actions outside the feasible range, and it does not specify whether the penalty is applied to out-of-range actions before clipping, which affects interpretation and implementation.",
+   "quality": "medium",
+   "revised_idea": "In continuous-action reinforcement learning, an additional loss can penalize commands that fall outside the actuator's feasible range before they are clipped. This directs policy learning toward feasible actions and prevents apparent performance from depending on a downstream saturation layer to repair repeatedly invalid commands."
+  },
+  {
+   "idea": "Exact-penalty and dual-ascent approaches provide two different mechanisms for approximating a stringent constraint. Exact penalty uses a predetermined sufficiently large cost coefficient and relies on the violation function's mathematical structure, whereas dual ascent learns the coefficient through repeated constraint-feedback updates. Their shared high-penalty behavior does not make their assumptions or operational semantics identical.",
+   "rationale": "The idea accurately separates fixed exact-penalty weighting from adaptively learned dual weighting and acknowledges that similar high-penalty behavior does not imply identical guarantees. It is concise, self-contained, and transferable to constrained optimization and learning.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

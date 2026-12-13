@@ -1,0 +1,40 @@
+{
+ "ratings": [
+  {
+   "idea": "Localized continuous image editing can be implemented with a shared low-rank adapter whose update strength varies per token rather than globally. Spatial masks are projected onto the transformer's latent-token grid, and each token receives the control value of the region it belongs to; background tokens receive zero. The associated instruction tokens are gated together with the corresponding image-region tokens, so one learned adapter can apply different edit magnitudes to multiple subjects during a single generation pass.",
+   "rationale": "This is a self-contained mechanism that explains how spatially varying control can be imposed on a shared parameter-efficient adapter. It identifies the relevant components\u2014the adapter, token grid, spatial masks, control values, and instruction gating\u2014and states the practical benefit: multiple subjects can receive different edit strengths in one pass. Although it assumes familiarity with transformer image tokens and low-rank adaptation, the mechanism remains understandable and transferable to other localized-control systems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A suppressive control scale can turn a learned edit adapter into a continuous editing slider: a value of 1 suppresses the requested edit, 0 produces the nominal instruction-conditioned edit, and negative values extrapolate beyond nominal strength. Because the scale is assigned independently to each annotated region, different subjects can remain unchanged, receive moderate edits, or receive amplified edits within the same forward pass.",
+   "rationale": "The idea defines the meaning of the control scale, including suppression, nominal behavior, extrapolation, and per-region assignment. It clearly connects a simple scalar parameter to a useful editing interface and explains how regional assignment enables compositional control. The term 'nominal instruction-conditioned edit' is readily inferable, and no external paper context is needed to understand or apply the insight.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Instance-disentangled attention can isolate multiple subjects in a shared multimodal transformer by replacing selected attention scores with negative infinity. A subject's instruction tokens may attend only to that subject's target and source-context tokens, preventing one instruction from conditioning another subject. This spatial routing is complemented by a harmonization regime in which subject image tokens may read the entire visual scene for lighting and contextual consistency, while each instruction remains bound to its own subject.",
+   "rationale": "The core insight\u2014restricting attention as a form of routing\u2014is clearly described, and the distinction between local instruction isolation and broader scene harmonization captures an important design tradeoff. However, 'source-context tokens' is not defined, so a reader unfamiliar with the source setup may not know which tokens are included or what information they carry. Defining that term would make the otherwise strong mechanism fully standalone.",
+   "quality": "medium",
+   "revised_idea": "Instance-disentangled attention can isolate multiple subjects in a shared multimodal transformer by setting disallowed attention scores to negative infinity, thereby preventing one subject's instruction from affecting another. Each instruction attends only to its subject's target tokens and relevant source-context tokens, while subject image tokens can still attend to the full scene so that lighting and surroundings remain consistent."
+  },
+  {
+   "idea": "A diffusion editor can learn continuous edit suppression without paired edited images by using the frozen editor as its own supervisor. The editor produces one velocity prediction under the real edit instruction and another under a neutral preservation instruction; a trainable adapter is optimized to match the neutral prediction inside the annotated region. Using the same noise level, masks, token layout, and attention routing for both predictions prevents the adapter from conflating instruction suppression with attention-routing differences.",
+   "rationale": "The idea presents a valuable self-supervised training principle: the target behavior is defined by the model's own preservation response rather than paired edited data. It explains the two predictions, the optimization target, and the controls that isolate instruction effects. However, 'velocity prediction' is specialized terminology and is not defined for readers outside diffusion modeling; briefly identifying it as the predicted noise direction would improve portability.",
+   "quality": "medium",
+   "revised_idea": "A diffusion image editor can learn continuous edit suppression without paired edited images by using the frozen editor as its own supervisor: compare its velocity prediction under the actual edit instruction with its prediction under a neutral instruction that requests preservation, then train the adapter to match the preservation prediction inside the edit mask. Holding the diffusion noise level, masks, token layout, and attention routing constant ensures that the adapter learns suppression of the instruction rather than a change in routing."
+  },
+  {
+   "idea": "Masked velocity matching can localize adapter training to the region an edit is supposed to affect. For latent target tokens inside the subject mask, the loss compares the adapted prediction with a reference preservation prediction using a mask-normalized L2 distance; tokens outside the mask do not contribute. This allows a globally parameterized adapter to acquire region-specific behavior without requiring a separate adapter or dataset for every subject.",
+   "rationale": "This is a complete and transferable description of masked objective construction. It specifies which tokens contribute, what is compared, how the loss is normalized, and why the resulting shared adapter can exhibit region-specific behavior. The relevant diffusion and transformer terms are used in roles that are inferable from context, and the benefit avoids unnecessary per-subject models or datasets.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A subject-aware token partition provides the structural basis for compositional multi-subject control. Each subject is assigned separate instruction, target-image, and source-context token groups, while remaining visual tokens form a background group. A single shared adapter can then be modulated with a different control value for every subject, and attention masks can preserve both local edit isolation and global scene harmonization without retraining the adapter for each subject count.",
+   "rationale": "The idea clearly explains how partitioning tokens into subject-specific and background groups enables independent modulation while retaining scene-level consistency. It identifies the token groups, their roles, the per-subject control mechanism, and the purpose of the attention masks. Although somewhat implementation-specific, the underlying organization principle is broadly applicable to systems that require both local control and global coherence.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "ratings": [
+  {
+   "idea": "A floor plan can initialize a zone-level thermal model by converting each room into a connected component of the building interior and measuring its floor area and the fraction of its boundary exposed to the outdoors. These geometric quantities provide prior estimates of heat response and outdoor coupling, allowing adaptive control to begin without first collecting extensive building-identification data; if the drawing or zone labels are unusable, a shared global prior can serve as a fallback.",
+   "rationale": "The idea clearly explains the geometric features used for initialization, the physical role of each feature, and the benefit of avoiding extensive data collection before control. It also includes a graceful fallback for unusable plans and is understandable without paper-specific context.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A lightweight first-order grey-box thermal model can represent each building zone with coefficients for outdoor temperature, delivered heat, a slow thermal-mass state, the average building temperature, occupancy, and a constant offset. This model is deliberately simpler than a detailed building simulation but retains the dominant mechanisms needed for short-horizon control: environmental forcing, thermal inertia, and inter-zone heat exchange.",
+   "rationale": "The model components and their purpose are mostly understandable, but the term \"first-order grey-box thermal model\" is not defined, and the listed coefficients do not make explicit whether they are fixed or identified online. The idea would transfer better if it directly described the model's inputs, internal states, outputs, and the meaning of \"grey-box.\"",
+   "quality": "medium",
+   "revised_idea": "A low-order grey-box model can predict each building zone's temperature from outdoor temperature, delivered heat, occupancy, a slowly varying thermal-mass state, the average temperature across zones, and a constant offset. By retaining these dominant mechanisms\u2014environmental forcing, thermal inertia, and inter-zone coupling\u2014while estimating a limited set of coefficients, the model supports short-horizon control without requiring a detailed building simulation."
+  },
+  {
+   "idea": "Thermal mass can be approximated with a slow auxiliary state that updates as an exponential moving average of zone temperature. The slow state captures the delayed response of slabs and surrounding structures, while the average-temperature term captures heat transfer between zones; together they allow a low-order model to approximate storage and coupling effects that would otherwise require a multi-state physical simulation.",
+   "rationale": "The mechanism is concrete and well explained: an exponentially filtered auxiliary state represents delayed thermal storage, while an average-temperature term represents coupling among zones. It explains why the approximation is useful and can be understood by readers from control, signal-processing, or building-modeling backgrounds.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Delivered thermal power can be calculated in closed loop from the controller's own airflow and discharge-temperature commands rather than from an idealized actuator. Feeding this command-derived heat into the zone model creates a consistent identification target, so the online estimator learns from the equipment actions that actually occur during operation.",
+   "rationale": "The central consistency principle is valuable, but the wording assumes a particular HVAC configuration in which airflow and discharge temperature determine delivered heat. It also does not explain how the commands are converted into power or what an idealized actuator would mean here, so some technical context is missing.",
+   "quality": "medium",
+   "revised_idea": "For an HVAC system whose heat output is determined by commanded airflow and supply-air discharge temperature, the delivered thermal power can be estimated from those commands and supplied to the zone-temperature model. This closes the identification loop around the actions actually issued by the controller, allowing the online estimator to learn a model consistent with real equipment behavior rather than an assumed ideal actuator."
+  },
+  {
+   "idea": "Recursive least squares can adapt a physically structured thermal model to live sensor data by updating both the model coefficients and an uncertainty matrix from each prediction error. A forgetting factor can weight recent observations more heavily, while parameter projection, covariance rescaling, rejection of non-finite or implausible measurements, and bounded heating and cooling gains prevent unconstrained online updates from producing nonphysical behavior.",
+   "rationale": "The idea explains how recursive least squares updates a structured model and why forgetting and safeguards are useful. Although the method is named, its operation is adequately described, and the safeguards connect the mechanism to the risk of unstable or nonphysical online estimates. The insight is broadly transferable to adaptive system identification.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Persistent model changes and temporary disturbances can be estimated on separate time scales: recursive least squares tracks slowly varying thermal dynamics, while a fast per-zone bias term exponentially averages recent one-step prediction residuals. Combining a slow structural estimate with a rapid disturbance correction provides both stable long-term identification and responsiveness to abrupt internal-load changes.",
+   "rationale": "The division of labor between the slow structural estimator and the fast bias correction is clear and mechanistically justified. The idea is self-contained, identifies the relevant timescales and signals, and presents a transferable principle for separating parameter drift from temporary disturbances in adaptive models.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A controller with delayed zone-temperature measurements can reconstruct an estimated current state by advancing the latest observation through its model using the most recent actuator command. This state-estimation step prevents the planner from acting on stale temperatures and connects delayed sensing to the command history of a physical control system.",
+   "rationale": "The broad strategy is understandable, but \"advancing the latest observation through its model\" is underspecified: the reader is not told that the model is propagated forward over the measurement delay using the known command sequence. The precise connection between the delay, the command history, and the reconstructed state should be made explicit.",
+   "quality": "medium",
+   "revised_idea": "When zone-temperature measurements arrive with a known delay, the controller can propagate the most recent observation forward through its thermal model for the elapsed time, using the actuator commands issued during that interval. The resulting model-based estimate approximates the zone's current temperature, allowing the planner to avoid decisions based directly on stale measurements."
+  },
+  {
+   "idea": "A short-horizon comfort planner can estimate each zone's response gain by simulating two model rollouts, one without actuation and one with a unit heat input, then dividing the temperature difference. The resulting gain converts the gap between the current estimated temperature and a comfort band into an admissible heat interval, which is then clipped by the zone's equipment capacity; this provides a tractable local objective without solving a large multi-zone optimization problem.",
+   "rationale": "The idea gives a complete mechanism for translating a comfort gap into a feasible thermal-power request: estimate response through paired rollouts, scale the gap by that response, and enforce equipment limits. It also explains why this avoids a large multi-zone optimization. The term \"unit heat input\" is reasonably interpretable and does not prevent understanding.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Unoccupied zones can be allowed to float outside the occupied comfort interval, reducing unnecessary heating and cooling when occupancy does not require environmental control. An optional soft lower-temperature target can be introduced for frost protection, making it possible to trade energy use, occupant comfort, and equipment-protection priorities within the same planning framework.",
+   "rationale": "The energy-comfort trade-off is clear, but \"float\" is domain shorthand and a \"soft lower-temperature target\" is not explained\u2014especially what makes it soft or how it differs from a hard setpoint. These concepts should be stated directly for a general audience.",
+   "quality": "medium",
+   "revised_idea": "When occupancy does not require a zone to remain within the occupied comfort range, the planner can relax that range and avoid unnecessary heating or cooling, subject to a preferred lower bound that protects equipment from frost. Treating the lower bound as a soft target allows energy savings while retaining a penalty or priority for violating protection limits."
+  },
+  {
+   "idea": "Predictive preheating can be implemented by comparing simulated starts for a scheduled occupied period: one rollout assumes no heating, while another assumes heating begins later at a reduced capacity. If even the delayed, reduced-capacity start would miss the comfort band, heating begins immediately at full capacity; otherwise, the controller waits, replacing a fixed preheating schedule with a start decision conditioned on the current building model.",
+   "rationale": "The idea communicates an adaptive alternative to fixed preheating and explains the decision rule, but \"simulated starts\" and the choice of \"reduced capacity\" are not fully motivated or defined. It should clarify that the comparison is between candidate start times and capacities and why the second candidate represents a more energy-efficient delayed start.",
+   "quality": "medium",
+   "revised_idea": "For an upcoming occupied period, the controller can compare a no-heating rollout with a rollout in which heating starts at a later candidate time and lower capacity, using the current model of the building's thermal response. It starts heating immediately at full capacity only if the delayed candidate cannot reach the comfort band; otherwise, it adopts the later start, making preheating conditional on predicted thermal dynamics rather than a fixed schedule."
+  },
+  {
+   "idea": "Night flushing can pre-cool thermal mass by operating idle air handlers with cool outside air before a cooling period. The mechanism is conditioned on the building actually needing cooling, outside air being cooler than return air, zones being warm enough to benefit, and an approaching occupied period; commanded airflow is still included in model identification so that the estimator can learn from the flush operation.",
+   "rationale": "The mechanism, operating conditions, and purpose are clear. The idea also notes that data from the flushing action can improve model identification, which makes it more than a simple equipment procedure. Terms such as \"return air\" and \"night flushing\" are understandable in context and do not undermine standalone use.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A thermal planning layer can be translated into HVAC equipment commands by selecting the minimum airflow needed to satisfy each zone's requested heating or cooling load. A shared duct static-pressure setting is then chosen from the largest airflow ratio among connected zones, dampers are positioned to distribute the required flow, and reheat valves and hot-water pumps are opened only to the extent required, thereby realizing comfort-related heat requests with minimal unnecessary equipment effort.",
+   "rationale": "The sequence from zone loads to equipment commands is coherent and explains how an overdetermined HVAC system realizes requested loads efficiently. However, it assumes a specific architecture with a shared duct, reheat, and hot-water heating, and \"airflow ratio\" is not defined. The transferable core would be clearer if the shared-system assumption and proportional airflow-load relationship were stated explicitly.",
+   "quality": "medium",
+   "revised_idea": "In an HVAC system in which zone thermal load is proportional to airflow, a planner can convert each zone's requested heating or cooling load into the minimum required airflow. The shared duct's static-pressure setting can then be selected from the largest connected-zone airflow ratio, while dampers allocate flow and reheat valves or heating pumps are modulated only as much as needed to meet the loads."
+  },
+  {
+   "idea": "When several supply-air temperature setpoints can meet a cooling request, each candidate can be evaluated using a compact energy-cost model containing fan electricity, chiller electricity, reheat energy, and excess heat delivered to zones. Selecting the lowest-cost candidate turns supply-air temperature into an economic optimization variable rather than a fixed operating condition, while an economizer can increase outside-air use when outdoor air is cooler than return air.",
+   "rationale": "The core insight\u2014evaluating feasible supply-air temperatures by predicted operating cost\u2014is clear and transferable. However, the cost components are only listed, not explained in relation to candidate setpoints, and \"excess heat delivered to zones\" is ambiguous. The revision should clarify that the objective includes both plant energy use and unwanted zone cooling or heating caused by the selected temperature."
+  }
+ ]
+}

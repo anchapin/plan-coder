@@ -1,0 +1,70 @@
+{
+ "ratings": [
+  {
+   "idea": "Ordinary split conformal prediction provides finite-sample marginal coverage only when calibration and test observations are exchangeable. In an evolving dynamical system, a deterministic time-stepping map transports the initial input distribution into a time-dependent sequence of state distributions, so observations at different times are generally not exchangeable and unweighted conformal intervals can systematically undercover future states.",
+   "rationale": "The idea clearly states the exchangeability condition for standard split conformal prediction and explains why deterministic temporal evolution violates it. The mechanism connects distributional drift to systematic undercoverage, making the insight transferable beyond dynamical systems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Treating a time-dependent PDE state directly as an infinite-dimensional function can make conformal prediction mathematically unusable. For a one-dimensional heat equation with Gaussian initial conditions, the state distributions at two distinct times are mutually singular, with total variation distance one; this makes exchangeability impossible, total-variation corrections vacuous, and density-ratio weighting unavailable because function-space densities cannot generally be computed.",
+   "rationale": "This identifies a concrete incompatibility between continuous-state PDE modeling and distribution-shift corrections based on total variation or density ratios. It defines the relevant statistical properties and explains their consequences, although it is necessarily specific to an example of Gaussian heat-equation dynamics.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Discretization converts a continuous PDE prediction problem into a finite-dimensional probabilistic problem. For linear dynamics represented by an affine update u(t+\u03b4) = A\u03b4u(t) + b\u03b4, a Gaussian initial state remains Gaussian at every later time, allowing the calibration-time and target-time state distributions\u2014and therefore their likelihood ratio\u2014to be calculated explicitly.",
+   "rationale": "The mechanism is clear: finite-dimensional discretization makes the state distribution explicit, while affine Gaussian dynamics preserve tractable distributions and permit the density ratio needed for weighting. The idea is self-contained and directly transferable to linear state-space models.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Weighted conformal prediction handles non-exchangeable calibration and test distributions by assigning each calibration score a weight equal to the test-to-calibration density ratio. Normalizing these weights together with a weight for the test observation and taking a weighted quantile of calibration scores yields a conformal threshold that can provide finite-sample coverage at a specified future time when the density ratio is available.",
+   "rationale": "The idea explains both the weighting mechanism and the normalization and quantile operations that turn it into a conformal threshold. It also states the key requirement that the density ratio be available, making it a complete and usable insight.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A weighted conformal quantile can include an infinite-mass atom to prevent unjustifiably narrow prediction sets under severe distribution shift. If the normalized weight assigned to the test input is exceptionally large, the threshold becomes effectively unbounded, signaling that the calibration data provide too little support for reliable finite-range uncertainty quantification.",
+   "rationale": "The underlying support-shift insight is valuable, but the wording conflates a merely large finite test-to-calibration density ratio with an infinite one. A large normalized weight does not by itself make a weighted quantile unbounded; unboundedness arises when the target has zero density under the calibration distribution, so the density ratio and associated weight are infinite. The phrase 'infinite-mass atom' also needs an explicit interpretation.",
+   "quality": "medium",
+   "revised_idea": "If the target lies outside the support of the calibration distribution, the test-to-calibration density ratio and its corresponding conformal weight become infinite; placing infinite mass at the unbounded threshold then yields the whole prediction space, conservatively signaling that the calibration data do not support a reliable finite-range set."
+  },
+  {
+   "idea": "High-resolution discretization can undermine conformal prediction because temporal drift accumulates across many spatial dimensions and drives the total variation distance between calibration-time and test-time distributions toward one. An effective-dimensionality measure, such as w\u1d48\u03a3\u207b\u00b9w, characterizes how strongly the dynamics perturb statistically meaningful directions and motivates calibrating only over the spatial region or subspace relevant to the decision.",
+   "rationale": "The practical insight about restricting calibration to decision-relevant dimensions is useful, but the claim that higher resolution or added spatial dimensions generally drives total variation toward one is too broad and is not implied without additional assumptions on the dynamics. The effective-dimensionality expression is also introduced without explaining its components or why it reflects decision-relevant drift.",
+   "quality": "medium",
+   "revised_idea": "When temporal dynamics make calibration-time and target-time distributions strongly distinguishable in many spatial coordinates, estimating a high-dimensional density ratio can become unstable; covariance-weighted perturbation measures can quantify sensitivity in decision-relevant directions and motivate restricting conformal calibration to the region or subspace that affects the final decision."
+  },
+  {
+   "idea": "Restricting conformal calibration to a decision-relevant region does not require the underlying predictor to operate at lower resolution. A full-grid model can still make predictions, while calibration scores and uncertainty sets are computed only around a sensor, target, or safety-critical boundary, reducing the effective dimensionality of the density ratio and improving numerical stability.",
+   "rationale": "This clearly separates prediction resolution from calibration resolution and explains how localizing the calibration set reduces the complexity of density-ratio estimation. The possible anchors for localization are specified, so the idea is self-contained and practically transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Gaussian likelihood-ratio weighting can be made robust to finite-sample uncertainty in estimated means and covariances by constructing confidence regions around the distributional parameters and optimizing the conformal threshold over all admissible parameter combinations. Under independent sampling at calibration and test times and confidence-region coverage of at least 1\u2212\u03b7, the worst-case conformal set guarantees coverage of at least 1\u2212\u03b7\u2212\u03b1.",
+   "rationale": "The idea captures the important distinction between plug-in weighting and uncertainty-aware weighting, but 'optimizing the conformal threshold' is ambiguous: the construction must specify how one threshold remains conservative across all admissible parameter values. It also does not define \u03b1 or explain how the additional coverage loss is allocated between parameter uncertainty and conformal miscoverage.",
+   "quality": "medium",
+   "revised_idea": "When Gaussian means and covariances are estimated from finite samples, construct confidence regions for the calibration-time and target-time parameters and choose a conformal threshold conservatively over every admissible parameter combination. If the joint parameter regions contain the true parameters with probability at least 1\u2212\u03b7, the resulting worst-case set can provide coverage of at least 1\u2212\u03b7\u2212\u03b1, where \u03b1 budgets the remaining miscoverage risk."
+  },
+  {
+   "idea": "Shrinkage estimators such as Ledoit\u2013Wolf covariance regularization can stabilize high-dimensional distribution estimates used for conformal weighting, but numerical regularization alone does not establish the formal robustness guarantee. That guarantee depends on constructing and accounting for confidence regions around the estimated Gaussian parameters.",
+   "rationale": "The idea draws an important and transferable distinction between numerical stability and formal statistical guarantees. It explains the role of covariance shrinkage and identifies the additional uncertainty quantification required for a guarantee.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A conformal guarantee established on a numerical grid can be transferred to a continuous physical solution by inflating the discrete prediction set with a reconstruction-error envelope. If a reconstruction operator maps grid states to functions and the solution-to-reconstruction error is bounded deterministically by \u03b5, the continuous set contains every function within \u03b5 of at least one reconstructed discrete conformal state.",
+   "rationale": "The idea gives a complete transfer argument from discrete conformal coverage to continuous functions. It defines the reconstruction operator, the deterministic error bound, and the resulting inclusion property, making the mechanism clear without requiring source-specific context.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Linear-Gaussian PDE dynamics provide tractable likelihood ratios because affine evolution preserves Gaussianity, but the same weighting construction does not automatically extend to nonlinear systems whose future-state distributions lack closed forms. For nonlinear dynamics, the conformal construction must either be adapted to an available density ratio, embedded in an empirically estimated surrogate, or redesigned around another mechanism for correcting temporal distribution shift.",
+   "rationale": "The idea clearly identifies why the linear-Gaussian construction is analytically convenient and why that convenience does not automatically transfer to nonlinear dynamics. It also states concrete alternative routes for handling nonlinear distribution shift, making the limitation and its implications understandable.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

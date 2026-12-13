@@ -1,0 +1,88 @@
+{
+ "ratings": [
+  {
+   "idea": "A printed engineering drawing is a many-to-one projection of an editable CAD file: plotting preserves visible geometry and some styling but discards semantic information such as entity layers and the design parameters that generated displayed values. This information loss motivates a task ladder in which models first recover visible meaning, then reconstruct hidden file structure, and finally infer and apply parametric design rules.",
+   "rationale": "The idea clearly identifies the mechanism of information loss in converting editable CAD models into printed drawings and explains why a progression from visible interpretation to structural and parametric reconstruction is useful. All major terms are understandable, and the insight transfers beyond engineering drawings to other forms of rendered documentation.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Paired visible and editable representations can provide supervision without manual annotation: a rasterized or printed rendering serves as the model input, while the original CAD file supplies the ground-truth entities, geometry, layers, text, and dimensions needed for deterministic comparison. This approach evaluates whether a model can recover the operational structure behind an image rather than merely reproduce its appearance.",
+   "rationale": "The idea explains both sides of the paired supervision, the components available as ground truth, and the capability being evaluated. It is self-contained and presents a broadly transferable form of weak or implicit supervision for converting rendered documents into editable structure.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Semantic layer inference requires reconstructing categories that are visually ambiguous but structurally essential. In CAD reconstruction, visible lines may represent structural outlines, reinforcement, hidden edges, center lines, hatching, dimensions, text, symbols, or tables, even though these categories are not recoverable from pixels alone. Standardizing category names allows outputs from different engineering conventions to be compared consistently.",
+   "rationale": "The mechanism and purpose are largely clear, and the examples make the engineering context accessible. However, the categorical claim that these layers are not recoverable from pixels alone is too absolute: pixels may support ambiguous predictions, while editable supervision, geometric context, or domain knowledge can disambiguate them. It also does not explicitly explain how the standardized vocabulary resolves competing interpretations.",
+   "quality": "medium",
+   "revised_idea": "Semantic layer inference assigns visually ambiguous marks to structural categories such as outlines, hidden edges, center lines, hatching, dimensions, and text because these categories determine how a reconstructed CAD model can be edited. Because raster images alone may not uniquely determine a category, inference can use editable-file supervision, geometric context, or domain knowledge; a shared controlled vocabulary then makes outputs from different engineering conventions comparable."
+  },
+  {
+   "idea": "Multi-sheet reconstruction can be framed as a consistency-preserving problem rather than as independent page conversion. When a parameter or member value appears in coordinated plans, sections, and schedules, the reconstructed pages must preserve repeated values and their relationships across the drawing set. A shared-value consistency metric captures errors that page-level geometric scores can miss.",
+   "rationale": "The idea clearly contrasts independent page reconstruction with set-level consistency, gives concrete examples of repeated information, and explains what errors the proposed metric detects. The metric is not formally defined, but its intended operation is sufficiently understandable and the insight transfers to multi-page and multi-document reconstruction.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Parametric design revision can be evaluated by withholding a target page, supplying its sibling pages and a reference page in editable form, and then specifying a changed design parameter. The solver must infer which visible values are causally dependent on that parameter, recompute them, and leave unaffected values unchanged. This turns design editing into a problem of dependency reasoning over distributed drawing elements.",
+   "rationale": "The evaluation setup, causal requirement, and distinction between dependent and unaffected values are explicitly explained. The central reframing\u2014from visual editing to dependency reasoning across documents\u2014is strong and transferable to other structured design systems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Binding in diagram understanding means associating a printed value with the object, endpoint, datum, schedule entry, view, or counting scope that gives it meaning. Binding-focused questions avoid treating numerical extraction as the entire task because a correctly read number can still be attached to the wrong entity. Distractors that encode specific misbindings make errors diagnostic rather than arbitrary.",
+   "rationale": "The central distinction between reading a value and associating it with its referent is useful and well motivated. However, terms such as \"datum\" and \"counting scope\" are not explained, and the idea does not say how a binding distractor should differ from an unrelated numerical distractor.",
+   "quality": "medium",
+   "revised_idea": "Binding in diagram understanding associates a printed value with the specific object, endpoint, reference feature, schedule entry, view, or set of items that gives the value its meaning. Evaluation can include distractors that attach an otherwise correct value to a plausible but incorrect referent, thereby distinguishing extraction errors from association errors rather than treating all mistakes as interchangeable."
+  },
+  {
+   "idea": "Read probes and bind probes can separate two failure modes in multi-document reasoning. A read probe retrieves a required fact, while a bind probe identifies an object indirectly through a property found on another page. Solving both before answering the main question distinguishes failures of information retrieval from failures to integrate and relate correctly retrieved facts.",
+   "rationale": "The two probe types are explicitly defined, and the idea clearly states how their outcomes diagnose different reasoning failures. This is a self-contained and broadly transferable evaluation principle for multi-document question answering.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Evidence-search difficulty can be controlled by varying the amount of material supplied with a question. Single-sheet tasks require only local visual reasoning, few-sheet tasks add supplied pages and plausible decoys, and full-set tasks require the model to locate the relevant pages itself. This separation allows evaluation to distinguish evidence comprehension from document retrieval and navigation.",
+   "rationale": "The idea provides a clear taxonomy of difficulty levels, explains what each level tests, and identifies the two distinct capabilities being separated. It is concise, standalone, and applicable beyond engineering documents to any evidence-rich document collection.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A multi-stage question-validation pipeline can combine automated checks with domain-expert review to reduce ambiguous or answer-leaking items. One model drafts questions, a compiler rejects wording that reveals the answer, another model verifies the question against the source drawing, and domain experts confirm that correct and incorrect options follow from documented evidence. Balancing answer positions further reduces response-format bias.",
+   "rationale": "The idea identifies concrete quality risks in benchmark construction and explains how each pipeline stage addresses them. Its reliance on a sequence of specialized models is somewhat procedural and source-specific, and \"compiler\" could be clearer, but the underlying transferable insight\u2014that automated checks should be followed by source-grounded expert validation\u2014is sound.",
+   "quality": "medium",
+   "revised_idea": "Benchmark questions can be made less ambiguous and less answer-revealing by combining automated wording checks, independent verification against the source document, and domain-expert confirmation that every option follows from the evidence. Randomizing or balancing correct-answer positions additionally reduces response-format bias without changing the substantive difficulty of the question."
+  },
+  {
+   "idea": "Representation-invariant geometric comparison can evaluate reconstructed drawings without requiring identical CAD object structures. Curves are sampled into point sets, outputs are aligned to the reference by scale and translation, and matched points are counted under a physical-distance tolerance. A precision-recall F1 score then measures recovered geometry while allowing equivalent curve, line, or composite-entity encodings.",
+   "rationale": "The idea fully specifies the comparison mechanism, including sampling, normalization, tolerance-based matching, and the resulting metric. It explains why the approach matters\u2014equivalent CAD encodings should not be penalized merely because their object structures differ\u2014making it a strong transferable evaluation principle.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Visual fidelity and editable structural fidelity are distinct evaluation targets. Geometry alone cannot distinguish a correctly shaped drawing whose entities are assigned to meaningless layers, so layer-aware geometric matching requires each matched element to occupy the correct semantic category. A separate layer-assignment score penalizes correct-looking drawings whose internal organization is functionally wrong.",
+   "rationale": "The idea clearly separates two evaluation targets, explains why geometric agreement is insufficient, and specifies complementary scoring mechanisms for semantic category and layer assignment. It is self-contained and readily transfers to other editable representations with hidden organizational structure.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Text and dimension matching should account for differences in how CAD systems encode the same annotation. A dimensional label may be stored as a unified dimension object in one file but as separate text and line entities in another. Matching annotations by spatial proximity, string similarity, and numerical equality, while allowing text and dimension labels to match across entity types, avoids penalizing representational differences unrelated to content.",
+   "rationale": "The idea identifies a concrete annotation-encoding mismatch, explains the matching criteria, and states why cross-entity matching is necessary. The mechanism and its purpose are both clear, making the insight standalone and transferable to comparison of equivalent structured annotations.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Composite evaluation can assign larger weights to semantically important reconstruction components, such as layer-related geometry, while renormalizing the score when a component is absent from the reference. This prevents missing optional elements from becoming an implicit penalty and ensures that the aggregate reflects the relative importance of visual, textual, dimensional, and organizational fidelity.",
+   "rationale": "The idea explains the weighting mechanism and why normalization is needed when reference components are absent. However, \"renormalizing the score\" is underspecified, and the proposed treatment of absent components requires a clearer distinction between components intentionally omitted from the reference and failures by the reconstruction system.",
+   "quality": "medium",
+   "revised_idea": "Composite reconstruction scores can use a weighted average in which semantically important components, such as layer-consistent geometry, receive greater weight than less critical ones. Components intentionally absent from the reference should be excluded from both the numerator and denominator before normalization, preventing irrelevant missing elements from penalizing the reconstruction while preserving meaningful failures."
+  },
+  {
+   "idea": "Fault injection can validate a deterministic benchmark scorer before it is used to rank systems. Controlled errors such as deleted entities, altered digits, displaced elements, shifted pages, and incorrect layer assignments test whether the metric responds appropriately. Layer-only faults are especially important because they leave rendered pixels unchanged and therefore reveal whether a scorer measures editable file quality or only visual similarity.",
+   "rationale": "The idea provides concrete fault types, states their purpose, and explains why layer-only errors are diagnostic of whether the evaluator captures structural quality. It is a strong, self-contained principle for validating any deterministic evaluation metric.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "ratings": [
+  {
+   "idea": "A multimodal router can convert model selection into a fixed-dimensional classification problem: it encodes the source image, editing instruction, and candidate-model list into a hidden state, then applies a lightweight linear head to produce one suitability score per candidate. This avoids autoregressively generating model names and removes the need to parse or validate free-form routing decisions.",
+   "rationale": "The idea is self-contained and clearly states both the mechanism and its practical benefit. It reframing model routing as fixed-dimensional scoring is transferable to other model-selection systems, and the comparison with autoregressive name generation makes the significance immediately understandable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A structured selector can infer request-specific preferences among specialized models without executing those models at inference time. The selector receives the input request and the known candidate set, predicts a score vector over all candidates in one multimodal forward pass, and executes only the single candidate chosen from that vector.",
+   "rationale": "The mechanism, inputs, output, and deployment advantage are all explicit. The idea is broadly applicable to routing among interchangeable tools or services and can be understood by researchers outside multimodal model selection.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Offline preference construction can transform expensive model comparisons into practical routing supervision. Every candidate model is run on each training request, an automatic multimodal evaluator scores the resulting outputs, and these evaluations become labels for training a lightweight selector that avoids running all candidates during deployment.",
+   "rationale": "This presents a complete and transferable strategy for moving expensive evaluation into an offline phase while reducing inference cost. It explains how supervision is created, how it trains the selector, and why the resulting router is practical at deployment.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Evaluation dimensions for generated outputs can be combined conservatively using minimum and geometric-mean aggregation. In image editing, the minimum of editing-success and content-preservation scores defines semantic consistency, the minimum of naturalness and artifact-free scores defines perceptual quality, and their geometric mean defines aggregate quality; this prevents one strong dimension from compensating for a severe failure in another.",
+   "rationale": "The aggregation rules are fully specified, and the rationale explains the important non-compensatory property: exceptional performance in one dimension cannot hide a serious failure in another. The principle applies broadly to multi-attribute output evaluation.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Pairwise preference data can be made more reliable by retaining only comparisons whose quality gap exceeds a threshold. When candidate outputs receive numerical quality scores, pairs with nearly equal scores can be discarded, reducing sensitivity to evaluator noise and yielding preference labels that express clear rather than ambiguous orderings.",
+   "rationale": "The idea clearly defines the filtering mechanism and connects it to reduced sensitivity to noisy evaluations. It is concise, self-contained, and transferable to preference-learning tasks involving imperfect evaluators.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A pairwise ranking objective can train a router to learn several meaningful orderings for each request instead of predicting a single categorical winner. A softplus loss over preferred-versus-dispreferred score differences penalizes incorrect orderings smoothly and becomes small when the preferred candidate already has a higher predicted score, while relative ranking avoids requiring calibrated absolute quality estimates.",
+   "rationale": "The central insight is well explained, including why relative rankings are useful and how the smooth loss behaves. However, the term \"softplus\" is a named mathematical function that may be unfamiliar to readers from other fields, so defining it explicitly would improve standalone accessibility.",
+   "quality": "medium",
+   "revised_idea": "A pairwise ranking objective can train a router to learn multiple orderings for each request rather than a single categorical winner. A softplus loss, such as log(1 + exp(-(s_preferred - s_dispreferred))), smoothly penalizes incorrect score orderings while approaching zero when the preferred candidate is ranked higher; learning relative order avoids requiring calibrated absolute quality estimates."
+  },
+  {
+   "idea": "Latency-aware routing can be separated from preference learning by combining predicted model suitability with a fixed speed score. If each candidate has mean latency t_i, its speed score can be normalized as (t_max - t_i) / (t_max - t_min), and the selected candidate can maximize predicted suitability plus beta times this speed score. The parameter beta then exposes a deployment-time quality-versus-latency trade-off without retraining the router.",
+   "rationale": "The mechanism and the purpose of the adjustable parameter are clear, and decoupling quality preference from latency is a useful routing principle. However, the formula assumes that predicted suitability and normalized speed are on comparable scales, and it is undefined when all candidates have the same latency; these practical qualifications should be stated.",
+   "quality": "medium",
+   "revised_idea": "Latency-aware routing can combine a learned suitability score with a fixed speed score, after placing both on comparable scales, and select the candidate maximizing suitability plus beta times speed. Normalizing speed as (t_max - t_i)/(t_max - t_min) exposes a deployment-time quality-versus-latency trade-off through beta without retraining the router; if all candidates have equal latency, the speed term can simply be treated as constant."
+  },
+  {
+   "idea": "A frozen multimodal backbone can serve as a general-purpose representation extractor for routing while only small trainable components adapt it to model selection. Using LoRA adapters for the backbone together with a linear scoring head reduces the number of trainable parameters and provides direct supervision in the compact output space needed for candidate ranking.",
+   "rationale": "The parameter-efficient transfer mechanism and its relevance to candidate ranking are understandable in principle. However, LoRA is an unexplained method name, and the wording should clarify that the pretrained backbone's original weights remain frozen while small low-rank update matrices and the scoring head are trained.",
+   "quality": "medium",
+   "revised_idea": "A pretrained multimodal backbone can provide general-purpose representations for routing while keeping most of its original weights frozen and training only low-rank adaptation matrices, known as LoRA adapters, plus a linear candidate-scoring head. This parameter-efficient setup learns request-specific representations in a compact score space while substantially reducing the number of trainable parameters."
+  }
+ ]
+}

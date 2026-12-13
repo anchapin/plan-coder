@@ -1,0 +1,82 @@
+{
+ "ratings": [
+  {
+   "idea": "Compound image-editing benchmarks can be constructed by grounding each requested operation in attributes visibly present in a source image. Human calibration then removes contradictory or impossible combinations, separating genuine instruction complexity from tasks that merely sound difficult. This design makes each benchmark instance visually actionable while preserving realistic combinations of edits, preservation constraints, spatial instructions, typography changes, and multi-image references.",
+   "rationale": "The idea clearly explains how to construct valid compound image-editing tasks, how human calibration improves their feasibility, and why grounding operations in visible attributes matters. It is self-contained, transferable to benchmark design beyond image editing, and distinguishes genuine compositional difficulty from merely convoluted wording.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A benchmark taxonomy for image editing can organize requests around single-image editing, text-intensive editing that jointly changes wording and visual layout, and multi-reference editing in which each source image has an explicitly assigned role. Such role-aware organization is important because otherwise an evaluator cannot distinguish a missing attribute transfer from an attribute transferred from the wrong reference image.",
+   "rationale": "The three task families are explicitly characterized, and the mechanism by which assigned reference roles support diagnosis is explained. The taxonomy is understandable without the source paper and could be adapted to other multimodal evaluation settings where source attribution matters.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Complex instructions can be evaluated through sample-specific checklists of atomic requirements, where every item states an identifiable target, attribute or location, and expected outcome. Fixing these checklists before evaluation and sharing them across all evaluated models ensures that every output is judged against the same interpretation rather than against model-specific interpretations generated after seeing the results.",
+   "rationale": "This gives a clear mechanism for decomposing complex instructions into independently judgeable requirements and explains the importance of freezing the interpretation before results are observed. It directly addresses evaluator consistency and is broadly applicable to structured evaluation of generated outputs.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "An evidence-first evaluation procedure records a visual rationale and an item-level deduction for each independently verifiable requirement before assigning broader aggregate scores. This ordering limits salience bias, in which a visually striking but incomplete edit obscures a small local failure, while retaining a traceable explanation for why each requirement was satisfied or violated.",
+   "rationale": "The procedure and its mechanism are well specified: requirement-level visual evidence is recorded before global scoring, reducing the influence of overall visual impression and preserving diagnostics. The concept transfers naturally to other rubrics involving multiple independently verifiable properties.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Aggregate evaluation can combine separate dimensions for edit-goal fulfillment, content preservation, visual quality, and domain-specific rules, with the weighting determined by the task family. Single-image tasks can combine goal, preservation, and quality scores, text-intensive tasks can weight textual and visual requirements separately, and multi-reference tasks can give equal weight to goal fulfillment and reference-attribute preservation. Item-level evidence should remain available after aggregation so that scores do not become the sole diagnostic output.",
+   "rationale": "The idea provides a multidimensional scoring framework, concrete examples of task-dependent weighting, and a rationale for retaining item-level evidence. Although somewhat detailed, it is fully understandable and offers a transferable approach to avoiding opaque aggregate metrics.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Model-specific weaknesses can be identified by combining category-level scores, item-level rationales, and cross-case visual review rather than relying on category averages alone. A capability profile can classify recurring failures such as omitted operations, edits applied to the wrong object, violated preservation boundaries, incorrect binding of reference attributes, or domain-rule violations that nevertheless produce plausible-looking images.",
+   "rationale": "The idea explains why aggregate scores are insufficient, identifies the complementary evidence needed, and enumerates meaningful failure modes. It is a broadly applicable diagnostic principle that could inform evaluation and error analysis in other generative or multimodal systems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "When multiple models are evaluated under the same protocol, relative weakness against an anchor model can complement absolute category performance. A relative deficit measures how far a target model trails the anchor within a category, which helps distinguish a model-specific weakness from a category that is intrinsically difficult for all models. Training slots can then be divided between categories with large relative deficits and categories with low absolute scores while preserving diversity in the selected set.",
+   "rationale": "This clearly defines relative weakness, explains its relationship to absolute difficulty, and shows how both signals can guide targeted but diverse data allocation. The anchor model is readily understandable, and the principle generalizes to comparative evaluation under a shared protocol.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A diagnostic stage can convert recurring model failures into structured data prescriptions. Each prescription specifies an internal capability label, an associated editing requirement, a preservation requirement, and a quota defining how many training examples should be allocated. This representation turns failure analysis into an actionable curriculum rather than a narrative report.",
+   "rationale": "The proposed representation and its four components are explicitly described, and the rationale connects recurring failures to actionable training priorities. The insight transfers to other settings in which evaluation findings must be translated into targeted data collection.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Benchmark leakage can be reduced by separating diagnostic evidence from training-data construction. Evaluation systems may retain original failure images and visual rationales for traceability, but the downstream construction stage receives only task labels, quotas, and abstract editing and preservation requirements. New examples can therefore target the diagnosed capability without directly reusing the benchmark scenes that revealed the failure.",
+   "rationale": "The idea gives a concrete information-boundary mechanism for reducing contamination while preserving auditability. It clearly explains which information remains available for evaluation and which information is passed downstream, making the principle transferable to other benchmark-driven training pipelines.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Targeted training examples can be grounded in newly retrieved source contexts instead of being generated from the evaluated failures themselves. For editing tasks, retrieval queries encode the target capability and abstract constraints, after which candidate sources are checked for format, resolution, exact duplication, perceptual duplication, and compatibility with the requested operation. A feasibility-and-style pass can rewrite the formal instruction into a natural user request that remains both visually possible and linguistically realistic.",
+   "rationale": "Although procedural, the idea states a reusable mechanism for creating targeted training data while avoiding reuse of evaluation scenes. The source-selection checks, feasibility constraint, and instruction-rewriting step are explained well enough to transfer to other synthetic-data pipelines.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Synthetic training pairs can be filtered along two independent axes: visual quality, which rejects structurally incoherent outputs, and task alignment, which rejects outputs that fail to implement the requested transformation. A generation backend can supply rendering quality while a diagnostic curriculum determines which capabilities to train, and retrieval grounding supplies diverse contexts. Separating these roles prevents a large synthetic dataset from being treated as uniformly useful supervision.",
+   "rationale": "The two independent filtering axes are clearly defined, and the separation of generation, curriculum, and grounding responsibilities identifies a useful architectural principle. The idea explains why large synthetic datasets should not be assumed to provide uniformly useful supervision.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "An evaluation-to-improvement pipeline can operate as a closed loop in which a model is evaluated, converted into a capability profile and data prescription, used to construct a targeted training set, updated through supervised adaptation, and evaluated again. The next prescription is then conditioned on the updated diagnostic profile rather than on a fixed dataset, allowing learning priorities to evolve recursively across rounds.",
+   "rationale": "The idea fully describes the iterative feedback mechanism and identifies its distinguishing feature: each training round is informed by the latest diagnostic profile rather than a fixed curriculum. It is self-contained and generalizes to repeated evaluation-and-improvement cycles in other model-development settings.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A reusable improvement harness can normalize heterogeneous feedback sources into a shared capability taxonomy. Adapters can translate coarse category scores, native evaluator rationales, or fine-grained checklists into the same internal representation, while restricted tool contexts and evaluation fingerprints preserve links among evaluation records, generated prescriptions, and model checkpoints. This makes feedback sources interchangeable without losing lineage and traceability.",
+   "rationale": "The core normalization and lineage-preservation insight is useful and understandable, but two terms are insufficiently defined for a reader outside this specific system: \"restricted tool contexts\" and \"evaluation fingerprints.\" Their roles can be clarified without changing the underlying mechanism.",
+   "quality": "medium",
+   "revised_idea": "A reusable improvement harness can normalize heterogeneous feedback into a shared capability taxonomy by using adapters to translate category scores, evaluator rationales, and fine-grained checklists into a common representation. Scoped records of the tools and inputs used in each stage, together with unique evaluation identifiers, can preserve lineage among evaluation records, generated training prescriptions, and model checkpoints without requiring feedback sources to share a native format."
+  }
+ ]
+}

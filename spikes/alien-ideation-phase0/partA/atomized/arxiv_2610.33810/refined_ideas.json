@@ -1,0 +1,40 @@
+{
+ "ratings": [
+  {
+   "idea": "Open-ended image editing can be decomposed into two sequential decisions: first identify the image-grounded regions in which variation is permissible, then determine concrete visual realizations for those regions. Separating feasible edit directions from their appearance prevents the system from conflating the discovery of distinct solutions with the generation of superficial rendering variations.",
+   "rationale": "This is a self-contained, transferable insight that clearly separates two related decisions: determining where edits are allowed and deciding how those edits should look. It explains the mechanism and why the separation matters, distinguishing meaningful edit directions from superficial appearance changes. The reasoning could apply to other grounded generation or design tasks, and no external context or unexplained method-specific terminology is required.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A spatial edit scope can be represented by three components: the primary region of the image that may change, the permitted extent of modification within that region, and a preservation boundary specifying which geometry, objects, and spatial relationships must remain fixed. The scope deliberately describes where and how broadly to edit without committing to a particular color, material, object, style, or treatment.",
+   "rationale": "The idea provides a complete, understandable representation of an edit scope, defining each of its three components and explaining the deliberate abstraction from specific visual realizations. Its distinction between editability and preservation makes the representation transferable beyond image editing, while the rationale makes clear why constraining only the target region is insufficient.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Semantic diversity in a set of generated edits can be encouraged by varying the distribution and amount of content targeted by each edit. For example, one alternative may modify a single object while another coordinates changes across an entire functional zone; merely changing colors, textures, or decorative accessories does not constitute a meaningfully different editing direction.",
+   "rationale": "This clearly defines semantic diversity in terms of differences in the content targeted and coordinated by each edit, then illustrates the distinction with a concrete example. It also identifies superficial changes that should not be counted as distinct, providing both a mechanism for encouraging diversity and a criterion for evaluating it.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Alternative edit plans for an open-ended request can be generated jointly as a coordinated collection rather than as isolated one-off prompts. Joint generation keeps every plan aligned with the same source image and user intent while requiring the plans to differ in their dominant intervention or composition, reducing the likelihood that the collection consists of paraphrased edits.",
+   "rationale": "The idea is understandable without paper-specific context and explains both the generation mechanism and its benefit: coordinated planning preserves shared grounding while explicit diversity requirements reduce paraphrastic outputs. The distinction between isolated prompting and jointly generating a diverse set is transferable to other tasks that require multiple coherent alternatives.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Independent execution of grounded edit plans allows each plan to be rendered separately against the same source image. This separation preserves the common grounding supplied by the source while avoiding unintended dependencies between candidates, so differences in the final set can reflect distinct conceptual edit strategies rather than interactions imposed during joint rendering.",
+   "rationale": "This states a clear mechanism\u2014rendering each grounded plan separately from the same source\u2014and explains the causal benefit: it removes cross-candidate interactions while retaining shared source grounding. The distinction between conceptual diversity and diversity caused by joint rendering is broadly applicable to comparative generation and evaluation settings.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Grounding an open-ended generation task in a specific artifact requires explicit constraints that delimit both permissible variation and invariance. The artifact supplies the observable scene and fixed spatial relationships, while the user request supplies the shared objective; preservation boundaries prevent an ambiguous objective from being interpreted as permission to modify unrelated or structurally unsupported aspects of the artifact.",
+   "rationale": "The idea is self-contained and defines the roles of the artifact, the user objective, and preservation boundaries. It explains both how grounding works and why explicit invariance constraints are necessary in open-ended tasks, particularly for preventing the system from making unsupported changes. The principle transfers to other artifact-grounded generation and editing problems.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

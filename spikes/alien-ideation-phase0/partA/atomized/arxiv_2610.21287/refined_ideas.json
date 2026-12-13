@@ -1,0 +1,40 @@
+{
+ "ratings": [
+  {
+   "idea": "In few-step diffusion models for object removal, excluding masked-object tokens from self-attention is an information constraint rather than a content specification: it tells the model where not to look but does not determine what should replace the removed object. ReState complements this constraint by directly moving the masked clean-latent prediction toward a retrieved background proposal, allowing attention masking to prevent object reintroduction while state correction supplies replacement content.",
+   "rationale": "The distinction between restricting attention and specifying replacement content is clear, mechanistically explained, and transferable beyond diffusion editing. Although ReState is not expanded into a formal method name, the mechanism is fully described, so the name does not carry the explanatory burden.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "ReState constructs a background pseudo-target for an object-removal mask by using intermediate diffusion features captured during the first denoising forward. For each masked position, it selects the top 1% of visible positions by cosine similarity, applies a temperature-controlled softmax to the similarities, and computes a weighted average of the corresponding encoded clean-source latents. The resulting proposal is plausible background evidence in the same latent space as the model's clean prediction, not a reconstruction of the unknown true background.",
+   "rationale": "This is self-contained and clearly identifies both the retrieval mechanism and its epistemic limitation. The important distinction between a plausible pseudo-target and ground-truth reconstruction makes the insight useful in retrieval-augmented generative modeling, even though the implementation details are specific to ReState.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Noise-level-aware latent-state correction can move a diffusion model's masked clean prediction toward a retrieved target without gradients or iterative optimization. At each masked position, the update is x\u0303 = x\u0302 + \u03c9(B \u2212 x\u0302), where B is the retrieved background proposal and \u03c9 = \u03bb\u03c3\u00b2/(1 + \u03bb\u03c3\u00b2). The weight is derived from a proximal objective that balances fidelity to the original model prediction against attraction toward B, and it approaches zero as the remaining noise approaches zero.",
+   "rationale": "The central insight is strong, but several symbols are only implicitly identified: x\u0302 is evidently the original clean prediction, x\u0303 the corrected state, \u03c3 the noise scale, and \u03bb the fidelity-versus-attraction tradeoff. Explicitly defining these terms would make the standalone claim precise and immediately interpretable.",
+   "quality": "medium",
+   "revised_idea": "Noise-level-aware latent-state correction can move a diffusion model's masked clean prediction toward a retrieved target without gradients or iterative optimization. If x\u0302 is the original clean-latent prediction, B is the retrieved background proposal, \u03c3 is the current noise scale, and \u03bb controls the tradeoff between prediction fidelity and target attraction, then the corrected state is x\u0303 = x\u0302 + [\u03bb\u03c3\u00b2/(1 + \u03bb\u03c3\u00b2)](B \u2212 x\u0302); because the weight tends to zero as \u03c3 approaches zero, the correction is strongest while generative uncertainty remains high."
+  },
+  {
+   "idea": "Diffusion interventions can be applied in clean-latent space independently of whether the denoiser is parameterized to predict noise, velocity, or another output. If the original clean prediction is x\u03020 and a corrected prediction is x\u03030, an epsilon-parameterized model can recover the corresponding sampler output as \u03b5+ = (z_t \u2212 x\u03030)/\u03c3_t. This separation makes the correction easier to integrate with different diffusion backbones and sampling schedules.",
+   "rationale": "The architecture-independence insight is transferable and the conversion equation is correct, but z_t and \u03c3_t are not defined in the atom, and the phrase 'recover the corresponding sampler output' could be clearer about what \u03b5+ represents. These are modest fixable omissions.",
+   "quality": "medium",
+   "revised_idea": "Diffusion interventions can be designed in clean-latent space independently of whether a denoiser predicts noise, velocity, or another output. If x\u03020 is the original clean-latent prediction, x\u03030 is its corrected value, z_t is the current noisy latent, and \u03c3_t is the current noise scale, then a noise-prediction sampler can use \u03b5+ = (z_t \u2212 x\u03030)/\u03c3_t, allowing the same clean-space correction to be translated across different diffusion parameterizations."
+  },
+  {
+   "idea": "An explicitly uncorrected final diffusion step can preserve high-frequency detail after an earlier retrieval-based correction. ReState applies the retrieved background pseudo-target strongly while substantial noise remains, when the trajectory is still flexible, but sets the correction weight to zero at the last step. The final model forward can therefore synthesize coherent textures rather than copying the smoothed appearance of a retrieved latent average, while attention exclusion still discourages reconstruction of the removed object.",
+   "rationale": "The atom clearly connects the timing of intervention to the tradeoff between semantic replacement and detail preservation. It explains why correction is useful at high noise, why the final step is left uncorrected, and how attention masking retains a separate role. Despite referencing ReState, it remains self-contained and mechanistically meaningful.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Masked diffusion editing can preserve unmasked content by re-anchoring the visible region to the source image after every sampler transition. If M denotes the removal mask, z_{t\u22121}, E(x_src), and \u03c3_{t\u22121} denote the updated latent, encoded source latent, and next noise level, the update replaces the visible region with M \u2299 z_{t\u22121} + (1 \u2212 M) \u2299 (E(x_src) + \u03c3_{t\u22121}\u03b5). This confines generative changes to the masked area and prevents drift in the rest of the image.",
+   "rationale": "The mechanism, variables, masking convention, and purpose are all explicit. The equation makes clear that generated values are used inside the removal mask while the visible region is re-anchored to a noised encoding of the source, yielding a transferable strategy for preventing unintended edits during diffusion-based image modification.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

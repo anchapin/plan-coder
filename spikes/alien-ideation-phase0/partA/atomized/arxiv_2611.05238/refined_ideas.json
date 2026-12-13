@@ -1,0 +1,82 @@
+{
+ "ratings": [
+  {
+   "idea": "Importance sampling can be reframed as continuous post-stratification: partition the target parameter space by the scalar importance ratio w = p(theta)/q(theta), estimate the conditional mean outcome m(w) = E_p[h(theta) | w] within each stratum, and integrate m(w) against the target marginal distribution of w. This replaces a direct average of noisy weighted outcomes with a two-stage model of outcome variation and weight frequency.",
+   "rationale": "The idea clearly defines the importance ratio, the conditional-mean function, and the one-dimensional integration target. It explains both the decomposition and why it can reduce the influence of noisy weighted outcomes, making it a self-contained and transferable reformulation of importance sampling.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "The conditional mean of an outcome given the importance ratio is invariant between the target and proposal distributions: E_p[h(theta) | w] = E_q[h(theta) | w] when p and q have appropriate overlap. Consequently, proposal samples can train an unweighted regression model of the target conditional mean, avoiding direct importance weighting during model fitting.",
+   "rationale": "This states a precise invariance and gives its practical consequence: regression can be performed on unweighted proposal observations because the conditional mean given the ratio is unchanged by the change of distribution. The overlap condition acknowledges where the identity is valid, and the insight is broadly applicable beyond importance sampling.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A conditioning variable T(theta) preserves the equality between target and proposal conditional expectations only when the importance ratio is determined by that variable almost surely, w = alpha(T). The importance ratio is therefore the coarsest scalar summary that retains all information needed for conditional-invariant learning.",
+   "rationale": "The central sufficiency idea is valuable, but the wording overstates necessity: for equality of conditional expectations for every possible outcome, the ratio must be determined by the conditioning variable, although special outcomes can satisfy equality in less restrictive cases. Calling the ratio the 'coarsest' summary is also ambiguous because the ordering of summaries is not defined.",
+   "quality": "medium",
+   "revised_idea": "If the importance ratio w = p(theta)/q(theta) is a measurable function of a conditioning variable T(theta), then E_p[h(theta) | T] = E_q[h(theta) | T], so w is a sufficient scalar summary for distribution-invariant conditional learning. More generally, equality for every outcome requires the ratio to be determined by T, although particular outcomes may satisfy the equality under weaker conditions."
+  },
+  {
+   "idea": "One-dimensional Gaussian process regression can estimate how an outcome changes with the importance ratio by pooling information across proposal draws. A squared-exponential kernel provides smooth nonlinear interpolation, while likelihood choices allow the same mechanism to handle continuous outcomes, binary outcomes, heteroskedastic noise, or transformed weight scales such as log w.",
+   "rationale": "The proposed one-dimensional regression is clear and relevant, but Gaussian process regression is invoked without describing its nonparametric, probabilistic role, and the claim that generic likelihood choices handle heteroskedastic noise is too broad. The transformation to log w also deserves an explicit rationale.",
+   "quality": "medium",
+   "revised_idea": "A one-dimensional Gaussian process, a nonparametric regression model with a posterior over smooth functions, can learn the conditional mean E[h(theta) | w] from proposal observations indexed by the importance ratio. A squared-exponential covariance function yields smooth nonlinear interpolation, outcome-appropriate likelihoods can accommodate continuous or binary responses, and modeling log w can stabilize the highly skewed weight scale, although heteroskedastic noise must be modeled explicitly."
+  },
+  {
+   "idea": "The marginal density of the importance ratio under the target is related deterministically to its proposal marginal: if p and q are normalized, p_w(w) = w q_w(w). Thus, modeling proposal weights and multiplying the resulting density by w transforms proposal-distribution information into the target weight distribution without directly sampling from the target.",
+   "rationale": "This is a precise change-of-measure identity with clear notation and a direct consequence for estimation. It is self-contained, technically meaningful, and broadly useful for connecting importance weights with one-dimensional density modeling.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Importance-weight densities can be modeled with separate bulk and tail components: a Dirichlet process mixture of truncated normals permits an unknown number of clusters in the bulk, while a generalized Pareto distribution describes extreme weights. Separating these regimes accommodates flexible central variation and heavy right tails within a single generative model.",
+   "rationale": "The bulk-tail decomposition is informative and transferable, but the description overstates how unified the model is: a Dirichlet process mixture and a generalized Pareto tail are distinct components that must be connected and fitted. It also omits that the proposal weight density must subsequently be transformed by multiplying it by the weight to obtain the target density.",
+   "quality": "medium",
+   "revised_idea": "A two-component density model can represent importance weights by using a flexible Dirichlet process mixture of truncated normal distributions for the bulk and a generalized Pareto distribution for the upper tail. This modular separation captures both heterogeneous central mass and heavy right tails; after fitting the proposal weight density q_w, the target density follows from p_w(w) = w q_w(w)."
+  },
+  {
+   "idea": "Derivative information from the target and proposal log densities can constrain the shape of an importance-weight tail through score matching. A local score combines the gradient of the log importance-ratio map with the divergence of its normalized gradient; fitting tail-density parameters so that their density scores agree with observed conditional scores supplements information from the weight values alone.",
+   "rationale": "The idea identifies a potentially useful principle\u2014using local derivatives as auxiliary constraints on a modeled weight distribution\u2014but several terms, including the 'log importance-ratio map,' 'normalized gradient,' and 'observed conditional scores,' are insufficiently defined. The mechanism is also stated too specifically without explaining how the derivative quantities correspond to the modeled density.",
+   "quality": "medium",
+   "revised_idea": "When the target and proposal densities are differentiable, local derivative information can be used as auxiliary constraints on a parametric model of the importance-weight density through score matching, which compares modeled log-density gradients with derivatives computed from observed target-to-proposal ratios. This can regularize tail-shape estimates, provided the density ratio and the relevant local coordinates are well defined."
+  },
+  {
+   "idea": "Post-stratified importance sampling converts the target expectation into the one-dimensional integral E_p[h(theta)] = integral m(w) p_w(w) dw, which can be evaluated by composite trapezoidal quadrature. When the target density is unnormalized, the weighted numerator is divided by a quadrature approximation of the normalizing integral, producing a self-normalized estimator.",
+   "rationale": "The integral decomposition is explicit, and the statement explains both deterministic quadrature and the self-normalized extension for unnormalized targets. The notation is adequately defined and the idea is directly usable by a reader familiar with basic integration.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Ordinary importance sampling is a limiting empirical case of post-stratified importance sampling: using unsmoothed outcome values at the observed weights and representing the weight marginal only by point masses recovers the classical weighted average. Replacing these point estimates with a smoothed conditional-mean regression and a generative weight-density model adds regularization while preserving the same underlying decomposition.",
+   "rationale": "The intended connection between post-stratification and empirical importance sampling is useful, but the claimed limiting equivalence is imprecise: the classical estimator weights each observed outcome by its importance ratio and normalizes by the sum of weights, which is not literally recovered merely by replacing a weight marginal with point masses. The valid connection is that both methods use the same decomposition, differing in how outcome variation and weight frequency are represented.",
+   "quality": "medium",
+   "revised_idea": "Ordinary importance sampling and post-stratified importance sampling share the decomposition of the target integral into a conditional outcome mean and a marginal weight density, but they represent those components differently. The classical estimator directly forms sum_i w_i h_i / sum_i w_i, whereas post-stratification replaces noisy within-stratum outcomes with a smoothed regression and models weight frequencies rather than using only observed point masses."
+  },
+  {
+   "idea": "Uncertainty in post-stratified importance sampling can be propagated through a posterior simulation scheme that jointly draws a conditional-mean function from the regression model and a weight density from the bulk-tail model. Applying the same quadrature rule to each joint draw produces a model-based posterior distribution of the target expectation, rather than relying only on a squared-weight empirical variance.",
+   "rationale": "The idea clearly explains how uncertainty from both regression and density modeling can be propagated through repeated numerical integration. It distinguishes the resulting model-based distribution from the usual importance-weight variance estimate and is a transferable uncertainty-quantification principle.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Post-stratified importance sampling reduces modeling and integration complexity by performing regression, density estimation, and numerical integration only on the scalar importance-ratio axis. This separates computational dependence on the original parameter dimension from dependence on the number of proposal samples, making the approach modular and potentially scalable when proposal generation is the costly operation.",
+   "rationale": "The dimension-reduction mechanism and its scaling implication are explicit and well motivated. The idea is self-contained and identifies a concrete advantage of one-dimensional post-stratification in high-dimensional problems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "The methodological validity of score-informed importance-weight modeling requires a differentiable target-to-proposal density ratio and nonsingular level sets for the corresponding map. The bulk-tail formulation also assumes continuous densities with full support; discrete, truncated, or piecewise-constant settings require marginal models adapted to those support structures.",
+   "rationale": "This is a valuable scope and regularity caveat, but 'score-informed importance-weight modeling,' the 'corresponding map,' and 'nonsingular level sets' are not defined, so a reader may struggle to apply the conditions. The support restrictions are otherwise clear and actionable.",
+   "quality": "medium",
+   "revised_idea": "Using derivatives to model importance weights requires a differentiable density ratio R(theta) = p(theta)/q(theta) and regular local structure so that derivative-based scores are well defined. Continuous bulk-tail models with full support must also be replaced by marginal distributions tailored to discrete, truncated, or piecewise-constant weights."
+  },
+  {
+   "idea": "Post-stratification can regularize unstable importance weights but cannot compensate for absent proposal overlap with the target. If the proposal assigns negligible probability to important target regions, neither conditional regression nor flexible weight-density modeling can infer the missing target behavior from the available proposal draws.",
+   "rationale": "This states an important fundamental limitation with a clear mechanism: regularization cannot create information about target regions that the proposal rarely visits. It is concise, self-contained, and directly useful for diagnosing the validity of importance-sampling methods.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

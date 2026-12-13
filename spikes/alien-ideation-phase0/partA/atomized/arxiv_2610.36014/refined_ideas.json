@@ -1,0 +1,70 @@
+{
+ "ratings": [
+  {
+   "idea": "Embodied spatial authoring can replace conventional menu-based content creation with a visible pinch-pull-release gesture in which a user grasps a virtual point, pulls it outward, and anchors it on release. Making the act of creation physically observable helps nearby participants recognize that a contribution has been produced and turns the surrounding room into an input surface.",
+   "rationale": "The idea clearly defines the gesture, identifies the conventional alternative, and explains two important effects: making contributions visible to bystanders and using physical space as the authoring medium. Although focused on mixed reality, the mechanism is transferable to other tangible and spatial interfaces, and no external context or unexplained technical term is required.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Spatial messages can be designed as ephemeral objects whose lifespans range from minutes to hours, with gradual shrinking and persistent countdowns communicating their remaining availability. Expiration reduces the burden of permanent publication, makes temporal urgency perceptible, and allows a message's disappearance to become part of its meaning.",
+   "rationale": "This is a self-contained design insight that specifies the temporal mechanism, the visual cues, and the communicative consequences. It goes beyond a feature description by showing how automatic expiration can reduce publishing pressure, communicate urgency, and contribute meaning rather than merely delete content.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A shared spatial reference frame can be established from two surveyed points whose known physical coordinates constrain a virtual floor plan's origin, rotation, and scale. This two-point calibration mechanism converts device-local tracking into a common architectural coordinate system, enabling independently tracked devices to render persistent objects at the same physical locations.",
+   "rationale": "The idea names the calibration inputs, the coordinate properties they determine, and the interoperability outcome. A reader can understand how two physically surveyed points transform device-relative positions into a shared floor-plan frame without needing knowledge of the particular system or paper.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Persistent spatial anchors can serve as infrastructure for shared mixed-reality sessions by being stored and re-localized across headset hand-offs, application restarts, and later deployments. Relocalizing the anchor preserves the relationship between virtual objects and the real venue, making continuity possible even when the devices or session software change.",
+   "rationale": "The mechanism and its purpose are explicit: anchors are stored and re-established against the physical environment so that virtual content retains its real-world relationship across changes in devices and sessions. The concept is applicable to persistent AR/MR infrastructure and is understandable without source-specific details.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A discover-and-dialogue interaction pattern lets participants encounter an existing message, re-grab it, assume interaction authority, and revise or extend its content without resetting its location or lifetime. Separating discovery and reading from authorship enables low-effort participation while keeping the evolving exchange situated in the same physical context.",
+   "rationale": "The underlying interaction insight is valuable and well explained overall, but the phrase \"assume interaction authority\" does not clearly specify what changes when a participant re-grabs a message, such as entering an editing state or taking control from another participant. The distinction between discovery and authorship is useful, but this minor ambiguity weakens standalone precision.",
+   "quality": "medium",
+   "revised_idea": "A discover-and-dialogue pattern separates encountering and reading a spatial message from taking responsibility for revising it: a participant can select or re-grab an existing message, enter an editing state, and modify or extend its content while preserving its physical location and scheduled expiration. This lowers the effort required to participate without requiring every viewer to create a new message, while keeping collaborative exchanges anchored in the shared setting."
+  },
+  {
+   "idea": "The placement of a digital message can function as contextual metadata because its coordinates associate its content with nearby architecture, objects, and activity zones. Treating location as part of the message's meaning allows a single communication system to support situated interpretations such as placing a note beneath a model, beside a doorway, or near a table.",
+   "rationale": "The idea clearly reframes placement from a mere interface choice into semantic context. It explains the mechanism by which coordinates connect content to physical referents and provides concrete examples of the resulting situated interpretations. The insight transfers well to location-aware communication and context-aware interfaces.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Dual-view mixed-reality systems can support asymmetric participation by combining an immersive first-person view for headset users with a stable public overview for observers. The public view shows participant positions, message locations, and the floor plan without requiring observers to adopt a headset user's shifting perspective, broadening access to the shared activity.",
+   "rationale": "The idea identifies both views, their distinct audiences, the information exposed in the public view, and the accessibility benefit. The terms first-person view, public overview, and floor plan are understandable in context, and the mechanism supports broader participation without requiring every participant to use a headset.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Research Through Design can treat a functioning mixed-reality artifact as an instrument for inquiry in which interaction prototyping, system integration, and situated deployment iteratively reshape both the system and the research questions. Engineering conditions such as calibration, permissions, networking, and reconnection are then analyzed as consequential design variables rather than invisible implementation details.",
+   "rationale": "The method name is explained through the mechanism and its consequences rather than used as an unsupported label. The idea makes the research and system-development relationship explicit and transfers beyond mixed reality to any research process involving iterative prototyping and deployment. It also identifies why technical conditions should be included in the inquiry.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Mixed-reality evaluation can combine social legibility, co-located awareness, and spatial engagement as distinct but related dimensions. Social legibility concerns whether contributions and their authorship can be understood, co-located awareness concerns whether people are perceived as active participants in the same setting, and spatial engagement concerns how architectural features influence message placement and interpretation.",
+   "rationale": "The three evaluation dimensions are individually defined and distinguished by the question each addresses. The idea is sufficiently self-contained, provides a useful evaluative framework rather than a procedural checklist, and can be applied to other collaborative spatial systems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Triangulating questionnaires, open-ended accounts, observations, event logs, placement maps, and interaction-density maps provides complementary evidence about a shared-space mixed-reality system. Linking participant identifiers and headset wear windows across these sources supports interpretation while avoiding reliance on any single measurement modality.",
+   "rationale": "The idea specifies the complementary evidence sources and explains how participant and temporal linkage permits cross-source interpretation. Although the system studied is mixed reality, the methodological insight about multimodal triangulation applies broadly to field studies. The phrase \"headset wear windows\" is understandable as the periods during which participants used headsets.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Spatial analysis in a networked mixed-reality deployment can prioritize discrete, coordinate-valid interaction events over complete movement trajectories. Logging message creation, anchoring, release, modification, and spatial alignment provides robust behavioral evidence when continuous tracking may be interrupted by tracking loss, device changes, or network recovery.",
+   "rationale": "The idea presents a clear methodological choice, explains why event-level records are more dependable than uninterrupted trajectories in unstable deployments, and lists the interaction events that can be logged. It is self-contained and offers a transferable strategy for behavioral analysis under technical interruption.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

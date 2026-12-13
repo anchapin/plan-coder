@@ -1,0 +1,70 @@
+{
+ "ratings": [
+  {
+   "idea": "A predictive HVAC surrogate can be made control-conditioned by combining recent building measurements, proposed temperature or equipment setpoints, and outdoor weather forecasts as inputs. Conditioning on candidate actions allows the model to estimate how future indoor temperature and HVAC power would change under different control decisions rather than merely extrapolating past trajectories.",
+   "rationale": "This is self-contained and transferable: it identifies the relevant inputs, explains the conditioning mechanism, and clearly distinguishes action-aware forecasting from passive trajectory extrapolation. A researcher from another forecasting domain could readily understand the principle.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Joint multi-output forecasting can represent coupling between physical state and resource consumption by predicting indoor temperature and HVAC power simultaneously from the same historical, control, and weather inputs. This shared formulation reflects that the same operating decisions and external conditions influence both comfort-related and energy-related outcomes.",
+   "rationale": "The idea clearly states the shared-input mechanism, the jointly predicted outcomes, and the reason joint modeling is useful. It is understandable without the source paper and generalizes to other systems in which physical state and resource use share common drivers.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A diverse simulated training corpus can be constructed by systematically crossing building configurations, climate contexts, and control policies. In the described HVAC study, six building configurations, four climates, and two policies generated 32 one-year trajectories, allowing a model to encounter variation in construction, environment, and operating behavior without requiring years of data collection from every site.",
+   "rationale": "The factorial simulation mechanism and its purpose are understandable, but the emphasis on the study's exact configuration counts makes the atom more source-specific than necessary. It also states the number of generated trajectories without explaining whether every combination was represented, which could matter for interpreting diversity.",
+   "quality": "medium",
+   "revised_idea": "A factorial simulation design can generate a diverse forecasting corpus by crossing building configurations, climate regimes, and control policies, exposing a model to variation in construction, environment, and operation without collecting years of data at every site. The design should cover relevant combinations of these factors so that the resulting dataset reflects the kinds of conditions expected during deployment."
+  },
+  {
+   "idea": "Simulation-based dataset generation provides a reproducible mechanism for studying cross-domain generalization because individual building, climate, and control combinations remain inspectable and reproducible. This differs from an opaque operational dataset in which site-specific confounding cannot be separated as readily from model behavior.",
+   "rationale": "The idea explains both the mechanism\u2014inspectable and reproducible experimental combinations\u2014and its relevance to diagnosing generalization. Although the comparison with observational data is slightly broad, the insight is clear, standalone, and applicable to other simulation-based scientific machine-learning workflows.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A compact pre-trained time-series foundation model can be adapted into a domain-specific surrogate by training it on labeled trajectories that connect building-state variables, control setpoints, and weather to future temperature and power. This reuses its temporal representation rather than learning forecasting behavior from scratch, while domain adaptation supplies the physical and operational relationships required for the target application.",
+   "rationale": "The idea identifies the reusable pretrained representation, the target-domain training data, and the benefit of adaptation over training from scratch. Its central insight\u2014transferring general temporal structure before learning domain-specific dynamics\u2014is sufficiently explained and broadly applicable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Zero-shot transfer allows a model trained on multiple source buildings to predict behavior in an unseen target building without using target-site observations to update its parameters. The target inputs supply the current history, weather forecast, and candidate controls, while the transferable parameters encode patterns learned from the source environments; this can reduce the dependence of initial deployment on building-specific training data.",
+   "rationale": "The idea defines the transfer setting, distinguishes inference-time target inputs from parameter updating, and explains the practical benefit. It is self-contained and generalizes to other transfer-learning problems involving an unseen environment or system.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A transferable HVAC forecasting model can be compared with recurrent and tree-based alternatives under an identical multi-output forecasting task. Long short-term memory networks provide a data-driven sequential baseline, while gradient-boosted decision trees provide a nonlinear tabular-style baseline; holding the prediction horizon and outputs constant isolates the effect of cross-building training and foundation-model transfer.",
+   "rationale": "The proposed benchmark is understandable, and the roles of the recurrent and tree-based baselines are reasonably clear. However, the atom reads partly as an experiment protocol and remains tied to one model family and application, so it could better foreground the transferable principle of controlling the benchmark while varying transfer strategy.",
+   "quality": "medium",
+   "revised_idea": "Cross-building forecasting methods should be evaluated on the same inputs, targets, forecast horizons, and training-data budget, using recurrent networks and gradient-boosted trees as sequential and nonlinear tabular baselines. Keeping the task fixed while varying whether models are trained from scratch or transferred from other buildings makes performance differences attributable to the training and transfer strategy rather than inconsistent evaluation conditions."
+  },
+  {
+   "idea": "Separating forecasting from decision-making turns a predictive model into a reusable layer within a larger control architecture. A model-predictive-style loop can propose candidate setpoints, forecast the resulting temperature and power trajectories, evaluate those trajectories against an external objective such as comfort or energy use, and apply the selected action, allowing different optimization policies to share the same forward predictor.",
+   "rationale": "This is a complete, transferable architectural insight with an explicit mechanism and clear modularity benefit. The roles of candidate generation, prediction, objective evaluation, and action selection are all explained without requiring knowledge of the source paper.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Domain shift in building control arises because construction, occupancy, climate, equipment, and control policy can all alter the mapping from actions to physical outcomes. Training over combinations of these factors is therefore a mechanism for learning which temporal and control relationships remain reusable across buildings, although the usefulness of that transfer depends on coverage of relevant operating conditions.",
+   "rationale": "The idea clearly identifies sources of distribution shift, explains how factor combinations can encourage reusable relationships, and includes an important limitation about coverage. The reasoning applies beyond buildings to other context-dependent dynamical systems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Reproducible research artifacts for an applied machine-learning pipeline can include generated data, trained checkpoints, inference code, and explicit usage instructions. Publishing these components separately supports model regeneration and inspection, standardized benchmarking, and practical deployment, making a methodological contribution testable beyond the original implementation.",
+   "rationale": "The artifact types, their roles, and the resulting benefits are all explicit. Although somewhat procedural, the underlying reusable insight\u2014that separating data, model state, execution code, and instructions enables independent verification and deployment\u2014is strong and broadly applicable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Training management for compact time-series models can combine early stopping with randomized hyperparameter search, such as Hyperband-style sweeps, to limit unnecessary computation while exploring training configurations. The mechanism allocates trials across promising settings rather than evaluating an exhaustive grid, which is useful when repeated model development would otherwise make a forecasting workflow costly to reproduce.",
+   "rationale": "The idea explains early stopping and randomized trial allocation in terms of their computational purpose, rather than relying on the method names alone. It is standalone, transferable to other model-development workflows, and includes both the mechanism and its practical value.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

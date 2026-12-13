@@ -1,0 +1,76 @@
+{
+ "ratings": [
+  {
+   "idea": "Larvae, microbes, and substrate can be modeled as active thermal and moisture sources rather than passive occupants of a controlled enclosure. Their respiration and metabolic activity release heat and water into the air, while temperature and substrate moisture alter their growth rates, creating a feedback loop between biological development and environmental control.",
+   "rationale": "This clearly reframes biological material as an active part of the climate-control problem. It identifies both the effects\u2014heat and moisture release\u2014and the bidirectional feedback through growth, making the insight understandable and transferable to other forms of living-process control.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A container-scale climate model can replace hundreds of individual rearing trays with a small number of aggregated airflow zones. Each zone represents the combined tray area, substrate mass, water content, and larval population, making it possible to simulate spatially distributed farms while preserving the biological and thermal effects of the omitted trays.",
+   "rationale": "The aggregation mechanism is explicit, including the quantities retained in each aggregate and the reason for reducing model complexity. This is a useful, transferable model-order-reduction principle that can apply beyond rearing systems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Natural coupling between sequential airflow zones allows heat, moisture, and carbon dioxide generated in one part of a rearing system to influence another. Modeling this transport explicitly is important because local climate-control actions cannot be optimized independently of downstream environmental loads.",
+   "rationale": "The mechanism and its optimization consequence are both stated directly. Although the phrase \"natural coupling\" could be more precise, the following sentence explains that the coupling arises from transported heat, moisture, and carbon dioxide, so no external context is required.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A hierarchical model-predictive controller can separate slow biological planning from rapid equipment regulation. A daily planner can optimize a multi-day temperature and humidity trajectory together with harvest timing, while a faster controller repeatedly adjusts heaters, fans, humidifiers, and dehumidifiers to track that trajectory as measured conditions change.",
+   "rationale": "This is a complete, self-contained description of temporal control decomposition, including the planning horizon, decision variables, actuators, and response to measurement changes. It explains why separating slow and fast decisions is useful and transfers readily to other multi-timescale control problems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A receding-horizon control strategy repeatedly predicts future system behavior and executes only the first control decision before replanning. This mechanism lets a controller incorporate fresh measurements, noisy weather forecasts, and model errors instead of committing to an entire open-loop schedule that may quickly become invalid.",
+   "rationale": "The strategy is fully explained without assuming prior knowledge of model-predictive control. It clearly contrasts closed-loop replanning with a fixed open-loop schedule and identifies the sources of uncertainty that motivate the approach.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Long-horizon biological planning can treat harvest time as an explicit decision variable rather than fixing it in advance. Candidate harvest schedules can be evaluated jointly with climate trajectories using predicted dry biomass, remaining substrate water, and control effort, allowing the controller to trade biological yield against resource consumption.",
+   "rationale": "This identifies a meaningful joint-optimization insight and states the competing criteria and predicted outcomes used in evaluation. The mechanism is clear, contextual, and broadly applicable to systems in which product maturity and operating conditions evolve together.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A climate-control objective that penalizes actuator effort can indirectly reduce energy consumption while remaining computationally simpler than directly modeling detailed electricity use. Control effort can subsequently be converted to energy estimates using equipment ratings and the latent heat associated with adding or removing water.",
+   "rationale": "The idea explains both the computational benefit of an effort proxy and how a more physical energy estimate can later be obtained. Its claim is appropriately qualified as indirect rather than equating actuator effort with energy use, making the insight technically sound and transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Closed-loop digital-twin control can test the interaction among biological models, environmental dynamics, and HVAC actuators without immediately deploying the controller on a physical farm. In such a simulation, actuator commands alter climate and substrate states, biological responses update heat and moisture loads, and the resulting state is fed back into the optimizer.",
+   "rationale": "This defines the digital twin through its closed feedback loop rather than relying on the term alone. The sequence from actuator commands through environmental and biological responses to optimizer feedback is explicit, and the safety and testing benefit is clearly stated.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Prediction uncertainty can be represented by adding noise to future environmental forecasts and introducing limited mismatch between the controller model and the simulated plant. This exposes the controller to imperfect future information and parameter error, although the approach only approximates the broader uncertainty encountered in operational facilities.",
+   "rationale": "The idea identifies two distinct uncertainty sources\u2014forecast noise and model mismatch\u2014and explains how to inject each into simulation. Its limitation regarding broader operational uncertainty is appropriately acknowledged, while the mechanism remains understandable and transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Staggering production by larval age can turn biological differences into a resource-sharing mechanism. Older larvae generally provide greater metabolic heat and moisture loads than younger larvae, so co-locating age groups in a shared airflow system may allow one group to offset some of the environmental conditioning required by the other.",
+   "rationale": "The proposed mechanism is plausible and connects age-dependent biological loads with shared environmental resources. However, the claim that one age group will \"offset\" another's conditioning is not universally true: older cohorts generally add heat and moisture, and the benefit depends on whether their target climate differs from that of younger cohorts and whether airflow mixes their zones effectively. The caveat should be made explicit.",
+   "quality": "medium",
+   "revised_idea": "Co-locating age-staggered cohorts in a shared airflow system can redistribute metabolic heat and moisture loads and may reduce peak heating, humidification, or ventilation effort when the cohorts require different environmental conditions. The benefit depends on compatible climate targets and effective airflow mixing, because older larvae generally produce greater loads rather than inherently canceling younger cohorts' needs."
+  },
+  {
+   "idea": "Inter-container coupling can be formulated as an active optimization problem rather than a fixed duct setting. A controller can jointly choose climate trajectories, harvest and restart schedules, and airflow-transfer rates so that heat, moisture, and carbon dioxide are redistributed according to the biological needs of connected containers.",
+   "rationale": "This clearly replaces passive infrastructure configuration with coordinated optimization and enumerates the relevant decisions and transported quantities. The mechanism and its purpose are explicit, making the insight self-contained and applicable to other networks of interacting biological or environmental units.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A large network of coupled rearing containers may require distributed coordination because a single centralized optimizer becomes increasingly expensive as the number of units grows. A scalable alternative is for each container to optimize locally while exchanging only limited state or resource information with neighboring units.",
+   "rationale": "The computational scaling problem, the decentralized alternative, and the information-sharing boundary are all explained. This is a broadly transferable principle for coordinating large networks under coupling and computational constraints.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "ratings": [
+  {
+   "idea": "Composite federated optimization can separate a smooth empirical loss from a shared nonsmooth regularizer by minimizing client-specific smooth subproblems and applying the regularizer through a proximal map. The proximal map replaces z by the minimizer of g(u) + (\u03b3/2)||u-z||\u00b2, thereby imposing constraints such as sparsity or total variation while allowing most computation to remain on smooth client objectives.",
+   "rationale": "The idea is self-contained and clearly explains both the decomposition and the role of the proximal map. It defines the mathematical operation, connects it to concrete regularizers such as sparsity and total variation, and identifies the computational benefit of keeping client objectives smooth.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A relative local optimality criterion can adapt the accuracy of client computations to the magnitude of the client's model update. After moving from a received model y to an iterate x\u0303, a client stops when its local gradient residual e satisfies ||e|| \u2264 \u03c3\u03b3||x\u0303-y|| for 0 \u2264 \u03c3 < 1. A client that moves little must solve more accurately, whereas a client that moves substantially may use a looser tolerance. The criterion uses quantities already available locally and requires no server acceptance or refinement round.",
+   "rationale": "The criterion, its variables, and its practical implication are all explained. It is a transferable adaptive-accuracy principle, and the fact that its stopping test requires only locally available quantities is clearly identified. The symbol \u03b3 is not explicitly described as a step-size or scaling parameter, but this omission does not prevent understanding.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "In federated optimization, persistent client-specific correction states can counteract drift caused by clients taking multiple steps toward different local objectives. A correction vector \u03bb_i is updated from the client's displacement relative to the current global model, allowing the server to distinguish useful global progress from movement toward an idiosyncratic client optimum.",
+   "rationale": "The high-level insight is understandable and transferable, but the correction-state update is described only qualitatively, and the mechanism by which the server distinguishes global progress from client-specific movement is not made explicit. It is therefore slightly under-specified as a standalone atom.",
+   "quality": "medium",
+   "revised_idea": "Persistent per-client correction vectors can reduce client drift in federated optimization: after client i moves from the broadcast model y_i to an iterate x_i, its correction state \u03bb_i is updated using the displacement x_i - y_i. The server can then use these corrections to distinguish progress consistent with the global objective from movement toward client-specific local optima."
+  },
+  {
+   "idea": "An approximate local solver can produce a drift-correction state that remains algebraically consistent with the local gradient by explicitly subtracting its remaining optimality residual. If x\u0303 approximately minimizes a local subproblem and e = \u2207Q(x\u0303), the corrected update x = x\u0303 - e/\u03b2 makes the new correction equal to \u2207f_i(x\u0303). This is more useful than simply treating x\u0303 as a local solution because it makes the correction reflect the gradient at the iterate actually reached.",
+   "rationale": "The algebraic mechanism and its motivation are stated, but the local subproblem Q, the relationship between Q and f_i, and the formula defining the correction vector are omitted. Consequently, a reader cannot independently verify why the corrected update yields \u2207f_i(x\u0303) without relying on context from the source paper.",
+   "quality": "medium",
+   "revised_idea": "When an approximate client solver returns x\u0303 with local-subproblem residual e = \u2207Q(x\u0303), the update can be corrected as x = x\u0303 - e/\u03b2 for \u03b2 > 0. If the drift-correction vector is reconstructed from the client's displacement, this residual-cancellation step makes the new correction equal to \u2207f_i(x\u0303), tying the correction to the gradient at the iterate actually reached rather than assuming x\u0303 is an exact minimizer."
+  },
+  {
+   "idea": "For nonconvex local objectives, an explicit residual correction can be replaced by an uncorrected update in which the client returns its approximate iterate directly and defines its correction as the local gradient minus the solver residual. This preserves the approximate-minimizer interpretation while avoiding the extra correction operation that may be unstable in nonconvex settings.",
+   "rationale": "The idea identifies a meaningful distinction between convex-style residual correction and a simpler nonconvex update, but 'uncorrected update,' 'solver residual,' and the potentially unstable 'extra correction operation' are not defined. The relationship between this construction and the preceding residual-corrected mechanism also requires context to interpret properly.",
+   "quality": "medium",
+   "revised_idea": "For a nonconvex local subproblem, a client may return its approximate iterate x\u0303 directly and define its drift-correction vector using \u2207f_i(x\u0303) minus the remaining solver residual e, rather than first applying x = x\u0303 - e/\u03b2. This retains an approximate-minimizer interpretation while avoiding an additional residual-correction step whose stability is not guaranteed in nonconvex models."
+  },
+  {
+   "idea": "Client-side drift correction and partial participation can be combined without losing the global correction average. Nonparticipating clients retain their previous correction vectors, while participating clients update them according to their displacement from the broadcast model. The server can therefore update the aggregate correction using only current participants and preserve the identity that the aggregate correction equals the average of all client correction vectors.",
+   "rationale": "The idea clearly states how stale correction states are handled, how participating clients update their states, and why the aggregate remains an average over all clients. It supplies both a mechanism and a compatibility guarantee between drift correction and partial participation.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A single server-side proximal evaluation can remain compatible with multiple smooth local computations if clients approximately minimize an explicitly defined local subproblem rather than merely taking unrelated gradient steps. The local optimality residual then quantifies the approximation error, which can be incorporated into the update before aggregation and proximal mapping.",
+   "rationale": "The central compatibility principle is valuable, but the local subproblem, its residual, and the precise role of the proximal map are not defined. As written, it is understandable to an optimization researcher but requires some reconstruction of the intended update.",
+   "quality": "medium",
+   "revised_idea": "A server can apply a single proximal map for a shared nonsmooth regularizer even when clients perform multiple smooth local steps, provided each client approximately minimizes a local subproblem with a measurable gradient residual. The server aggregates residual-corrected smooth updates and then applies the proximal map, with each residual explicitly accounting for the client's approximation error."
+  },
+  {
+   "idea": "Client drift correction alone does not justify aggregating several ordinary local gradient steps and then applying one global proximal step. Such an update contains gradients evaluated at different intermediate client iterates, producing a fixed-point condition different from gradients evaluated at the common global model. Approximate local subproblem minimization supplies a controlled residual term that bridges this mismatch.",
+   "rationale": "The warning is technically substantive and clearly explained: gradients taken along different client trajectories do not automatically define the same fixed point as gradients at a common model. The role of the controlled residual in repairing that mismatch gives the atom a clear mechanism and broad relevance to distributed and proximal optimization.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "The optimization rule can be specialized according to the curvature and convexity regime: strongly convex and convex problems use the residual-corrected client update, while nonconvex problems use the simpler uncorrected update and may permit a weakly convex shared regularizer. This regime-dependent design aligns the correction mechanism with the mathematical structure of the objective instead of applying one update rule universally.",
+   "rationale": "The design principle and the regime-specific alternatives are understandable, but the term 'weakly convex shared regularizer' is not defined and no explanation is given for why the uncorrected update is preferable in the nonconvex case. These omissions modestly limit standalone usability.",
+   "quality": "medium",
+   "revised_idea": "The update rule can be matched to the objective's curvature: strongly convex or convex client subproblems can use residual-corrected updates, while nonconvex subproblems can return the approximate iterate directly and use a simpler correction state. A weakly convex shared regularizer has curvature bounded below and can therefore remain compatible with proximal mapping despite being nonsmooth."
+  }
+ ]
+}

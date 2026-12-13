@@ -1,0 +1,82 @@
+{
+ "ratings": [
+  {
+   "idea": "Movable-antenna channels can be modeled with an a posteriori uncertainty representation that combines an estimated channel with temporally correlated random perturbations. In this model, a coefficient controls the strength of the estimate, while long-term spatial amplitudes and fresh random components determine the residual uncertainty. This formulation allows antenna placement and beamforming to account for stale or imperfect channel state information rather than treating the channel estimate as exact.",
+   "rationale": "The idea is self-contained and clearly explains both the uncertainty model and its practical significance. Although it does not give the exact equations, it identifies the relevant components\u2014an estimate, persistent spatial amplitudes, temporally correlated perturbations, and fresh randomness\u2014without relying on source-specific notation. It also transfers naturally to other contexts involving imperfect, time-varying state estimates.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Finite movement apertures call for spatial covariance models based on the discrete prolate spheroidal sequence (DPSS) rather than conventional discrete Fourier transform bases. DPSS eigenvectors represent spatial patterns concentrated within a fixed aperture without imposing artificial periodicity, and a two-dimensional movement region can be represented by a Kronecker product of one-dimensional DPSS bases along its two axes. This geometry-aware covariance basis captures how correlation decays with physical separation while respecting the boundaries of the antenna movement area.",
+   "rationale": "The idea explains what DPSS eigenvectors are, why they suit a finite spatial region, and how they extend to two dimensions. The contrast with discrete Fourier bases makes the geometric advantage explicit: Fourier bases introduce periodic structure that is generally absent from a bounded movement region. The mechanism and motivation are both sufficiently clear for a reader outside movable-antenna research.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Robust movable-antenna placement can be converted into a weighted minimum mean square error (WMMSE) problem in which receiver equalization coefficients and error weights have closed-form updates. For a fixed antenna-position set, the robust precoder is recovered from selected channel-correlation submatrices as P = W_SS^{-1}U_S, followed by power normalization. This separates the difficult discrete position-selection problem from a continuous precoding problem that can be solved analytically.",
+   "rationale": "The central decomposition\u2014discrete placement separated from analytically recoverable continuous precoding\u2014is transferable and well motivated. However, the notation is not fully defined: a reader cannot tell what S, U_S, or W_SS contain, nor how receiver equalization and error weights enter the robust formulation. The idea is therefore understandable only with some reconstruction of the missing definitions.",
+   "quality": "medium",
+   "revised_idea": "Robust movable-antenna placement can separate combinatorial position selection from continuous precoding by recasting the latter as weighted minimum mean square error (WMMSE). For a selected antenna set S, let U_S denote the desired data-bearing precoding matrix and W_SS the receiver-equality matrix derived from the selected channels and error weights; the precoder can then be recovered analytically as P = W_SS^{-1}U_S and normalized to the available transmit power."
+  },
+  {
+   "idea": "A discrete antenna-location search can be accelerated by assigning each feasible position set a matrix-derived score instead of independently solving its precoding subproblem. Under the robust WMMSE formulation, the score is Gamma(S) = Tr(U_S^H W_SS^{-1}U_S), where larger values indicate more favorable objective values. By comparing these scores, candidate antenna configurations can be evaluated consistently using channel covariance and WMMSE statistics.",
+   "rationale": "The proposed precomputation or scoring strategy is a useful optimization insight, but the original wording leaves the matrix variables undefined and does not make clear why the trace expression is a surrogate for the full precoding objective. Its standalone value is reduced by dependence on notation introduced elsewhere.",
+   "quality": "medium",
+   "revised_idea": "A discrete antenna-position search can avoid fully solving the precoding subproblem for every candidate set by evaluating a matrix score. For a candidate antenna set S, with desired precoder U_S and receiver-equality matrix W_SS derived from the WMMSE formulation, the trace score Gamma(S) = Tr(U_S^H W_SS^{-1}U_S) can rank feasible configurations using the same covariance and equalization statistics used by the full objective."
+  },
+  {
+   "idea": "Incremental matrix updates can make combinatorial spatial selection efficient without enumerating complete configurations. When one antenna is replaced, the retained antennas define a common matrix W_TT, while a Schur-complement term measures how much a new candidate contributes beyond the retained positions and a residual term measures how that contribution affects the precoding objective. Factoring W_TT once allows all feasible replacements to be scored cheaply, supporting a greedy procedure that accepts only moves improving the robust objective.",
+   "rationale": "The incremental-update insight is potentially valuable because it identifies a reusable matrix structure that avoids repeated full solves. Nevertheless, W_TT, the Schur-complement term, and the residual term are not defined, and the precise connection between these quantities and objective improvement is only asserted. The idea needs modest clarification to function independently.",
+   "quality": "medium",
+   "revised_idea": "Combinatorial spatial selection can be accelerated by reusing matrix structure when only one antenna position changes. If T is the retained antenna set, factoring the common matrix W_TT once allows each replacement candidate to be evaluated through a Schur-complement update that measures the candidate's incremental contribution and a residual correction to the precoding objective; a greedy selector can then accept a replacement only when the resulting robust objective improves."
+  },
+  {
+   "idea": "A reinforcement-learning architecture for movable-antenna transmission can separate position selection from precoding. A position-selection network chooses antenna locations autoregressively, while a model-driven precoding network estimates WMMSE parameters and uses the established closed-form recovery equation to produce the final beamformer. This hybrid design lets learned components handle combinatorial decisions without surrendering the physical structure embedded in robust WMMSE recovery.",
+   "rationale": "The division of labor between learned discrete placement and model-driven continuous precoding is clearly stated and mechanistically meaningful. The main weakness is the dangling reference to the 'established closed-form recovery equation,' whose form and inputs are not supplied, along with the lack of an explicit definition of the WMMSE parameters.",
+   "quality": "medium",
+   "revised_idea": "A reinforcement-learning architecture for movable-antenna transmission can assign discrete and continuous decisions to separate components. An autoregressive policy selects antenna positions, while a precoding network estimates weighted minimum mean square error (WMMSE) quantities and applies the analytical recovery P = W_SS^{-1}U_S, followed by power normalization, so that learning handles combinatorial placement without discarding the structure of robust precoding."
+  },
+  {
+   "idea": "Permutation-equivariant representations can make learned antenna and user models transferable across different system sizes. Processing users with shared weights and permutation-invariant pooling ensures that reordering users does not change the representation, while using the same decoder at every autoregressive step allows the number of antennas to vary mainly through decoding length and feasibility masking. Such symmetry-aware construction is useful when a model must operate across configurations with different user or antenna counts.",
+   "rationale": "The idea directly connects the relevant mathematical symmetry to a concrete architectural consequence and explains why it improves transfer across system sizes. Shared weights, invariant pooling, repeated decoding, and feasibility masking are all identifiable without source-specific context, making the insight usable independently.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Pairwise user features can capture interference relationships that are absent from individual channel estimates. For each candidate antenna position, a network can encode real and imaginary components of outer products between user channels, along with differences in channel amplitudes, statistical amplitudes, and temporal correlations. Combining these pairwise quantities with individual user features gives the position selector an explicit representation of how users may interact under imperfect channel knowledge.",
+   "rationale": "The idea identifies information that individual channel summaries cannot represent and specifies concrete features that encode it. It also explains how the pairwise representation is used by the antenna-position selector. The mechanism is sufficiently detailed and generalizes to other multiuser interference-learning problems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Attention over candidate antenna positions can be made geometry-aware by adding a negative bias proportional to physical distance. In the distance-biased attention score, nearby positions receive greater opportunity to exchange information than distant positions. This injects the spatial layout of the movement region into learned representations and prevents attention from treating all candidate positions as equivalent merely because their feature vectors are similar.",
+   "rationale": "This is a concise and transferable mechanism: a distance-dependent additive bias changes the attention weights according to the geometry of the candidate region. It explains both how the modification works and why it matters, and it does not require the reader to know the surrounding model architecture.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Uncertainty-aware precoding networks can encode channel covariance at multiple levels by combining diagonal entries, mean diagonal values, row means, column means, and a global mean. A static branch captures this summary directly, while an attention branch uses the current channel state to weight the covariance descriptors, and a learned gate fuses the two representations. This allows a learned precoder to respond to both the structure and the current realization of channel uncertainty.",
+   "rationale": "The idea specifies the covariance summaries, the distinct roles of the static and attention branches, and the mechanism by which they are fused. Its significance is clear: the network represents both global covariance structure and state-dependent uncertainty. The term 'covariance descriptors' is understandable from the preceding list.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Axial attention can model interactions among users and antennas with lower complexity than full joint attention. Applying attention sequentially across the user dimension and across the selected-antenna dimension avoids constructing a large attention matrix over every user-antenna pair. This is particularly useful for spatially coupled wireless systems, where relationships exist along both axes and permutation structure should be preserved.",
+   "rationale": "The computational mechanism and its trade-off are clear: factorizing joint attention into sequential user-axis and antenna-axis attention reduces the size of the attention calculation. The explanation is concise but sufficient, and the principle applies broadly to multidimensional relational models.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A model-driven neural precoder can be trained without ground-truth optimal antenna configurations. First, the precoding network can be exposed to randomly sampled feasible position sets and trained using the sum rate obtained from its closed-form recovered precoder. The position policy can then be trained jointly with the precoder using REINFORCE, because the sampled discrete positions block ordinary backpropagation. A frozen greedy-rollout reference provides a variance-reduction baseline, while conditional entropy regularization controls premature collapse toward a narrow set of position choices.",
+   "rationale": "The idea explains how learning can avoid requiring optimal-position labels and correctly identifies why discrete sampling requires a policy-gradient method rather than ordinary backpropagation. However, REINFORCE is not expanded, the closed-form precoder is not specified, and the baseline and entropy-control roles could be made clearer for a standalone atom.",
+   "quality": "medium",
+   "revised_idea": "A model-driven neural precoder can be trained without ground-truth optimal antenna configurations: expose the precoder to randomly sampled feasible position sets and optimize it using the sum rate of its analytically recovered beamformer. Then train the discrete position policy with REINFORCE, a score-function policy-gradient estimator, using a frozen greedy-rollout beam as a variance-reduction baseline and conditional-entropy regularization to prevent premature collapse onto only a few position choices."
+  },
+  {
+   "idea": "A unified design principle for robust spatial communication is to preserve uncertainty structure, physical geometry, and mathematical symmetry throughout the decision pipeline. Explicit channel-uncertainty modeling captures imperfect knowledge, geometry-aware attention represents the movement region, closed-form WMMSE recovery retains the underlying optimization structure, and permutation-equivariant processing allows learned components to generalize across system configurations.",
+   "rationale": "This is a coherent synthesis that connects four specific mechanisms to a broader transferable design principle. It explains what each component preserves and why it matters, rather than merely listing techniques, and it remains understandable without the source paper.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

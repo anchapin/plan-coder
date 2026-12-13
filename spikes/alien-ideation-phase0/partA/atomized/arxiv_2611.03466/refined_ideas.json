@@ -1,0 +1,64 @@
+{
+ "ratings": [
+  {
+   "idea": "A Bayesian state-space model can represent uncertainty in a partially observed control system by separating hidden internal states, unknown parameters, process noise that changes the physical trajectory, and measurement noise that corrupts only observations. This separation lets a controller reason about both epistemic uncertainty, which future data may reduce, and aleatoric uncertainty, which is inherent to the system's randomness.",
+   "rationale": "The idea is self-contained and clearly explains the roles of hidden states, parameters, process noise, and measurement noise. It also connects the modeling distinction to the important distinction between reducible parameter uncertainty and irreducible system randomness, making it transferable across robotics, control, and forecasting applications.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Particle Markov chain Monte Carlo can infer unknown parameters and hidden-state trajectories jointly in nonlinear state-space models. A particle filter represents the hidden-state distribution and provides an unbiased likelihood estimate for each proposed parameter value; an outer Metropolis\u2013Hastings sampler then accepts or rejects that proposal using the estimated likelihood. Proposal scaling, particle count, thinning, or multiple chains can be adapted to improve mixing and preserve effectively independent posterior samples.",
+   "rationale": "The mechanism is explained adequately: the particle filter estimates the marginal likelihood of a proposed parameter, and the outer sampler updates the parameter posterior using that estimate. This makes the method accessible beyond its original application and identifies practical remedies for mixing and particle-degeneracy problems. The unbiasedness claim implicitly requires standard particle-filter assumptions, but this does not seriously compromise the central insight.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Posterior samples from a probabilistic system model can be converted into predictive control scenarios by retaining a plausible parameter realization and sampling future process and measurement noise. Each scenario then defines a possible closed-loop future, allowing control policies to be optimized against a finite approximation of the posterior predictive distribution rather than against only a single point prediction.",
+   "rationale": "This clearly explains how posterior uncertainty is translated into scenario-based optimization and why doing so is more robust than planning around a single estimate. The concept is transferable to model-based control, robust optimization, and decision-making under model uncertainty.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Independent train and validation scenario sets prevent control synthesis from biasing its own safety evaluation. A controller optimized on training scenarios may overfit to those particular realizations, whereas validation scenarios generated independently from the posterior predictive distribution provide an unbiased basis for estimating whether the policy violates constraints on previously unseen futures.",
+   "rationale": "The idea identifies a general and important separation between optimization and evaluation, explains the overfitting mechanism, and states the statistical condition needed for validation to be meaningful. Its value extends to any setting where a policy is trained on sampled model futures and then tested on stochastic scenarios.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A finite-sample safety certificate for stochastic control can be obtained by testing a causal control policy on independently generated validation scenarios and constructing a Clopper\u2013Pearson upper confidence bound on the observed violation probability. The resulting certificate remains valid for any causal policy tested, including one obtained from local or approximate optimization, because its validity depends on the independence and statistical validity of the validation scenarios rather than on global optimality.",
+   "rationale": "The statistical mechanism is clear and transferable: independent Bernoulli violation trials yield a binomial proportion, and the Clopper\u2013Pearson interval provides a conservative finite-sample upper bound without requiring the controller to be globally optimal. The key qualification\u2014that the policy must be fixed independently of the validation scenarios used for its certificate\u2014is already implicit in the separation between testing and validation.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Repeated certification attempts require confidence-budget adjustment to preserve the overall error guarantee. If at most n_max candidate policies are tested, allocating a failure probability of beta/n_max to each attempt and applying a union bound ensures that the selected certified policy satisfies the aggregate confidence level of 1-beta.",
+   "rationale": "The idea gives an explicit confidence allocation and explains the mechanism through the union bound. It is concise, self-contained, and directly generalizes to any sequential procedure that tests multiple candidates and then selects among those whose certificates passed.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Risk-sensitive scenario optimization can balance nominal performance against the probability and severity of safety violations by adding a conditional value-at-risk penalty for the constraint residual to the expected cost. When positive residuals represent violations, upper-tail conditional value-at-risk penalizes both frequent and severe failures, while a continuously varied risk weight allows conservatism to change without removing any policies from the optimization's hard feasible set.",
+   "rationale": "The idea defines how the constraint residual should be interpreted and explains why upper-tail conditional value-at-risk captures both violation frequency and severity. It also distinguishes soft risk shaping from hard feasibility constraints, making the concept useful in any optimization setting that must trade performance against tail risk.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "The strength of a risk-sensitive objective can be calibrated automatically from observed validation behavior. For an objective equivalent to expected cost plus lambda times a tail-risk penalty, the violation rate can be approximated near a transition region by a decreasing power law in lambda; estimating this relationship from previous attempts with exponentially weighted least squares supports guarded increases or decreases of the risk penalty and reduces sensitivity to noisy validation outcomes.",
+   "rationale": "The proposed feedback-calibration mechanism is potentially useful, but the specific power-law relationship is asserted without identifying its assumptions or explaining why it should hold. Exponentially weighted least squares and the notion of a transition region also need more context for a foreign reader. The underlying idea\u2014that recent validation outcomes can guide guarded updates of a risk parameter\u2014is valuable and can be rescued by presenting the power law as an empirical approximation rather than a general law.",
+   "quality": "medium",
+   "revised_idea": "A risk-sensitivity weight can be calibrated from recent validation outcomes by fitting an empirical model relating the weight to observed violation rates, such as a decreasing power law over an empirically identified transition region. Exponentially weighted regression gives more influence to recent attempts, while guarded updates prevent a noisy validation estimate from causing an excessively large or small change in conservatism."
+  },
+  {
+   "idea": "An adaptive risk-weight search can recover when its calibration model does not produce a sufficiently safe candidate within the attempt budget. Progressively moving the risk weight toward one eliminates the nominal-cost term and makes the optimization depend only on tail risk, providing a conservative fallback that remains compatible with the same scenario-based validation procedure.",
+   "rationale": "The fallback strategy is understandable, but it depends on an unstated parameterization and appears inconsistent with the earlier objective form: in an objective equal to expected cost plus lambda times tail risk, increasing lambda does not eliminate the nominal-cost term. The phrase 'calibration model' and 'same scenario-based validation procedure' also refer implicitly to earlier context. The underlying idea is sound if the objective is rewritten as a convex combination whose weight approaches one.",
+   "quality": "weak",
+   "revised_idea": "When an adaptive search for a sufficiently safe controller fails within its attempt budget, it can fall back to increasingly tail-risk-dominated optimization. For an objective of the form (1 - lambda) times expected cost plus lambda times tail risk, moving lambda toward one suppresses nominal performance and leaves a candidate determined primarily by safety risk, which can then be evaluated with the same independent scenario-based validation procedure."
+  },
+  {
+   "idea": "A receding-horizon controller can repeatedly synthesize a new action sequence, execute only its initial actions, and update its model after new measurements arrive. Warm-started posterior chains and shifted control sequences can reduce computation without changing the statistical logic, although each planning cycle's safety certificate applies only to that cycle's planned trajectory unless risk budgets are explicitly allocated across multiple cycles for a joint closed-loop guarantee.",
+   "rationale": "The idea clearly describes the receding-horizon mechanism, explains how reusing posterior computation and shifted controls can improve efficiency, and adds an important limitation about the scope of cycle-by-cycle certificates. The explicit caveat about allocating risk across multiple cycles prevents the reader from mistaking marginal guarantees for a joint closed-loop guarantee.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}
