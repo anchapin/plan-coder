@@ -1,0 +1,79 @@
+{
+ "roundtrip": {
+  "shepherd.json": {
+   "bytes": 770389,
+   "writes": 10,
+   "lossless": true
+  },
+  "workers.json": {
+   "bytes": 578183,
+   "writes": 10,
+   "lossless": true
+  }
+ },
+ "latency": {
+  "payload_bytes": 770389,
+  "iterations": 30,
+  "refs_write_ms": 142.31,
+  "refs_read_ms": 28.44,
+  "file_commit_ms": 120.84,
+  "file_read_ms": 0.23
+ },
+ "concurrency": {
+  "file": {
+   "done": 50,
+   "conflicts": 0,
+   "lock_errors": 0,
+   "worker_error": "rocessError: Command '['/usr/bin/python3', '/home/hatch/workspace/skills/plan-coder/bin/state_write.py', 'commit', '/home/hatch/workspace/fixtrees/git-refs-scratch/run1/conc-file.json.new-30992', '/home/hatch/workspace/fixtrees/git-refs-scratch/run1/conc-file.json']' returned non-zero exit status 2.",
+   "expected": 100,
+   "final_counter": 25,
+   "lost_updates": 75
+  },
+  "refs-naive": {
+   "done": 100,
+   "conflicts": 114,
+   "lock_errors": 0,
+   "expected": 100,
+   "final_counter": 65,
+   "lost_updates": 35
+  },
+  "refs-cas": {
+   "done": 25,
+   "conflicts": 75,
+   "lock_errors": 0,
+   "expected": 100,
+   "final_counter": 25,
+   "lost_updates": 75
+  },
+  "refs-cas-retry": {
+   "done": 100,
+   "conflicts": 235,
+   "lock_errors": 0,
+   "expected": 100,
+   "final_counter": 100,
+   "lost_updates": 0
+  }
+ },
+ "recovery": {
+  "writes_before_bad": 12,
+  "refs": {
+   "restored_previous": true,
+   "restore_ms": 197.25,
+   "versions_addressable": 13,
+   "note": "restore = write blob of HEAD~1 as a new commit; history keeps the bad write too, for forensics"
+  },
+  "file": {
+   "restored_previous": true,
+   "restore_ms": 3.43,
+   "backups_kept": 5,
+   "versions_addressable": 5,
+   "note": "restore = copy newest .statebak over dest; depth capped by --keep (default 5)"
+  }
+ },
+ "growth": {
+  "repo": "/home/hatch/workspace/fixtrees/git-refs-scratch/run1/main-repo",
+  "size_loose_bytes": 9840429,
+  "size_after_gc_bytes": 541508,
+  "writes_accumulated": 64
+ }
+}
