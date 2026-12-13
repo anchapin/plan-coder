@@ -1,0 +1,8 @@
+#!name r2-cap-conflict-block
+#!round 1
+#!rule R2
+#!anchor 4c. Fixed-point rule
+#!rationale Visible episodes re-report the same MERGE CONFLICTS block every cycle (anchapin/fluxion#4647: 91 extra rows, anchapin/planar-nexus#2942: 24), which the fixed-point clause deliberately exempts.
+#!visible anchapin/fluxion#4647 (93 conflict rows), anchapin/planar-nexus#2942 (26), anchapin/plan-coder#6 (21) -- visible episodes
+#!clause
+4e. Conflict-block cap: the step-1 MERGE CONFLICTS block is repeated at most twice for a PR. If a PR is still CONFLICTING after 2 consecutive cycles, escalate it once — one `needs_alex` row saying it is CONFLICTING and needs the main agent to rebase — and stop re-reporting the block in the later cycles. The escalation row is reported once and the PR stays tracked until the main agent rebases it; nothing else about the merge policy changes.

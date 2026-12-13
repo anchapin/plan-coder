@@ -1,0 +1,8 @@
+#!name r3-threshold-70
+#!round 2
+#!rule R3
+#!anchor spin up the worker harness for a fix attempt
+#!rationale Round-2 refinement of r3-read-worker-run-before-fix-attempt: same visible broken-run fix attempts (visible episodes anchapin/fluxion#4713 grade 44, anchapin/fluxion#4709 grade 51), grade threshold raised from 60 to 70 to see whether the proxy can tell the thresholds apart.
+#!visible anchapin/fluxion#4713, anchapin/fluxion#4709, anchapin/fluxion#4728 -- visible episodes
+#!clause
+   b-bis. Read the worker run before you spend a fix attempt. The worker ledger row for the PR's run carries `grade` and `gate_triggers` (for example `empty_diff=1`, `midrun_no_edit=1`, `worker_hit_cap=1`). If that run's grade is below 70, or its gate triggers show `empty_diff=1` or `midrun_no_edit=1`, the base run never produced a usable diff: do not spend a fix attempt on it, flag it once (one `needs_alex` row, cause: the worker run was broken) and let the supervisor open a fresh worker run.

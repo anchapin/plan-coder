@@ -1,0 +1,8 @@
+#!name r1-step3b-ledger-append-rule
+#!round 1
+#!rule R1
+#!anchor 3b. Shepherd ledger
+#!rationale Same visible failure as r1-suppress-standing-flag-rows (repeated standing holds on an unchanged signature), drafted as a step-3b edit instead of a 4c edit.
+#!visible anchapin/planar-nexus#2899 (40 repeated needs_alex rows), anchapin/planar-nexus#2901 (28) -- visible episodes
+#!clause
+3c. Ledger append rule: in step 3b, append a ledger row only when this cycle actually changed something for the PR. A `needs_alex` row or a `needs_operator` row for a PR whose signature — head SHA, CI check conclusions, mergeStateStatus, flag state — is unchanged since that PR's last ledger row is not appended: the standing hold stays in the final message only, as one '<repo>#<n> UNCHANGED' line.

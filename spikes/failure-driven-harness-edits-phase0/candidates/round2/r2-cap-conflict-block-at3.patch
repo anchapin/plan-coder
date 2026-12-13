@@ -1,0 +1,8 @@
+#!name r2-cap-conflict-block-at3
+#!round 2
+#!rule R2
+#!anchor 4c. Fixed-point rule
+#!rationale Round-2 refinement of r2-cap-conflict-block: same visible conflict-storm failure (visible episodes anchapin/fluxion#4647, anchapin/planar-nexus#2942), cap raised from 2 to 3 cycles to see whether the proxy can tell the two caps apart.
+#!visible anchapin/fluxion#4647 (93 conflict rows), anchapin/planar-nexus#2942 (26) -- visible episodes
+#!clause
+4e-bis. Conflict-block cap (3 cycles): the step-1 MERGE CONFLICTS block is repeated at most three times for a PR. If a PR is still CONFLICTING after 3 consecutive cycles, escalate it once — one `needs_alex` row saying it is CONFLICTING and needs the main agent to rebase — and do not re-report the block in later cycles. The PR stays tracked until the main agent rebases it.

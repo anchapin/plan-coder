@@ -1,0 +1,8 @@
+#!name c1-noop-clarify-summaries
+#!round 1
+#!rule none
+#!anchor 5. Final message
+#!rationale Control: a harmless wording clarification with no loss signal of its own -- it must score 0, so that a non-zero score can be read as a real effect and not as a scorer artefact.
+#!visible none (control)
+#!clause
+5-bis. Keep the final message terse: one line per PR, with the PR number, the state and the CI summary. Do not restate the merge policy or the ledger rows in the final message.

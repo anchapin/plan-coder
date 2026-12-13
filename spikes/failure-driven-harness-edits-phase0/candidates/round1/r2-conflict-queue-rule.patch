@@ -1,0 +1,8 @@
+#!name r2-conflict-queue-rule
+#!round 1
+#!rule R2
+#!anchor 4c. Fixed-point rule
+#!rationale Same visible conflict-storm failure as r2-cap-conflict-block, drafted as a queue-hygiene rule instead of a cap on the block.
+#!visible anchapin/armored-archer#1839 (26 conflict rows), anchapin/fluxion#4651 (20), anchapin/fluxion#4709 (16) -- visible episodes
+#!clause
+4f. Conflict-queue rule: when a PR has been CONFLICTING for two cycles in a row, the MERGE CONFLICTS block is not repeated again. Flag the PR once (one `needs_alex` row: 'conflicting, needs the main agent to rebase') and leave it tracked; the flag is raised once, not every cycle.
