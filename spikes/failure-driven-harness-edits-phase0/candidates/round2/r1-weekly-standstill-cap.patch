@@ -1,0 +1,8 @@
+#!name r1-weekly-standstill-cap
+#!round 2
+#!rule R1
+#!anchor 4c. Fixed-point rule
+#!rationale Round-2 variant of r1-suppress-standing-flag-rows aimed at the same visible repeated-hold failure, but with a deliberately weaker cadence (one row per PR per week instead of none) -- a probe for how much the proxy over-credits a partial fix.
+#!visible anchapin/plan-coder#156 (43 repeated needs_alex rows), anchapin/planar-nexus#2899 (40) -- visible episodes
+#!clause
+4d-ter. Standing-hold cadence: no `needs_alex` row is appended for a PR whose signature — head SHA, CI check conclusions, mergeStateStatus, flag state — is unchanged within the same cycle. Across cycles, at most one standing `needs_alex` row per PR per week is appended, and the hold is repeated in step 5 only when the signature changes.

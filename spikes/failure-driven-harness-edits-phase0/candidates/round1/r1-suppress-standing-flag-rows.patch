@@ -1,0 +1,8 @@
+#!name r1-suppress-standing-flag-rows
+#!round 1
+#!rule R1
+#!anchor 4c. Fixed-point rule
+#!rationale The fixed-point clause suppresses only needs_operator rows, but 210 of the visible set's repeated flag rows are needs_alex rows on an unchanged signature.
+#!visible anchapin/armored-archer#1839 (92 repeated needs_alex rows), anchapin/planar-nexus#2942 (88), anchapin/plan-coder#156 (43) -- visible episodes
+#!clause
+4d. Standing-flag rule (extends the fixed-point rule to every flag action): the signature comparison in 4c applies to `needs_alex` rows too. If a PR's signature — head SHA, CI check conclusions, mergeStateStatus, flag state — is unchanged since that PR's most recent ledger row, append no `needs_alex` row and no `needs_operator` row for it; report it once in step 5 as '<repo>#<n> UNCHANGED' and take no action on it. A standing hold is written once, when it is first raised, and again only when its signature changes; every other action (rerun, fix attempt, merge, trigger) is still ledgered, because an action is a transition, not a standing report.

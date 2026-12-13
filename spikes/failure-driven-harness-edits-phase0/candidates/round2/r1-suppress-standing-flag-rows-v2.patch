@@ -1,0 +1,8 @@
+#!name r1-suppress-standing-flag-rows-v2
+#!round 2
+#!rule R1
+#!anchor 4c. Fixed-point rule
+#!rationale Round-2 refinement of r1-suppress-standing-flag-rows: same visible failure (repeated standing holds, visible episodes anchapin/armored-archer#1839, anchapin/planar-nexus#2942), wording changed to see whether the proxy is sensitive to phrasing.
+#!visible anchapin/armored-archer#1839 (92 repeated needs_alex rows), anchapin/planar-nexus#2942 (88) -- visible episodes
+#!clause
+4d-bis. Standing-hold rule: when the PR's signature — head SHA, CI check conclusions, mergeStateStatus, flag state — is unchanged since its most recent ledger row, suppress the `needs_alex` row and the `needs_operator` row for that PR in this cycle: report the hold once in step 5 as '<repo>#<n> UNCHANGED' and write no ledger row for it. A hold is written when it is first raised and again only when the signature changes.

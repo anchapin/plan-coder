@@ -1,0 +1,8 @@
+#!name c3-noop-cycle-order
+#!round 3
+#!rule none
+#!anchor 1. Load
+#!rationale Control: a harmless ordering clarification with no loss signal of its own -- it must score 0.
+#!visible none (control)
+#!clause
+1-bis. Read {{state.dir}}/shepherd.json once at the start of the cycle and keep the tracked-PR list in memory for the rest of the cycle; re-read it only when a merge or a drop changes it.

@@ -1,0 +1,8 @@
+#!name r3-gate-trigger-precheck
+#!round 1
+#!rule R3
+#!anchor spin up the worker harness for a fix attempt
+#!rationale Same visible broken-run fix attempts as r3-read-worker-run-before-fix-attempt, drafted as a mechanical pre-check instead of a ledger read.
+#!visible anchapin/plan-coder#179 (grade 48), anchapin/portkit-v2#475 (grade 58), anchapin/fluxion#4721 (worker_hit_cap=1) -- visible episodes
+#!clause
+   b-ter. Gate-trigger pre-check before a fix attempt: a fix attempt is only worth spending when the PR's worker run actually produced a diff. Read the run's `grade` and `gate_triggers` from the worker ledger; when the grade is below 60 or the gate triggers contain `empty_diff=1` or `midrun_no_edit=1`, the run was broken, not the CI, so flag the PR once instead of spinning up the worker harness for a fix attempt.
