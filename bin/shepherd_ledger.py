@@ -344,6 +344,13 @@ def main(argv=None) -> int:
         kf_hash = known_failures_hash()
         if kf_hash:
             row["known_failures_hash"] = kf_hash
+        try:
+            from chain import chain_next  # hash chain, #235 Part B
+            row.setdefault("ts", datetime.now(timezone.utc).strftime(
+                "%Y-%m-%dT%H:%M:%SZ"))  # pre-hash: append_row keeps it
+            row = chain_next(path, row)  # best-effort: see bin/chain.py
+        except Exception:  # noqa: BLE001 - chaining must not block
+            pass
         row = append_row(path, row)
         print(f"LOGGED: {row['repo']}#{row['pr']} {row['action']} "
               f"-> {path}")
