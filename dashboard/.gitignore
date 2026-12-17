@@ -1,0 +1,9 @@
+# Rust build output
+target/
+
+# The repo root .gitignore excludes live harness state files by basename
+# (workers.json, shepherd.json, worker_ledger.jsonl). The files under
+# tests/fixtures/state/ are small synthetic fixtures, not live state.
+!tests/fixtures/state/workers.json
+!tests/fixtures/state/shepherd.json
+!tests/fixtures/state/worker_ledger.jsonl
