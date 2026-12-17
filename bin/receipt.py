@@ -251,6 +251,11 @@ def main(argv=None) -> int:
     p_rec.add_argument("--required", default="")
     p_rec.add_argument("--present", default="")
     p_rec.add_argument("--not-available", default="")
+    p_rec.add_argument("--ledger-head", action="append", default=[],
+                       help="anchor a ledger's current head hash in "
+                            "this receipt: <ledger-name>=<sha256>, "
+                            "repeatable (issue #235, Part B; get the "
+                            "hash from bin/chain.py head <ledger>)")
     p_rec.add_argument("--ledger", default=None)
     p_rec.add_argument("--json", action="store_true")
 
@@ -284,7 +289,7 @@ def main(argv=None) -> int:
     if args.cmd == "record":
         result = classify(_items(args.required), _items(args.present),
                           _items(args.not_available))
-        row = append_row(path, {
+        row = {
             "repo": args.repo, "pr": args.pr, "url": args.url,
             "type": args.type,
             "proof": result["proof"],
@@ -293,7 +298,15 @@ def main(argv=None) -> int:
             "not_available": result["not_available"],
             "gaps": result["gaps"],
             "gap_lines": result["gap_lines"],
-        })
+        }
+        ledger_heads = {}
+        for item in args.ledger_head:
+            name, sep, value = item.partition("=")
+            if sep and name.strip() and value.strip():
+                ledger_heads[name.strip()] = value.strip()
+        if ledger_heads:
+            row["ledger_heads"] = ledger_heads
+        row = append_row(path, row)
         if args.json:
             print(json.dumps(row, indent=1))
         else:
