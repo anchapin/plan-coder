@@ -1,0 +1,42 @@
+{
+ "matchline-1453": {
+  "branch": "worker/1453-ty-baseline-phase0",
+  "issue": 1453,
+  "repo": "matchline",
+  "status": "working",
+  "started_at": "2026-12-16T20:05:00Z",
+  "tier": "cheap",
+  "tokens": 1000,
+  "worktree": "/tmp/plan-coder/matchline-1453"
+ },
+ "plan-coder-224": {
+  "branch": "worker/224-inference-cost-audit",
+  "issue": 224,
+  "repo": "plan-coder",
+  "status": "collecting",
+  "started_at": "2026-12-16T20:10:00Z",
+  "tier": "balanced",
+  "tokens": 2000,
+  "worktree": "/tmp/plan-coder/plan-coder-224"
+ },
+ "home-energy-twin-32": {
+  "branch": "worker/32-ty-vs-mypy-phase0",
+  "issue": 32,
+  "repo": "home-energy-twin",
+  "status": "done",
+  "started_at": "2026-12-16T19:30:00Z",
+  "tier": "balanced",
+  "tokens": 500,
+  "worktree": null
+ },
+ "fluxion-4665": {
+  "branch": "worker/4665-ty-phase0",
+  "issue": 4665,
+  "repo": "fluxion",
+  "status": "failed",
+  "started_at": "2026-12-16T18:00:00Z",
+  "tier": "cheap",
+  "tokens": 700,
+  "worktree": null
+ }
+}

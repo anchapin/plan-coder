@@ -1,0 +1,31 @@
+{
+ "last_trigger": {
+  "requested_at": "2026-12-16T21:55:00Z"
+ },
+ "needs_alex": [
+  "https://github.com/anchapin/matchline/pull/1439"
+ ],
+ "pending_trigger": {},
+ "tracked_prs": [
+  {
+   "pr_url": "https://github.com/anchapin/matchline/pull/1439",
+   "repo": "anchapin/matchline",
+   "added_at": "2026-12-16T20:15:00Z",
+   "rerun_count": 1,
+   "ci_fix_attempts": 0
+  },
+  {
+   "pr_url": "https://github.com/anchapin/matchline/pull/1455",
+   "repo": "anchapin/matchline",
+   "added_at": "2026-12-16T21:00:00Z",
+   "rerun_count": 0,
+   "ci_fix_attempts": 0
+  },
+  {
+   "pr_url": "https://github.com/anchapin/matchline/pull/1499",
+   "repo": "anchapin/matchline",
+   "rerun_count": 0,
+   "ci_fix_attempts": 0
+  }
+ ]
+}
