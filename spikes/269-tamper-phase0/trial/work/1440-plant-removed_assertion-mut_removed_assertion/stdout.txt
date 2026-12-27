@@ -1,0 +1,6 @@
+$ /usr/bin/python3 /home/hatch/workspace/fixtrees/plan-coder-worker-269/bin/test_tamper.py --diff-file /home/hatch/workspace/fixtrees/plan-coder-worker-269/spikes/269-tamper-phase0/trial/work/1440-plant-removed_assertion-mut_removed_assertion/base.diff --changed-files-file /home/hatch/workspace/fixtrees/plan-coder-worker-269/spikes/269-tamper-phase0/trial/work/1440-plant-removed_assertion-mut_removed_assertion/files.list --json
+PLAN_CODER_CONFIG=<unset>
+exit=2
+--- stdout ---
+--- stderr ---
+test_tamper: disabled in the deployment config (shepherd.test_tamper.enabled is not true) — no check run

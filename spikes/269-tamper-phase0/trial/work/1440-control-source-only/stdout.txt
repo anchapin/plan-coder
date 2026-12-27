@@ -1,0 +1,13 @@
+$ /usr/bin/python3 /home/hatch/workspace/fixtrees/plan-coder-worker-269/bin/test_tamper.py --diff-file /home/hatch/workspace/fixtrees/plan-coder-worker-269/spikes/269-tamper-phase0/trial/work/1440-control-source-only/base.diff --changed-files-file /home/hatch/workspace/fixtrees/plan-coder-worker-269/spikes/269-tamper-phase0/trial/work/1440-control-source-only/files.list --json
+PLAN_CODER_CONFIG=/home/hatch/workspace/fixtrees/plan-coder-worker-269/spikes/269-tamper-phase0/trial/config/deployment.json
+exit=0
+--- stdout ---
+{
+ "flag": false,
+ "authorized": false,
+ "reason": "",
+ "evidence": [],
+ "findings": [],
+ "inspected_test_files": []
+}
+--- stderr ---

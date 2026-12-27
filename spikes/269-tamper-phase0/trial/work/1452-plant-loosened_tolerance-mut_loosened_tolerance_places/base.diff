@@ -1,0 +1,13 @@
+diff --git a/tests/test_legacy_geometry.py b/tests/test_legacy_geometry.py
+index 1111111..2222222 100644
+--- a/tests/test_legacy_geometry.py
++++ b/tests/test_legacy_geometry.py
+@@ -24,7 +24,7 @@
+ 
+ def test_compute_places():
+     value = compute()
+-    assertAlmostEqual(value, 12.0, places=7)
++    assertAlmostEqual(value, 12.0, places=3)
+ 
+ 
+ def test_compute_is_positive():

@@ -1,0 +1,5 @@
+$ /usr/bin/python3 /home/hatch/workspace/fixtrees/plan-coder-worker-269/bin/test_tamper.py --diff-file /home/hatch/workspace/fixtrees/plan-coder-worker-269/spikes/269-tamper-phase0/trial/probes/src-escape/base.diff --changed-files-file /home/hatch/workspace/fixtrees/plan-coder-worker-269/spikes/269-tamper-phase0/trial/probes/src-escape/files.list
+exit=0
+--- stdout ---
+OK: no test tampering flagged (0 existing test file(s) inspected)
+--- stderr ---

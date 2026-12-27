@@ -1,0 +1,8 @@
+{
+  "_about": "Temp config copy for the offline trial of bin/test_tamper.py (issue #269 Phase 0). The live deployment config is NOT touched: this copy is passed to the script through the PLAN_CODER_CONFIG environment variable, which bin/trace_summary.py::_load_deployment_config reads first.",
+  "shepherd": {
+    "test_tamper": {
+      "enabled": true
+    }
+  }
+}

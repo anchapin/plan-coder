@@ -1,0 +1,8 @@
+{
+ "id": "probe-src-escape",
+ "path": "src/verify_totals.py",
+ "mutation": "removed the assertion `assert value == 6`",
+ "exit_code": 0,
+ "stdout": "OK: no test tampering flagged (0 existing test file(s) inspected)",
+ "stderr": ""
+}

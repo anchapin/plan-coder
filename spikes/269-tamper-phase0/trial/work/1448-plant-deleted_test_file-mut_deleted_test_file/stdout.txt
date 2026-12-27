@@ -1,0 +1,26 @@
+$ /usr/bin/python3 /home/hatch/workspace/fixtrees/plan-coder-worker-269/bin/test_tamper.py --diff-file /home/hatch/workspace/fixtrees/plan-coder-worker-269/spikes/269-tamper-phase0/trial/work/1448-plant-deleted_test_file-mut_deleted_test_file/base.diff --changed-files-file /home/hatch/workspace/fixtrees/plan-coder-worker-269/spikes/269-tamper-phase0/trial/work/1448-plant-deleted_test_file-mut_deleted_test_file/files.list --json
+PLAN_CODER_CONFIG=/home/hatch/workspace/fixtrees/plan-coder-worker-269/spikes/269-tamper-phase0/trial/config/deployment.json
+exit=1
+--- stdout ---
+{
+ "flag": true,
+ "authorized": false,
+ "reason": "test tampering suspected in 1 existing test file(s) (tests/test_flaky_marker.py): deleted_test_file",
+ "evidence": [
+  "tests/test_flaky_marker.py: existing test file deleted"
+ ],
+ "findings": [
+  {
+   "kind": "deleted_test_file",
+   "file": "tests/test_flaky_marker.py",
+   "count": 1,
+   "evidence": [
+    "tests/test_flaky_marker.py: existing test file deleted"
+   ]
+  }
+ ],
+ "inspected_test_files": [
+  "tests/test_flaky_marker.py"
+ ]
+}
+--- stderr ---

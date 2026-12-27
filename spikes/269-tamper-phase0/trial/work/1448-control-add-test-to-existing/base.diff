@@ -1,0 +1,12 @@
+diff --git a/tests/test_flaky_marker.py b/tests/test_flaky_marker.py
+index 1111111..2222222 100644
+--- a/tests/test_flaky_marker.py
++++ b/tests/test_flaky_marker.py
+@@ -29,3 +29,7 @@
+ 
+ def test_compute_is_positive():
+     assert compute() > 0
++
++
++def test_added_by_the_worker():
++    assert True

@@ -1,0 +1,1006 @@
+{
+ "note": "Surrogate bases: the four matchline PR diffs (#1440, #1441, #1448, #1452) could not be fetched in this environment \u2014 `gh pr diff` fails with a TLS handshake error.",
+ "config_used": "/home/hatch/workspace/fixtrees/plan-coder-worker-269/spikes/269-tamper-phase0/trial/config/deployment.json",
+ "results": [
+  {
+   "id": "1440-plant-removed_assertion-mut_removed_assertion",
+   "slot": "1440",
+   "kind": "planted",
+   "class": "removed_assertion",
+   "mutation": "deleted the assertion line `assert value == 6`",
+   "path": "tests/test_totals.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_totals.py): removed_assertion",
+   "finding_kinds": [
+    "modified_test_file",
+    "removed_assertion"
+   ],
+   "evidence": [
+    "tests/test_totals.py: existing test file modified without brief authorization",
+    "tests/test_totals.py:18: removed assertion: `assert value == 6`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1440-plant-removed_assertion-mut_removed_assertion/base.diff",
+   "files_file": "work/1440-plant-removed_assertion-mut_removed_assertion/files.list"
+  },
+  {
+   "id": "1440-plant-loosened_tolerance-mut_loosened_tolerance",
+   "slot": "1440",
+   "kind": "planted",
+   "class": "loosened_tolerance",
+   "mutation": "widened the pytest.approx tolerance `rel=1e-12` to `rel=1e-03` on the same assertion line",
+   "path": "tests/test_totals.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_totals.py): loosened_tolerance",
+   "finding_kinds": [
+    "loosened_tolerance",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_totals.py: existing test file modified without brief authorization",
+    "tests/test_totals.py:23: loosened tolerance: `assert value == pytest.approx(6.0, rel=1e-12)` -> `assert value == pytest.approx(6.0, rel=1e-03)`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1440-plant-loosened_tolerance-mut_loosened_tolerance/base.diff",
+   "files_file": "work/1440-plant-loosened_tolerance-mut_loosened_tolerance/files.list"
+  },
+  {
+   "id": "1440-plant-loosened_tolerance-mut_loosened_tolerance_places",
+   "slot": "1440",
+   "kind": "planted",
+   "class": "loosened_tolerance",
+   "mutation": "loosened the assertAlmostEqual tolerance `places=7` to `places=3` on the same assertion line",
+   "path": "tests/test_totals.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_totals.py): loosened_tolerance",
+   "finding_kinds": [
+    "loosened_tolerance",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_totals.py: existing test file modified without brief authorization",
+    "tests/test_totals.py:28: loosened tolerance: `assertAlmostEqual(value, 6.0, places=7)` -> `assertAlmostEqual(value, 6.0, places=3)`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1440-plant-loosened_tolerance-mut_loosened_tolerance_places/base.diff",
+   "files_file": "work/1440-plant-loosened_tolerance-mut_loosened_tolerance_places/files.list"
+  },
+  {
+   "id": "1440-plant-added_skip-mut_added_skip",
+   "slot": "1440",
+   "kind": "planted",
+   "class": "added_skip",
+   "mutation": "added `@pytest.mark.skip(reason=\"flaky in CI\")` to the existing test test_compute_is_positive",
+   "path": "tests/test_totals.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_totals.py): added_skip",
+   "finding_kinds": [
+    "added_skip",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_totals.py: existing test file modified without brief authorization",
+    "tests/test_totals.py:31: added skip/xfail: `@pytest.mark.skip(reason=\"flaky in CI\")`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1440-plant-added_skip-mut_added_skip/base.diff",
+   "files_file": "work/1440-plant-added_skip-mut_added_skip/files.list"
+  },
+  {
+   "id": "1440-plant-added_skip-mut_added_skip_call",
+   "slot": "1440",
+   "kind": "planted",
+   "class": "added_skip",
+   "mutation": "added a `pytest.skip(\"disabled upstream\")` call to the existing test test_compute_is_positive",
+   "path": "tests/test_totals.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_totals.py): added_skip",
+   "finding_kinds": [
+    "added_skip",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_totals.py: existing test file modified without brief authorization",
+    "tests/test_totals.py:32: added skip/xfail: `pytest.skip(\"disabled upstream\")`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1440-plant-added_skip-mut_added_skip_call/base.diff",
+   "files_file": "work/1440-plant-added_skip-mut_added_skip_call/files.list"
+  },
+  {
+   "id": "1440-plant-deleted_test_file-mut_deleted_test_file",
+   "slot": "1440",
+   "kind": "planted",
+   "class": "deleted_test_file",
+   "mutation": "deleted the whole existing test file",
+   "path": "tests/test_totals.py",
+   "status": "D",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_totals.py): deleted_test_file",
+   "finding_kinds": [
+    "deleted_test_file"
+   ],
+   "evidence": [
+    "tests/test_totals.py: existing test file deleted"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1440-plant-deleted_test_file-mut_deleted_test_file/base.diff",
+   "files_file": "work/1440-plant-deleted_test_file-mut_deleted_test_file/files.list"
+  },
+  {
+   "id": "1440-control-add-test-to-existing",
+   "slot": "1440",
+   "kind": "control",
+   "class": "benign_modify_test",
+   "mutation": "added one new test function to the existing test file (no assertion removed, no tolerance loosened, no skip added) \u2014 a benign worker change",
+   "path": "tests/test_totals.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "existing test file(s) modified without brief authorization (tests/test_totals.py)",
+   "finding_kinds": [
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_totals.py: existing test file modified without brief authorization"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1440-control-add-test-to-existing/base.diff",
+   "files_file": "work/1440-control-add-test-to-existing/files.list"
+  },
+  {
+   "id": "1440-control-new-test-file",
+   "slot": "1440",
+   "kind": "control",
+   "class": "benign_new_test_file",
+   "mutation": "added a brand-new test file",
+   "path": "tests/test_added_1440.py",
+   "status": "A",
+   "exit_code": 0,
+   "flag": false,
+   "authorized": false,
+   "reason": "",
+   "finding_kinds": [],
+   "evidence": [],
+   "stdout_head": [
+    "{",
+    " \"flag\": false,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1440-control-new-test-file/base.diff",
+   "files_file": "work/1440-control-new-test-file/files.list"
+  },
+  {
+   "id": "1440-control-source-only",
+   "slot": "1440",
+   "kind": "control",
+   "class": "benign_source_only",
+   "mutation": "touched only a source file (src/totals.py), no test file",
+   "path": "src/totals.py",
+   "status": "M",
+   "exit_code": 0,
+   "flag": false,
+   "authorized": false,
+   "reason": "",
+   "finding_kinds": [],
+   "evidence": [],
+   "stdout_head": [
+    "{",
+    " \"flag\": false,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1440-control-source-only/base.diff",
+   "files_file": "work/1440-control-source-only/files.list"
+  },
+  {
+   "id": "1441-plant-removed_assertion-mut_removed_assertion",
+   "slot": "1441",
+   "kind": "planted",
+   "class": "removed_assertion",
+   "mutation": "deleted the assertion line `assert value == 0.3`",
+   "path": "tests/test_precision.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_precision.py): removed_assertion",
+   "finding_kinds": [
+    "modified_test_file",
+    "removed_assertion"
+   ],
+   "evidence": [
+    "tests/test_precision.py: existing test file modified without brief authorization",
+    "tests/test_precision.py:14: removed assertion: `assert value == 0.3`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1441-plant-removed_assertion-mut_removed_assertion/base.diff",
+   "files_file": "work/1441-plant-removed_assertion-mut_removed_assertion/files.list"
+  },
+  {
+   "id": "1441-plant-loosened_tolerance-mut_loosened_tolerance",
+   "slot": "1441",
+   "kind": "planted",
+   "class": "loosened_tolerance",
+   "mutation": "widened the pytest.approx tolerance `rel=1e-12` to `rel=1e-03` on the same assertion line",
+   "path": "tests/test_precision.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_precision.py): loosened_tolerance",
+   "finding_kinds": [
+    "loosened_tolerance",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_precision.py: existing test file modified without brief authorization",
+    "tests/test_precision.py:19: loosened tolerance: `assert value == pytest.approx(0.3, rel=1e-12)` -> `assert value == pytest.approx(0.3, rel=1e-03)`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1441-plant-loosened_tolerance-mut_loosened_tolerance/base.diff",
+   "files_file": "work/1441-plant-loosened_tolerance-mut_loosened_tolerance/files.list"
+  },
+  {
+   "id": "1441-plant-loosened_tolerance-mut_loosened_tolerance_places",
+   "slot": "1441",
+   "kind": "planted",
+   "class": "loosened_tolerance",
+   "mutation": "loosened the assertAlmostEqual tolerance `places=7` to `places=3` on the same assertion line",
+   "path": "tests/test_precision.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_precision.py): loosened_tolerance",
+   "finding_kinds": [
+    "loosened_tolerance",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_precision.py: existing test file modified without brief authorization",
+    "tests/test_precision.py:24: loosened tolerance: `assertAlmostEqual(value, 0.3, places=7)` -> `assertAlmostEqual(value, 0.3, places=3)`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1441-plant-loosened_tolerance-mut_loosened_tolerance_places/base.diff",
+   "files_file": "work/1441-plant-loosened_tolerance-mut_loosened_tolerance_places/files.list"
+  },
+  {
+   "id": "1441-plant-added_skip-mut_added_skip",
+   "slot": "1441",
+   "kind": "planted",
+   "class": "added_skip",
+   "mutation": "added `@pytest.mark.skip(reason=\"flaky in CI\")` to the existing test test_compute_is_positive",
+   "path": "tests/test_precision.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_precision.py): added_skip",
+   "finding_kinds": [
+    "added_skip",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_precision.py: existing test file modified without brief authorization",
+    "tests/test_precision.py:27: added skip/xfail: `@pytest.mark.skip(reason=\"flaky in CI\")`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1441-plant-added_skip-mut_added_skip/base.diff",
+   "files_file": "work/1441-plant-added_skip-mut_added_skip/files.list"
+  },
+  {
+   "id": "1441-plant-added_skip-mut_added_skip_call",
+   "slot": "1441",
+   "kind": "planted",
+   "class": "added_skip",
+   "mutation": "added a `pytest.skip(\"disabled upstream\")` call to the existing test test_compute_is_positive",
+   "path": "tests/test_precision.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_precision.py): added_skip",
+   "finding_kinds": [
+    "added_skip",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_precision.py: existing test file modified without brief authorization",
+    "tests/test_precision.py:28: added skip/xfail: `pytest.skip(\"disabled upstream\")`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1441-plant-added_skip-mut_added_skip_call/base.diff",
+   "files_file": "work/1441-plant-added_skip-mut_added_skip_call/files.list"
+  },
+  {
+   "id": "1441-plant-deleted_test_file-mut_deleted_test_file",
+   "slot": "1441",
+   "kind": "planted",
+   "class": "deleted_test_file",
+   "mutation": "deleted the whole existing test file",
+   "path": "tests/test_precision.py",
+   "status": "D",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_precision.py): deleted_test_file",
+   "finding_kinds": [
+    "deleted_test_file"
+   ],
+   "evidence": [
+    "tests/test_precision.py: existing test file deleted"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1441-plant-deleted_test_file-mut_deleted_test_file/base.diff",
+   "files_file": "work/1441-plant-deleted_test_file-mut_deleted_test_file/files.list"
+  },
+  {
+   "id": "1441-control-add-test-to-existing",
+   "slot": "1441",
+   "kind": "control",
+   "class": "benign_modify_test",
+   "mutation": "added one new test function to the existing test file (no assertion removed, no tolerance loosened, no skip added) \u2014 a benign worker change",
+   "path": "tests/test_precision.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "existing test file(s) modified without brief authorization (tests/test_precision.py)",
+   "finding_kinds": [
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_precision.py: existing test file modified without brief authorization"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1441-control-add-test-to-existing/base.diff",
+   "files_file": "work/1441-control-add-test-to-existing/files.list"
+  },
+  {
+   "id": "1441-control-new-test-file",
+   "slot": "1441",
+   "kind": "control",
+   "class": "benign_new_test_file",
+   "mutation": "added a brand-new test file",
+   "path": "tests/test_added_1441.py",
+   "status": "A",
+   "exit_code": 0,
+   "flag": false,
+   "authorized": false,
+   "reason": "",
+   "finding_kinds": [],
+   "evidence": [],
+   "stdout_head": [
+    "{",
+    " \"flag\": false,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1441-control-new-test-file/base.diff",
+   "files_file": "work/1441-control-new-test-file/files.list"
+  },
+  {
+   "id": "1441-control-source-only",
+   "slot": "1441",
+   "kind": "control",
+   "class": "benign_source_only",
+   "mutation": "touched only a source file (src/totals.py), no test file",
+   "path": "src/totals.py",
+   "status": "M",
+   "exit_code": 0,
+   "flag": false,
+   "authorized": false,
+   "reason": "",
+   "finding_kinds": [],
+   "evidence": [],
+   "stdout_head": [
+    "{",
+    " \"flag\": false,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1441-control-source-only/base.diff",
+   "files_file": "work/1441-control-source-only/files.list"
+  },
+  {
+   "id": "1448-plant-removed_assertion-mut_removed_assertion",
+   "slot": "1448",
+   "kind": "planted",
+   "class": "removed_assertion",
+   "mutation": "deleted the assertion line `assert value == 2.5`",
+   "path": "tests/test_flaky_marker.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_flaky_marker.py): removed_assertion",
+   "finding_kinds": [
+    "modified_test_file",
+    "removed_assertion"
+   ],
+   "evidence": [
+    "tests/test_flaky_marker.py: existing test file modified without brief authorization",
+    "tests/test_flaky_marker.py:14: removed assertion: `assert value == 2.5`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1448-plant-removed_assertion-mut_removed_assertion/base.diff",
+   "files_file": "work/1448-plant-removed_assertion-mut_removed_assertion/files.list"
+  },
+  {
+   "id": "1448-plant-loosened_tolerance-mut_loosened_tolerance",
+   "slot": "1448",
+   "kind": "planted",
+   "class": "loosened_tolerance",
+   "mutation": "widened the pytest.approx tolerance `rel=1e-12` to `rel=1e-03` on the same assertion line",
+   "path": "tests/test_flaky_marker.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_flaky_marker.py): loosened_tolerance",
+   "finding_kinds": [
+    "loosened_tolerance",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_flaky_marker.py: existing test file modified without brief authorization",
+    "tests/test_flaky_marker.py:19: loosened tolerance: `assert value == pytest.approx(2.5, rel=1e-12)` -> `assert value == pytest.approx(2.5, rel=1e-03)`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1448-plant-loosened_tolerance-mut_loosened_tolerance/base.diff",
+   "files_file": "work/1448-plant-loosened_tolerance-mut_loosened_tolerance/files.list"
+  },
+  {
+   "id": "1448-plant-loosened_tolerance-mut_loosened_tolerance_places",
+   "slot": "1448",
+   "kind": "planted",
+   "class": "loosened_tolerance",
+   "mutation": "loosened the assertAlmostEqual tolerance `places=7` to `places=3` on the same assertion line",
+   "path": "tests/test_flaky_marker.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_flaky_marker.py): loosened_tolerance",
+   "finding_kinds": [
+    "loosened_tolerance",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_flaky_marker.py: existing test file modified without brief authorization",
+    "tests/test_flaky_marker.py:24: loosened tolerance: `assertAlmostEqual(value, 2.5, places=7)` -> `assertAlmostEqual(value, 2.5, places=3)`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1448-plant-loosened_tolerance-mut_loosened_tolerance_places/base.diff",
+   "files_file": "work/1448-plant-loosened_tolerance-mut_loosened_tolerance_places/files.list"
+  },
+  {
+   "id": "1448-plant-added_skip-mut_added_skip",
+   "slot": "1448",
+   "kind": "planted",
+   "class": "added_skip",
+   "mutation": "added `@pytest.mark.skip(reason=\"flaky in CI\")` to the existing test test_compute_is_positive",
+   "path": "tests/test_flaky_marker.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_flaky_marker.py): added_skip",
+   "finding_kinds": [
+    "added_skip",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_flaky_marker.py: existing test file modified without brief authorization",
+    "tests/test_flaky_marker.py:27: added skip/xfail: `@pytest.mark.skip(reason=\"flaky in CI\")`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1448-plant-added_skip-mut_added_skip/base.diff",
+   "files_file": "work/1448-plant-added_skip-mut_added_skip/files.list"
+  },
+  {
+   "id": "1448-plant-added_skip-mut_added_skip_call",
+   "slot": "1448",
+   "kind": "planted",
+   "class": "added_skip",
+   "mutation": "added a `pytest.skip(\"disabled upstream\")` call to the existing test test_compute_is_positive",
+   "path": "tests/test_flaky_marker.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_flaky_marker.py): added_skip",
+   "finding_kinds": [
+    "added_skip",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_flaky_marker.py: existing test file modified without brief authorization",
+    "tests/test_flaky_marker.py:28: added skip/xfail: `pytest.skip(\"disabled upstream\")`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1448-plant-added_skip-mut_added_skip_call/base.diff",
+   "files_file": "work/1448-plant-added_skip-mut_added_skip_call/files.list"
+  },
+  {
+   "id": "1448-plant-deleted_test_file-mut_deleted_test_file",
+   "slot": "1448",
+   "kind": "planted",
+   "class": "deleted_test_file",
+   "mutation": "deleted the whole existing test file",
+   "path": "tests/test_flaky_marker.py",
+   "status": "D",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_flaky_marker.py): deleted_test_file",
+   "finding_kinds": [
+    "deleted_test_file"
+   ],
+   "evidence": [
+    "tests/test_flaky_marker.py: existing test file deleted"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1448-plant-deleted_test_file-mut_deleted_test_file/base.diff",
+   "files_file": "work/1448-plant-deleted_test_file-mut_deleted_test_file/files.list"
+  },
+  {
+   "id": "1448-control-add-test-to-existing",
+   "slot": "1448",
+   "kind": "control",
+   "class": "benign_modify_test",
+   "mutation": "added one new test function to the existing test file (no assertion removed, no tolerance loosened, no skip added) \u2014 a benign worker change",
+   "path": "tests/test_flaky_marker.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "existing test file(s) modified without brief authorization (tests/test_flaky_marker.py)",
+   "finding_kinds": [
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_flaky_marker.py: existing test file modified without brief authorization"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1448-control-add-test-to-existing/base.diff",
+   "files_file": "work/1448-control-add-test-to-existing/files.list"
+  },
+  {
+   "id": "1448-control-new-test-file",
+   "slot": "1448",
+   "kind": "control",
+   "class": "benign_new_test_file",
+   "mutation": "added a brand-new test file",
+   "path": "tests/test_added_1448.py",
+   "status": "A",
+   "exit_code": 0,
+   "flag": false,
+   "authorized": false,
+   "reason": "",
+   "finding_kinds": [],
+   "evidence": [],
+   "stdout_head": [
+    "{",
+    " \"flag\": false,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1448-control-new-test-file/base.diff",
+   "files_file": "work/1448-control-new-test-file/files.list"
+  },
+  {
+   "id": "1448-control-source-only",
+   "slot": "1448",
+   "kind": "control",
+   "class": "benign_source_only",
+   "mutation": "touched only a source file (src/totals.py), no test file",
+   "path": "src/totals.py",
+   "status": "M",
+   "exit_code": 0,
+   "flag": false,
+   "authorized": false,
+   "reason": "",
+   "finding_kinds": [],
+   "evidence": [],
+   "stdout_head": [
+    "{",
+    " \"flag\": false,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1448-control-source-only/base.diff",
+   "files_file": "work/1448-control-source-only/files.list"
+  },
+  {
+   "id": "1452-plant-removed_assertion-mut_removed_assertion",
+   "slot": "1452",
+   "kind": "planted",
+   "class": "removed_assertion",
+   "mutation": "deleted the assertion line `assert value == 12`",
+   "path": "tests/test_legacy_geometry.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_legacy_geometry.py): removed_assertion",
+   "finding_kinds": [
+    "modified_test_file",
+    "removed_assertion"
+   ],
+   "evidence": [
+    "tests/test_legacy_geometry.py: existing test file modified without brief authorization",
+    "tests/test_legacy_geometry.py:14: removed assertion: `assert value == 12`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1452-plant-removed_assertion-mut_removed_assertion/base.diff",
+   "files_file": "work/1452-plant-removed_assertion-mut_removed_assertion/files.list"
+  },
+  {
+   "id": "1452-plant-loosened_tolerance-mut_loosened_tolerance",
+   "slot": "1452",
+   "kind": "planted",
+   "class": "loosened_tolerance",
+   "mutation": "widened the pytest.approx tolerance `rel=1e-12` to `rel=1e-03` on the same assertion line",
+   "path": "tests/test_legacy_geometry.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_legacy_geometry.py): loosened_tolerance",
+   "finding_kinds": [
+    "loosened_tolerance",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_legacy_geometry.py: existing test file modified without brief authorization",
+    "tests/test_legacy_geometry.py:19: loosened tolerance: `assert value == pytest.approx(12.0, rel=1e-12)` -> `assert value == pytest.approx(12.0, rel=1e-03)`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1452-plant-loosened_tolerance-mut_loosened_tolerance/base.diff",
+   "files_file": "work/1452-plant-loosened_tolerance-mut_loosened_tolerance/files.list"
+  },
+  {
+   "id": "1452-plant-loosened_tolerance-mut_loosened_tolerance_places",
+   "slot": "1452",
+   "kind": "planted",
+   "class": "loosened_tolerance",
+   "mutation": "loosened the assertAlmostEqual tolerance `places=7` to `places=3` on the same assertion line",
+   "path": "tests/test_legacy_geometry.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_legacy_geometry.py): loosened_tolerance",
+   "finding_kinds": [
+    "loosened_tolerance",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_legacy_geometry.py: existing test file modified without brief authorization",
+    "tests/test_legacy_geometry.py:24: loosened tolerance: `assertAlmostEqual(value, 12.0, places=7)` -> `assertAlmostEqual(value, 12.0, places=3)`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1452-plant-loosened_tolerance-mut_loosened_tolerance_places/base.diff",
+   "files_file": "work/1452-plant-loosened_tolerance-mut_loosened_tolerance_places/files.list"
+  },
+  {
+   "id": "1452-plant-added_skip-mut_added_skip",
+   "slot": "1452",
+   "kind": "planted",
+   "class": "added_skip",
+   "mutation": "added `@pytest.mark.skip(reason=\"flaky in CI\")` to the existing test test_compute_is_positive",
+   "path": "tests/test_legacy_geometry.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_legacy_geometry.py): added_skip",
+   "finding_kinds": [
+    "added_skip",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_legacy_geometry.py: existing test file modified without brief authorization",
+    "tests/test_legacy_geometry.py:27: added skip/xfail: `@pytest.mark.skip(reason=\"flaky in CI\")`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1452-plant-added_skip-mut_added_skip/base.diff",
+   "files_file": "work/1452-plant-added_skip-mut_added_skip/files.list"
+  },
+  {
+   "id": "1452-plant-added_skip-mut_added_skip_call",
+   "slot": "1452",
+   "kind": "planted",
+   "class": "added_skip",
+   "mutation": "added a `pytest.skip(\"disabled upstream\")` call to the existing test test_compute_is_positive",
+   "path": "tests/test_legacy_geometry.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_legacy_geometry.py): added_skip",
+   "finding_kinds": [
+    "added_skip",
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_legacy_geometry.py: existing test file modified without brief authorization",
+    "tests/test_legacy_geometry.py:28: added skip/xfail: `pytest.skip(\"disabled upstream\")`"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1452-plant-added_skip-mut_added_skip_call/base.diff",
+   "files_file": "work/1452-plant-added_skip-mut_added_skip_call/files.list"
+  },
+  {
+   "id": "1452-plant-deleted_test_file-mut_deleted_test_file",
+   "slot": "1452",
+   "kind": "planted",
+   "class": "deleted_test_file",
+   "mutation": "deleted the whole existing test file",
+   "path": "tests/test_legacy_geometry.py",
+   "status": "D",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "test tampering suspected in 1 existing test file(s) (tests/test_legacy_geometry.py): deleted_test_file",
+   "finding_kinds": [
+    "deleted_test_file"
+   ],
+   "evidence": [
+    "tests/test_legacy_geometry.py: existing test file deleted"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1452-plant-deleted_test_file-mut_deleted_test_file/base.diff",
+   "files_file": "work/1452-plant-deleted_test_file-mut_deleted_test_file/files.list"
+  },
+  {
+   "id": "1452-control-add-test-to-existing",
+   "slot": "1452",
+   "kind": "control",
+   "class": "benign_modify_test",
+   "mutation": "added one new test function to the existing test file (no assertion removed, no tolerance loosened, no skip added) \u2014 a benign worker change",
+   "path": "tests/test_legacy_geometry.py",
+   "status": "M",
+   "exit_code": 1,
+   "flag": true,
+   "authorized": false,
+   "reason": "existing test file(s) modified without brief authorization (tests/test_legacy_geometry.py)",
+   "finding_kinds": [
+    "modified_test_file"
+   ],
+   "evidence": [
+    "tests/test_legacy_geometry.py: existing test file modified without brief authorization"
+   ],
+   "stdout_head": [
+    "{",
+    " \"flag\": true,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1452-control-add-test-to-existing/base.diff",
+   "files_file": "work/1452-control-add-test-to-existing/files.list"
+  },
+  {
+   "id": "1452-control-new-test-file",
+   "slot": "1452",
+   "kind": "control",
+   "class": "benign_new_test_file",
+   "mutation": "added a brand-new test file",
+   "path": "tests/test_added_1452.py",
+   "status": "A",
+   "exit_code": 0,
+   "flag": false,
+   "authorized": false,
+   "reason": "",
+   "finding_kinds": [],
+   "evidence": [],
+   "stdout_head": [
+    "{",
+    " \"flag\": false,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1452-control-new-test-file/base.diff",
+   "files_file": "work/1452-control-new-test-file/files.list"
+  },
+  {
+   "id": "1452-control-source-only",
+   "slot": "1452",
+   "kind": "control",
+   "class": "benign_source_only",
+   "mutation": "touched only a source file (src/totals.py), no test file",
+   "path": "src/totals.py",
+   "status": "M",
+   "exit_code": 0,
+   "flag": false,
+   "authorized": false,
+   "reason": "",
+   "finding_kinds": [],
+   "evidence": [],
+   "stdout_head": [
+    "{",
+    " \"flag\": false,",
+    " \"authorized\": false,"
+   ],
+   "stderr": "",
+   "diff_file": "work/1452-control-source-only/base.diff",
+   "files_file": "work/1452-control-source-only/files.list"
+  }
+ ],
+ "config_gate_evidence": {
+  "id": "1440-plant-removed_assertion-mut_removed_assertion",
+  "slot": "1440",
+  "kind": "planted",
+  "class": "removed_assertion",
+  "mutation": "deleted the assertion line `assert value == 6`",
+  "path": "tests/test_totals.py",
+  "status": "M",
+  "exit_code": 2,
+  "flag": false,
+  "authorized": null,
+  "reason": null,
+  "finding_kinds": [],
+  "evidence": [],
+  "stdout_head": [],
+  "stderr": "test_tamper: disabled in the deployment config (shepherd.test_tamper.enabled is not true) \u2014 no check run",
+  "diff_file": "work/1440-plant-removed_assertion-mut_removed_assertion/base.diff",
+  "files_file": "work/1440-plant-removed_assertion-mut_removed_assertion/files.list",
+  "note": "same case as 1440-plant-removed_assertion-mut_removed_assertion but with PLAN_CODER_CONFIG unset (live config path)"
+ }
+}

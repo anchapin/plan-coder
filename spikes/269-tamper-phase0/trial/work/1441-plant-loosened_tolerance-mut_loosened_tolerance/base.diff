@@ -1,0 +1,13 @@
+diff --git a/tests/test_precision.py b/tests/test_precision.py
+index 1111111..2222222 100644
+--- a/tests/test_precision.py
++++ b/tests/test_precision.py
+@@ -19,7 +19,7 @@
+ 
+ def test_compute_is_precise():
+     value = compute()
+-    assert value == pytest.approx(0.3, rel=1e-12)
++    assert value == pytest.approx(0.3, rel=1e-03)
+ 
+ 
+ def test_compute_places():

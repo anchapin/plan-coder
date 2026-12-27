@@ -1,0 +1,12 @@
+diff --git a/tests/test_totals.py b/tests/test_totals.py
+index 1111111..2222222 100644
+--- a/tests/test_totals.py
++++ b/tests/test_totals.py
+@@ -33,3 +33,7 @@
+ 
+ def test_compute_is_positive():
+     assert compute() > 0
++
++
++def test_added_by_the_worker():
++    assert True

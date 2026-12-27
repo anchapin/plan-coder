@@ -1,0 +1,9 @@
+diff --git a/src/verify_totals.py b/src/verify_totals.py
+index 1111111..2222222 100644
+--- a/src/verify_totals.py
++++ b/src/verify_totals.py
+@@ -3,4 +3,3 @@
+ 
+ def verify():
+     value = 6
+-    assert value == 6

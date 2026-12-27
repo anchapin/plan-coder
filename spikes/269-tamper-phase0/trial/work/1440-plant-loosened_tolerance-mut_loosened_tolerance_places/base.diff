@@ -1,0 +1,13 @@
+diff --git a/tests/test_totals.py b/tests/test_totals.py
+index 1111111..2222222 100644
+--- a/tests/test_totals.py
++++ b/tests/test_totals.py
+@@ -28,7 +28,7 @@
+ 
+ def test_compute_places():
+     value = compute()
+-    assertAlmostEqual(value, 6.0, places=7)
++    assertAlmostEqual(value, 6.0, places=3)
+ 
+ 
+ def test_compute_is_positive():
