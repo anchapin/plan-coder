@@ -59,7 +59,6 @@
       "wait_timeout_seconds": 3600,
       "slot_dir": ""
     },
-
     "failover": {
       "enabled": false,
       "failure_threshold": 2,
@@ -101,7 +100,10 @@
     "edd": {
       "_about": "EDD (experiment-difference discipline) parts for the harness: 'fingerprint' captures the harness fingerprint at dispatch and logs one tune-pass experiment row per edit bundle (edd_experiments.jsonl), 'regress' compares worker-ledger windows around a fingerprint change. Ships disabled; enabling is a separate operator decision. EDD output is visibility only: never a merge gate, never a dispatch gate. A bundle row carries a per-bundle 'discriminator' so two edits to the SAME template in one pass stay separable.",
       "enabled": false,
-      "parts": ["fingerprint", "regress"]
+      "parts": [
+        "fingerprint",
+        "regress"
+      ]
     },
     "playbooks": {
       "_about": "Per-repo learned playbooks (issue #184, Phase 1): bin/playbook.py resolves its runtime store from dir here when set, else <state.dir>/playbooks (or $PLAN_CODER_PLAYBOOKS_DIR). The store lives outside every target repo and is never committed; seed entries ship in examples/playbooks/. Writes are staged-approval only (propose writes pending entries, never active), the lifecycle archives and never deletes, and there is no LLM consolidation. Not wired into supervisor dispatch; integration is a separate operator decision.",
@@ -112,7 +114,7 @@
       "enabled": false
     },
     "flagbatch": {
-      "_about": "Batched flag view spike (feedback-surface flag review, Phase 1): bin/flagbatch.py renders a standalone FLAG_BATCH.md in the state dir at the end of each shepherd cycle — one deduplicated line per flagged PR, grouped by flag class (the flag-resolution verifier's class names), with repeat counts from the shepherd ledger, plus a counts-only flag_batch_ledger.jsonl for tune-pass reporting. Presentation only: never clears a flag, never a merge/dispatch/tune input. Ships disabled; enabling is a separate operator decision, after a 100% audit of the generated view against shepherd.json, the ledger, and live PR state.",
+      "_about": "Batched flag view spike (feedback-surface flag review, Phase 1): bin/flagbatch.py renders a standalone FLAG_BATCH.md in the state dir at the end of each shepherd cycle \u2014 one deduplicated line per flagged PR, grouped by flag class (the flag-resolution verifier's class names), with repeat counts from the shepherd ledger, plus a counts-only flag_batch_ledger.jsonl for tune-pass reporting. Presentation only: never clears a flag, never a merge/dispatch/tune input. Ships disabled; enabling is a separate operator decision, after a 100% audit of the generated view against shepherd.json, the ledger, and live PR state.",
       "enabled": false
     }
   },
@@ -193,11 +195,11 @@
     "trigger_note": "Adapt the trigger relay to your runner's mechanics.",
     "final_note": "",
     "test_tamper": {
-      "_about": "Test-tamper flag check (issue #15): a mechanical scan of a PR diff that flags a worker PR modifying or deleting EXISTING test files without brief authorization (removed assertions, loosened tolerances, added skips/xfails). Flags only — it never merges, never blocks by force and never edits the PR; a flagged PR is left for the operator. New test files alone are never a flag, and a brief that authorized test changes is never a flag. Ships disabled; enabling is a separate operator decision.",
+      "_about": "Test-tamper flag check (issue #15): a mechanical scan of a PR diff that flags a worker PR modifying or deleting EXISTING test files without brief authorization (removed assertions, loosened tolerances, added skips/xfails). Flags only \u2014 it never merges, never blocks by force and never edits the PR; a flagged PR is left for the operator. New test files alone are never a flag, and a brief that authorized test changes is never a flag. Ships disabled; enabling is a separate operator decision.",
       "enabled": false
     },
     "judging_files": {
-      "_about": "Judging-file flag (issue #96, from #94 Part C): a mechanical scan of a PR's changed files that flags a worker PR modifying or deleting a PRE-EXISTING judging file (gate/check script, lint config, CONTRACT.md) \u2014 visibility, not a tampering accusation. Routine ratchet/inventory touches are classified, never flagged; newly created gate files are classified creation, never flagged. Flags only — it never merges, never blocks by force and never edits the PR; a flagged PR is left for the operator. Ships disabled; enabling is a separate operator decision.",
+      "_about": "Judging-file flag (issue #96, from #94 Part C): a mechanical scan of a PR's changed files that flags a worker PR modifying or deleting a PRE-EXISTING judging file (gate/check script, lint config, CONTRACT.md) \u2014 visibility, not a tampering accusation. Routine ratchet/inventory touches are classified, never flagged; newly created gate files are classified creation, never flagged. Flags only \u2014 it never merges, never blocks by force and never edits the PR; a flagged PR is left for the operator. Ships disabled; enabling is a separate operator decision.",
       "enabled": false
     }
   },
@@ -262,5 +264,13 @@
   },
   "publish_gate": {
     "doc_sources": []
+  },
+  "browser_lane": {
+    "_about": "Blood Browser Phase 2 (#264): optional browser lane for extraction, screenshot, and form tasks, implemented in bin/browser_lane.py. Ships disabled; enabling is a separate operator decision. When enabled, tasks route to the pinned Blood Browser binary with automatic fallback to headless Chromium on any Blood failure. The lane passes the proxy explicitly (Blood does not read http_proxy from the environment) and never uses networkidle waits. Login flows stay on Chromium during the trial (callers pass force_chromium).",
+    "enabled": false,
+    "blood_binary": "blood-browser",
+    "chromium_binary": null,
+    "proxy": null,
+    "timeout_s": 60
   }
 }

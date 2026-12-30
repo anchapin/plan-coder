@@ -268,6 +268,7 @@ CLASSIFICATION_TABLE = {
         "1743:K 1776:K 1783:T 1803:D 1872:K 1885:T 1898:T 1932:K ",
     "bin/ast_grep_phase0_scan.py": "52:K 76:T 97:T 115:D 133:K",
     "bin/attention.py": "92:T 151:T 209:T 305:K 314:T 415:T",
+    "bin/browser_lane.py": "41:D 103:T 163:T",
     "bin/codemap.py":
         "55:T 58:K 61:K 64:D 67:T 70:T 73:T 75:K 87:T 98:K 173:D 190:T 248:T "
         "323:T 458:T 470:D 482:D 605:T 631:T 643:T 756:T",
@@ -277,7 +278,7 @@ CLASSIFICATION_TABLE = {
         "423:T 436:T 518:T 672:T 705:T 728:T 795:T 951:T 1055:T 1084:T 1115:T "
         "1387:T 1391:T 1518:T 1664:T",
     "bin/delete_comment_phase0.py":
-        "77:K 89:T 167:K 201:T 245:T 249:K 343:K 404:K 439:K 527:K 620:T",
+        "77:K 89:T 167:K 201:T 245:T 249:K 344:K 405:K 440:K 528:K 621:T",
     "bin/dry_run.py": "177:D",
     "bin/edd.py": "299:T",
     "bin/experiments.py":
