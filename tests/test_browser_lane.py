@@ -65,3 +65,39 @@ def test_config_defaults_disabled():
     assert cfg.enabled is False
     cfg2 = LaneConfig.from_deployment({'browser_lane': {'enabled': True, 'blood_binary': 'bb'}})
     assert cfg2.enabled is True and cfg2.blood_binary == 'bb'
+
+def test_form_script_blood_success():
+    calls = []
+    lane = make_lane(True, (0, 'form done'), (0, ''), calls)
+    r = lane.form_script('/tmp/form.blood')
+    assert r.ok and r.engine == 'blood' and r.output == 'form done'
+    assert len(calls) == 1 and not r.fell_back
+
+def test_form_script_command_shape_and_proxy_note():
+    # blood-browser run has no proxy option in v0.1.1 (verified against the
+    # pinned binary's --help): the lane must not pass one, and a failure
+    # with a proxy configured must say the proxy could not be used.
+    calls = []
+    lane = make_lane(True, (4, 'ssl boom'), (0, ''), calls)
+    r = lane.form_script('/tmp/form.blood')
+    assert not r.ok
+    cmd = calls[0]
+    assert cmd[1] == 'run' and '--proxy' not in cmd
+    assert 'no proxy option in v0.1.1' in r.error
+
+def test_form_script_failure_states_no_fallback():
+    calls = []
+    lane = make_lane(True, (4, 'ssl boom'), (0, ''), calls)
+    r = lane.form_script('/tmp/form.blood')
+    assert not r.ok and r.fell_back
+    assert 'ssl boom' in r.error
+    assert 'no Chromium fallback' in r.error
+    # the stub never invokes a chromium binary
+    assert len(calls) == 1 and 'blood' in calls[0][0]
+
+def test_form_script_force_chromium_is_loud_not_silent():
+    calls = []
+    lane = make_lane(True, (0, 'blood'), (0, ''), calls)
+    r = lane.form_script('/tmp/form.blood', force_chromium=True)
+    assert not r.ok and 'no Chromium fallback' in r.error
+    assert len(calls) == 0

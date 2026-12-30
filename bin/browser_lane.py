@@ -2,10 +2,12 @@
 """Optional Blood Browser lane behind a flag (Blood Browser Phase 2, #264).
 
 Routes extraction, screenshot, and form tasks to the pinned Blood Browser
-binary when ``browser_lane.enabled`` is set in the deployment config, with
-automatic fallback to headless Chromium on any Blood failure. When the flag
-is off (the default), every task goes straight to Chromium and behavior is
-unchanged.
+binary when ``browser_lane.enabled`` is set in the deployment config.
+Extraction and screenshot tasks fall back to headless Chromium on any
+Blood failure. Scripted form tasks have no Chromium fallback: the script
+targets the Blood page API, which Chromium cannot run, so a Blood failure
+there is reported as-is rather than retried. When the flag is off (the
+default), every task goes straight to Chromium and behavior is unchanged.
 
 Operating rules carried from the Phase 0/1 spikes (#262, #263):
 - Blood does not read http_proxy from the environment, so the lane passes
@@ -101,12 +103,17 @@ class BrowserLane:
         self.runner = runner or _subprocess_runner
 
     # -- engine commands -------------------------------------------------
+    def _blood_proxy_args(self) -> list[str]:
+        if not self.config.proxy:
+            return []
+        args = ["--proxy", self.config.proxy]
+        if self.config.no_proxy:
+            args += ["--no-proxy", self.config.no_proxy]
+        return args
+
     def _blood_cmd(self, command: str, url: str, extra: list[str]) -> list[str]:
         cmd = [self.config.blood_binary, command]
-        if self.config.proxy:
-            cmd += ["--proxy", self.config.proxy]
-            if self.config.no_proxy:
-                cmd += ["--no-proxy", self.config.no_proxy]
+        cmd += self._blood_proxy_args()
         return cmd + extra + [url]
 
     def _chromium_cmd(self, url: str, mode: str, out_path: str | None) -> list[str]:
@@ -187,9 +194,19 @@ class BrowserLane:
                     force_chromium: bool = False) -> LaneResult:
         """Run a Blood page script (page.goto/fill/click) for a form flow.
 
-        The Chromium fallback for scripted forms needs Playwright, which is
-        an optional dependency; when it is unavailable the fallback reports
-        that plainly instead of pretending to have run.
+        Two limits of the pinned Blood version shape this task, both
+        verified against the v0.1.1 binary on Dec 29, 2026:
+        - ``blood-browser run`` has no proxy option in v0.1.1 (the fetch
+          commands take --proxy and the CDP server takes --proxy-server;
+          run takes neither, in any position). Scripted forms therefore
+          reach only localhost and direct-egress targets; on a proxied
+          network a public form fails, and the failure result says so
+          when a proxy is configured. Public forms on such networks go
+          through the CDP server with a Playwright client instead.
+        - There is no Chromium fallback for scripted forms: the script
+          uses the Blood page API, which Chromium cannot run. A Blood
+          failure is reported with that absence stated, never silently
+          retried or silently dropped.
         """
         def blood() -> LaneResult:
             cmd = [self.config.blood_binary, "run", script_path,
@@ -197,12 +214,22 @@ class BrowserLane:
             code, out = self.runner(cmd, self.config.timeout_s)
             if code == 0:
                 return LaneResult(ok=True, engine="blood", output=out)
-            return LaneResult(ok=False, engine="blood", error=out.strip()[-500:])
+            error = out.strip()[-500:]
+            if self.config.proxy:
+                error += (
+                    " [note: a proxy is configured, but blood-browser run "
+                    "has no proxy option in v0.1.1, so public targets are "
+                    "unreachable from proxied networks]"
+                )
+            return LaneResult(ok=False, engine="blood", error=error)
 
         def chromium() -> LaneResult:
             return LaneResult(
                 ok=False, engine="chromium",
-                error="scripted form fallback requires Playwright (not wired)",
+                error=("scripted form tasks have no Chromium fallback: the "
+                       "script targets the Blood page API, which Chromium "
+                       "cannot run; drive the form through Playwright over "
+                       "CDP instead"),
             )
 
         return self._route(blood, chromium, force_chromium)
