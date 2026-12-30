@@ -268,7 +268,7 @@ CLASSIFICATION_TABLE = {
         "1743:K 1776:K 1783:T 1803:D 1872:K 1885:T 1898:T 1932:K ",
     "bin/ast_grep_phase0_scan.py": "52:K 76:T 97:T 115:D 133:K",
     "bin/attention.py": "92:T 151:T 209:T 305:K 314:T 415:T",
-    "bin/browser_lane.py": "41:D 103:T 163:T",
+    "bin/browser_lane.py": "43:D 105:T 170:T",
     "bin/codemap.py":
         "55:T 58:K 61:K 64:D 67:T 70:T 73:T 75:K 87:T 98:K 173:D 190:T 248:T "
         "323:T 458:T 470:D 482:D 605:T 631:T 643:T 756:T",
