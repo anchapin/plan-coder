@@ -1,0 +1,64 @@
+{
+ "ratings": [
+  {
+   "idea": "Building HVAC control can be organized as a hierarchy with distinct regulatory, supervisory, and equipment-control layers. Regulatory loops answer how to drive an actuator toward a current target, supervisory controllers decide what target or operating mode to impose, and equipment controllers determine how individual fans, valves, pumps, or coils should operate. Placing reinforcement learning at a different layer changes its time scale, authority, safety requirements, and implementation complexity, so choosing the intervention point is more fundamental than selecting a learning algorithm.",
+   "rationale": "The idea is self-contained and clearly distinguishes three functional layers, including the decision handled by each one. It explains the central mechanism\u2014how the reinforcement-learning intervention point determines authority, temporal scale, and safety obligations\u2014and presents the transferable insight that architectural placement should be selected before the learning algorithm. The terminology is adequately contextualized for readers outside building control.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Reinforcement learning can be used as an adaptive tuner for a conventional PID controller rather than as its replacement. The learned policy observes variables such as tracking error, actuator movement, measured temperatures, and operating conditions, then adjusts one or more PID gains within bounded ranges. The PID loop retains responsibility for fast actuator regulation, while reinforcement learning compensates for changes in building dynamics. A safe implementation requires stable parameter-update rules, explicit gain limits, saturation handling, and protection against unstable adaptation.",
+   "rationale": "This clearly explains the division of responsibility between reinforcement learning and proportional-integral-derivative control. It identifies the relevant observations, the learning mechanism, the retained fast-control function, and the safeguards needed for stable operation. The insight transfers beyond HVAC to other applications in which a learned policy can tune a deterministic feedback controller rather than directly command a plant.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A direct reinforcement-learning controller can replace a fixed proportional-integral or proportional-integral-derivative control law by mapping observations of a physical plant to actuator commands. The learning environment must represent plant dynamics, sensor observations, disturbances, operating modes, and actuator limits. Because the policy has broad authority, this design requires state estimation, treatment of delayed responses and partial observability, simulation or digital-twin training, deterministic safety overrides, and a conventional fallback controller.",
+   "rationale": "The idea is standalone and explains how direct reinforcement learning differs from conventional feedback control. It connects the controller's broad authority to concrete design requirements involving dynamics, delays, uncertainty, safety, and fallback behavior. Although it is somewhat implementation-oriented, it retains a clear transferable insight about the consequences of granting a learned policy direct actuator authority.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A hybrid reinforcement-learning and model-predictive-control architecture can divide control responsibility between learned and model-based components. Reinforcement learning may supply forecasts, estimate uncertain model parameters, classify operating modes, select objectives or constraints, or act as a supervisory policy, while model predictive control computes the final constraint-aware commands using predicted dynamics. The value of this arrangement is that learning can address situations that are difficult to specify with fixed models or optimization objectives, while the predictive controller retains explicit treatment of coupling, future behavior, equipment constraints, and action bounds.",
+   "rationale": "The idea defines the respective roles of the learned and model-based components and explains why combining them can be useful. It expands model predictive control functionally as a mechanism that computes constraint-aware commands from predicted dynamics, while avoiding the mistake of treating the method names as sufficient explanations. The architecture-level insight should transfer to other complex control and decision systems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A supervisory reinforcement-learning policy can generate temperature setpoints, airflow targets, equipment modes, or occupancy schedules while conventional PID loops continue to perform fast local regulation. This arrangement limits the learned agent's authority, permits slower decision intervals, and keeps safety-critical actuator tracking in deterministic controllers. It is particularly suitable when the main limitation of a fixed HVAC system is that its targets or schedule cannot adapt to occupancy, weather, tariffs, or other changing conditions.",
+   "rationale": "The idea clearly states what the learned policy may decide, what remains with deterministic feedback control, and why this division is useful. It explains the mechanism through limited authority, slower decisions, and separation of adaptive planning from safety-critical tracking. The stated conditions under which the design is most appropriate make the significance explicit rather than leaving it as a generic hybrid-control proposal.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Partial observability in sequential building control can be approximated by constructing a reinforcement-learning state from lagged sensor measurements, current occupancy and time features, weather and solar forecasts, energy prices, and equipment status. The augmented state does not reveal the complete thermal and equipment dynamics, but it can make the observed process approximately Markovian and improve the agent's ability to infer delayed consequences. The same state representation can also support fallback logic that detects when the controller no longer has trustworthy operating information.",
+   "rationale": "The idea defines partial observability in context and identifies the mechanism used to approximate it: enriching the state with historical, contextual, forecast, and equipment variables. It also explains the intended benefit\u2014making the decision process approximately Markovian and representing delayed effects\u2014and notes a separate safety use of the same information. The principle is transferable to other partially observed sequential decision problems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Building-control rewards can encode energy expenditure and comfort violations as a weighted scalar objective. For example, a reward may combine time-weighted HVAC power consumption and costs with penalties for zone temperatures above an upper comfort limit or below a lower limit. The relative reward weights explicitly determine the trade-off between operating cost and comfort, so changing those weights can change the behavior learned by the policy. Reward design therefore becomes part of the controller's operating philosophy rather than a neutral implementation detail.",
+   "rationale": "The idea gives a concrete example of scalarizing multiple objectives and clearly explains how reward weights determine the learned trade-off. Its transferable contribution is that reward design encodes preferences and thus changes policy behavior, rather than serving as a neutral training parameter. The mechanism and its significance are both adequately stated.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Non-negotiable building constraints are more robustly enforced outside a scalar reinforcement-learning reward. Deterministic ventilation rules, actuator limiters, constrained optimization, or supervisory overrides can prevent unsafe actions, while the learned policy optimizes only among acceptable alternatives. This separation is useful because a finite reward penalty may not reliably prevent violations under every operating state, whereas explicit rule enforcement can guarantee that ventilation, equipment, and safety limits remain respected.",
+   "rationale": "The idea makes the important distinction between incentivizing desirable behavior and guaranteeing feasibility. It explains why scalar penalties may fail as hard safety mechanisms and identifies several mechanisms that can enforce constraints independently. This is a self-contained and broadly transferable safety principle for learning-based control.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Hierarchical time scales can simplify reinforcement-learning control of HVAC systems by allowing a learned agent to operate at a slower supervisory rate while lower-level PID controllers sample much faster. The agent issues bounded setpoints or operating commands rather than micromanaging valves or dampers at every fast control step. This design reduces the complexity of delayed thermal dynamics and the frequency at which the agent must make safe decisions, while preserving deterministic regulation at the plant interface.",
+   "rationale": "The idea clearly explains the multi-rate architecture, the interface between layers, and how temporal separation changes the learning problem. It identifies specific benefits\u2014reduced burden from delayed dynamics, fewer safety-critical decisions, and retained deterministic regulation. Although related to the broader hierarchy idea, it is independently understandable and emphasizes temporal rather than functional decomposition.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Fixed PID tuning can become poorly matched to a building because effective thermal dynamics change with outdoor weather, occupancy and internal gains, solar radiation, equipment modes, valve and damper characteristics, and interactions among zones. Adaptive-control approaches address this mismatch either by updating a controller relative to a reference response or by estimating plant dynamics from observed behavior and recomputing controller parameters. The underlying mechanism is to keep feedback gains aligned with a time-varying plant rather than assuming one linear model remains valid throughout operation.",
+   "rationale": "The causal argument is valuable and mostly self-contained: fixed controller tuning degrades as plant dynamics vary, and adaptive control restores alignment between feedback gains and current behavior. However, PID is not expanded, and the two adaptive-control mechanisms are described only broadly, leaving a foreign reader with some terminology to infer. A modest revision can define the acronym and distinguish reference-model adaptation from online plant-parameter estimation.",
+   "quality": "medium",
+   "revised_idea": "Fixed proportional-integral-derivative (PID) tuning can become poorly matched to a building as outdoor conditions, occupancy, solar gains, equipment modes, and nonlinear actuator or zone interactions change the plant's effective dynamics. Adaptive control can reduce this mismatch either by adjusting controller parameters against an observed reference response or by estimating plant parameters online and recomputing the gains, thereby avoiding the assumption that one fixed linear model remains valid throughout operation."
+  }
+ ]
+}

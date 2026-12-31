@@ -1,0 +1,52 @@
+{
+ "ratings": [
+  {
+   "idea": "In n-agent ad hoc teamwork, only a subset of agents are controlled by the learner, while the remaining agents have fixed, unknown, or episode-dependent policies. The controlled agents operate in a decentralized partially observable Markov decision process, share a team reward, and must learn values that remain useful when teammate identities and behaviors change.",
+   "rationale": "The idea defines the agent-control structure, decentralized partial observability, shared reward, and the central challenge of robustness to changing teammates. Although it assumes familiarity with partially observable Markov decision processes, the relevant properties are stated directly, and the insight is transferable to other open multi-agent learning settings.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A team value in an open multi-agent system can be represented as a state-specific cooperative game and decomposed into a weighted sum of basis games, where a basis game associated with coalition C is nonzero only for team coalitions that contain C. This representation exposes individual coalition contributions that are hidden inside an aggregate team value and permits controlled-only and mixed-agent contributions to be treated separately.",
+   "rationale": "The mechanism is well specified: the team value is represented at each state as a weighted sum of coalition-dependent basis games, with support defined precisely through coalition containment. The explanation makes clear why the decomposition is useful\u2014namely, to expose coalition-level contributions and distinguish coalitions containing only controlled agents from those containing uncontrolled agents.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Open multi-agent cooperation can be divided into internal cooperation, arising from coalitions composed entirely of controlled agents, and external teamwork, arising from coalitions that include uncontrolled agents. When every agent is controlled, the external-teamwork component vanishes, reducing the mathematical formulation to conventional cooperative multi-agent reinforcement learning.",
+   "rationale": "This clearly partitions coalition contributions according to whether uncontrolled agents are present and states an important limiting case. It is concise, self-contained, and useful for understanding how open teamwork relates to standard cooperative multi-agent reinforcement learning.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Coalitional value contributions can be connected to temporal reinforcement learning by assigning different multi-step return horizons to different coalitions. A coalition's return combines rewards over several future steps with a bootstrap value at the horizon, so larger or later-ordered coalitions can be represented by longer-horizon components of the team return.",
+   "rationale": "The connection between coalition-specific credit and multi-step returns is valuable, and the return construction is understandable. However, the relationship between coalition size or ordering and horizon length is asserted without explaining why that correspondence should hold, leaving the proposed assignment mechanism under-specified.",
+   "quality": "medium",
+   "revised_idea": "Coalition-specific credit can be incorporated into temporal-difference learning by assigning each coalition a multi-step return that combines rewards over several future steps with a bootstrap value at the horizon. This allows different coalition contributions to be encoded at different temporal scales rather than being collapsed into a single anonymous return."
+  },
+  {
+   "idea": "Efficiency in cooperative credit assignment can be enforced by shaping individual rewards so that they sum exactly to the shared team reward, then regularizing the learned individual values so that their sum equals the team value. One way to compute an agent's shaped reward is to subtract the other agents' temporal-difference value changes from the team reward, making credit assignment explicit rather than treating the full reward as anonymous.",
+   "rationale": "The idea explains both the consistency constraint and a concrete difference-reward mechanism for satisfying it. It also states why the decomposition matters: individual values remain interpretable while preserving the aggregate team value, avoiding anonymous allocation of the shared reward.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "The linearity axiom of cooperative games can be translated into a multi-step temporal-difference objective: because a team value is a weighted sum of coalition-specific basis games, each agent's value update can be a matching weighted sum of coalition-aligned n-step return targets. Truncated TD(lambda)-style geometric weights provide a practical implementation, linking multi-step returns to the preservation of separate coalition contributions.",
+   "rationale": "The conceptual link between coalition-game linearity and weighted multi-step targets is useful and coherent, but the statement relies on readers already knowing what truncated temporal-difference geometric weights are and how they instantiate the coalition weights. The mechanism is present, yet the practical mapping would benefit from a brief definition.",
+   "quality": "medium",
+   "revised_idea": "In a cooperative-game decomposition, the linearity axiom says that a coalition's value equals the sum of its members' contributions; correspondingly, an agent's multi-step temporal-difference target can be formed as a weighted sum of returns aligned with the agent's coalition-specific components. Geometrically decaying multi-step weights, as used in truncated TD(lambda), offer one practical way to combine returns at different horizons while retaining the coalition decomposition."
+  },
+  {
+   "idea": "Symmetry in multi-agent credit assignment can be implemented through permutation-equivariant value and policy architectures. If equivalent agents are relabeled, their individual value outputs should be relabeled in the same way, while each value should remain invariant to irrelevant reorderings of the inputs it actually observes. This can be encouraged by using shared role-based representations and avoiding direct dependence on other agents' identity-specific features.",
+   "rationale": "The idea precisely characterizes the relevant equivariance and invariance properties, gives an architectural implementation strategy, and explains how these properties enforce symmetric treatment of equivalent agents. It is a complete, transferable principle rather than a paper-specific procedure.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Cooperative-game axioms can serve as modular design constraints for reinforcement learning systems: efficiency controls reward shaping and value consistency, linearity controls the construction of multi-step targets, and symmetry controls network architecture. Enforcing all three yields a Shapley-style allocation, while relaxing efficiency but retaining linearity and symmetry yields a Banzhaf-style allocation, allowing the assumptions of a credit-assignment method to be changed independently rather than tied to one explicit payoff formula.",
+   "rationale": "The modular view of cooperative-game axioms is a strong transferable insight, and the mappings to reward shaping, return construction, and architecture are explicit. However, the unqualified claims that the listed axioms uniquely yield Shapley- or Banzhaf-style allocations omit additional characterization conditions needed in general cooperative games, so the revision should qualify the correspondence while preserving the design lesson.",
+   "quality": "medium",
+   "revised_idea": "Cooperative-game axioms can be used as modular constraints in multi-agent credit assignment: efficiency imposes consistency between individual and team values, linearity guides the construction of weighted multi-step targets, and symmetry guides equivariant network architectures. Under the corresponding standard characterization assumptions, these choices support Shapley-style or Banzhaf-style allocations, while relaxing an axiom changes the credit allocation without requiring the method to be tied to a single closed-form payoff formula."
+  }
+ ]
+}

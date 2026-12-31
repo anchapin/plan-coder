@@ -1,0 +1,76 @@
+{
+ "ratings": [
+  {
+   "idea": "Numerical image edits can be evaluated without a vision-language model acting as an overall judge by decomposing the edit into object-level evidence: each relevant instance is classified as kept, added, removed, or transformed, and the instruction is verified from these instance verdicts.",
+   "rationale": "This presents a clear, transferable evaluation strategy: replace holistic judgment with structured per-instance evidence and derive the final edit verdict from those evidence states. The four outcomes are defined, and the rationale\u2014that numerical compliance can be checked more reliably without asking a general model to judge the whole image\u2014is implicit but readily understood. It is broadly applicable to image-editing evaluation.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A benchmark for numerical image editing can establish trustworthy reference counts and feasible edit instructions by combining panoptic annotations with independent object detectors and classical inpainting: an image-category pair is retained only when both detectors support the annotated count and both detect no instances after the category region has been removed.",
+   "rationale": "The core insight\u2014cross-checking annotations with independent detectors and testing removal feasibility\u2014is useful for constructing reliable counting benchmarks. However, the acceptance condition is difficult to interpret without knowing what it means for a detector to support an annotated count, how the category region is removed, and why classical inpainting is used. The description also reads as a dataset-filtering recipe rather than a fully transferable principle.",
+   "quality": "medium",
+   "revised_idea": "A numerical-image-editing benchmark can validate reference object counts by requiring agreement among panoptic annotations and two independently trained detectors, then test whether a requested removal is feasible by digitally removing the relevant region and checking that neither detector finds a residual instance. Retaining only examples that pass both checks reduces annotation errors and prevents impossible edit instructions from entering the benchmark."
+  },
+  {
+   "idea": "Feasibility-aware benchmark construction can use a vision-language model in a narrow advisory role rather than as a scorer: it estimates whether a scene has room for additional objects and how many could plausibly be added, while later human verification establishes the final instruction and its difficulty label.",
+   "rationale": "This clearly identifies a useful division of labor: a vision-language model provides approximate scene-capacity guidance, whereas humans validate the resulting benchmark instructions and difficulty labels. It conveys both the mechanism and why the narrower role improves reliability. Although specific to image editing, the broader principle of using generative models as advisory tools rather than final authorities is highly transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Scene difficulty for object-count editing can be operationalized from measurable properties rather than subjective judgment by combining normalized foreground coverage, estimated object capacity, and the fraction of foreground occupied by the target category, then partitioning scenes into difficulty terciles.",
+   "rationale": "The idea offers a valuable move from subjective difficulty labels to reproducible measurements, and the three quantities have plausible relevance to counting edits. However, 'estimated object capacity' is not defined, and the rationale for combining these features or for using terciles rather than another partition is omitted. A reader would need the source context to reconstruct the operational definition.",
+   "quality": "medium",
+   "revised_idea": "Scene difficulty for object-count editing can be estimated from the fraction of image area covered by foreground, the number of similarly sized objects the scene appears able to accommodate, and the proportion of foreground occupied by the target category. Ranking scenes by these measurable factors and dividing them into terciles provides reproducible relative difficulty labels rather than relying solely on subjective judgments."
+  },
+  {
+   "idea": "Object-preservation matching can combine mask intersection-over-union, containment, relative size, Hu-moment shape similarity, and a geometric-distance gate into a source-to-edited compatibility matrix, then use Hungarian assignment to enforce a globally optimal one-to-one correspondence even when preserved objects move or change shape.",
+   "rationale": "The combination of multiple complementary cues and global one-to-one assignment is a strong transferable mechanism for matching objects across edited images. However, Hu moments are named without explaining what they represent, and the geometric-distance gate is unspecified, so the matching criteria are not fully reproducible. The claim about tolerating movement or shape change also needs the cues to be described more concretely.",
+   "quality": "medium",
+   "revised_idea": "To identify preserved objects across an edited image, build a source-to-edited compatibility score from mask overlap, the degree to which one mask contains the other, relative object size, and shape similarity computed from rotationally invariant image moments; reject implausible matches beyond a spatial-distance threshold. Solving this score matrix with a global one-to-one assignment prevents multiple edited detections from being matched to the same source object while allowing moderate movement or shape variation."
+  },
+  {
+   "idea": "Incomplete instance annotations can be repaired before judging edits by comparing unmatched edited candidates with source-image segmentation: candidates with confident source counterparts are reclassified as pre-existing objects, and fragmented segments belonging to one physical object are merged to avoid false additions.",
+   "rationale": "This identifies an important failure mode\u2014incomplete source annotations can cause preserved objects to be counted as additions\u2014and proposes two corresponding repairs. Nevertheless, 'confident source counterparts' and the criterion for determining that fragmented segments belong to one physical object are not defined. The idea would benefit from explaining how overlap, proximity, or semantic continuity supports the reclassification and merging decisions.",
+   "quality": "medium",
+   "revised_idea": "Incomplete source annotations can create false additions when judging object-count edits. Before scoring, compare unmatched edited-image detections with source-image segmentation and reclassify a detection as pre-existing when it overlaps a corresponding source segment; additionally, merge neighboring source segments when their boundaries and shared appearance indicate that they are parts of the same physical object."
+  },
+  {
+   "idea": "Newly added objects can be isolated from preserved objects by removing matched instances from the edited image with non-local patch-based inpainting and compositing genuine candidate regions onto the cleaned background. This reduces detector confusion when new and existing objects overlap or occlude one another.",
+   "rationale": "The idea clearly states the problem\u2014overlap between new and preserved objects confuses detectors\u2014and proposes a plausible decomposition that removes known preserved objects before validating candidates. However, 'non-local patch-based inpainting' is technical jargon, 'genuine candidate regions' is undefined, and the procedure does not explain how removed regions are distinguished from candidate object regions. These omissions limit standalone reproducibility.",
+   "quality": "medium",
+   "revised_idea": "When a newly added object overlaps or occludes a preserved object, detector-based validation can be improved by first removing confidently matched preserved instances from the edited image and filling their masked areas using patch-based texture synthesis. The remaining candidate regions can then be composited onto this reconstructed background and checked with less interference from the original objects."
+  },
+  {
+   "idea": "Candidate-object verification can use agreement between two independent detectors, each of which only needs a box overlapping the segmented candidate rather than producing identical boxes. A consensus fallback can also recover objects missed by segmentation, while candidates linked to the same detection are merged into one instance.",
+   "rationale": "The central insight is sound: requiring overlapping detections rather than identical bounding boxes makes detector consensus practical under localization differences, while explicit rules for segmentation misses and duplicate candidates prevent missed and double-counted objects. The consensus fallback remains unspecified, however, and the phrase 'candidates linked to the same detection' does not explain how such links are established. These are modest rather than fundamental gaps.",
+   "quality": "medium",
+   "revised_idea": "Candidate objects can be verified by accepting a segmented region when both independent detectors produce boxes that overlap it, without requiring the boxes to coincide. If segmentation misses an object, accept a detection supported by both detectors and a foreground region recovered around that box; merge multiple candidate segments that refer to the same detector output so that one object is counted only once."
+  },
+  {
+   "idea": "A vision-language model can be restricted to resolving rare categorical ambiguities on isolated, super-resolved object crops without delegating numerical verification to it. This preserves the model as a narrow category verifier while leaving counting, matching, and edit acceptance grounded in segmentation and detector evidence.",
+   "rationale": "This clearly defines a bounded and defensible role for a vision-language model: classify ambiguous crops rather than judge numerical edits holistically. It explains which tasks remain grounded in segmentation and detectors and why that separation matters. The mechanism is concise, self-contained, and transferable to other multimodal systems where a general model is more reliable for local semantics than global counting.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Removal and category-change edits can be verified by reusing an object-matching pipeline with operation-specific semantics: removal requires source instances to disappear without fading into unmatched residual appearances, while category change couples removal of a source object with addition of the target category at the same spatial position.",
+   "rationale": "The idea usefully generalizes object matching to different edit operations and makes clear that removal and category replacement impose different acceptance conditions. However, 'fading into unmatched residual appearances' is imprecise, and the spatial criterion for a category change is not defined\u2014for example, whether exact coordinates, overlap, or a region gate is required. A modest clarification would make the claim operational.",
+   "quality": "medium",
+   "revised_idea": "Removal and category-change edits can share an object-matching pipeline but require different acceptance rules. A removal succeeds only when each source instance has no spatially corresponding residual object in the edited image, whereas a category change succeeds only when the source instance is replaced by an object of the requested category within the same localized region, subject to a stated spatial-overlap threshold."
+  },
+  {
+   "idea": "A strict edit score can multiply count fidelity, scene consistency, and original-category conservation, preventing success on one dimension from compensating for failure on another. Count fidelity can use the Dice coefficient of requested and observed counts, while conservation penalizes deletion or overwriting of source-category instances and unrelated spurious additions.",
+   "rationale": "The main insight\u2014that multiplicative aggregation enforces conjunctive success across count, plausibility, and preservation\u2014is valuable and transferable. However, applying the Dice coefficient to scalar counts is unusual and may behave unintuitively, especially near zero, and the exact construction of the conservation term is unspecified. The proposal also needs to explain how the component scores are normalized before multiplication.",
+   "quality": "medium",
+   "revised_idea": "A strict image-edit score can combine normalized count fidelity, scene consistency, and preservation of the original category multiplicatively so that failure in any required dimension cannot be hidden by strength in another. Count agreement can be computed as a bounded similarity between requested and observed counts, while the preservation term penalizes removed or overwritten source-category objects and unrelated objects introduced outside the requested edit."
+  },
+  {
+   "idea": "Background consistency can be assessed by restoring original pixels over edited-object masks and comparing the reconstructed background with the source using both dense optical flow for geometric structure and multiscale structural similarity for appearance. Combining these with a harmonic mean prevents color preservation alone from masking geometric distortion or geometric preservation alone from masking texture changes.",
+   "rationale": "This provides a clear mechanism for separating structural and appearance-based background errors, and it explains why a harmonic mean is preferable to an aggregation that permits one dimension to compensate for the other. Dense optical flow and multiscale structural similarity are identified by function, and the connection to object-mask restoration makes the overall procedure understandable and broadly applicable to localized image editing.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

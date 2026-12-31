@@ -1,0 +1,52 @@
+{
+ "ratings": [
+  {
+   "idea": "A shared-noisy-state query can isolate a text-conditioned edit direction in diffusion models by adding the same noise to an input latent and evaluating the denoiser with source and target prompts at that identical state. If the two predictions are \u03b5\u0302_source and \u03b5\u0302_target, their residual \u03b5\u0302_target \u2212 \u03b5\u0302_source cancels state-dependent behavior shared by both branches and retains the change associated with replacing the source instruction by the target instruction. Evaluating the two prompt conditions as a batch provides this semantic residual without evaluating another diffusion time step.",
+   "rationale": "This is self-contained and transferable across conditional generative models. It defines the shared-state comparison, identifies the relevant residual, explains why shared state-dependent behavior is suppressed, and notes the computational consequence of batching the two prompt conditions. No external method name or unstated antecedent is required.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Variance-preserving diffusion paths can be represented in angular coordinates to turn denoising into motion along a known geometric path. With z_t = \u03b1_t x\u2080 + \u03c3_t \u03b5 and \u03b1_t\u00b2 + \u03c3_t\u00b2 = 1, define \u03b8_t = atan2(\u03c3_t, \u03b1_t), so z_t = cos(\u03b8_t)x\u2080 + sin(\u03b8_t)\u03b5 and the clean image corresponds to \u03b8 = 0. A denoiser prediction \u03b5\u0302_c implies the clean endpoint estimate x\u0302\u2080,c = z_t \u2212 (\u03c3_t/\u03b1_t) \u03b5\u0302_c and an angular tangent v\u0302_c = \u03b1_t \u03b5\u0302_c \u2212 \u03c3_tx\u0302\u2080,c. The difference between target and source tangents therefore estimates the local change in angular direction caused by the edit.",
+   "rationale": "The idea provides the defining equations, geometric interpretation, and endpoint and tangent constructions needed to understand the mechanism. It is understandable to a researcher in geometry, signal processing, or generative modeling and explains why angular coordinates are useful for comparing edits.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A local directional measurement can be transported over an unobserved diffusion horizon by freezing it as a first-order approximation. For a target-source angular residual g_t, the nominal transported action is proportional to \u2212\u03b8_tg_t, where \u03b8_t is the analytically known angular distance from the clean endpoint to the current noisy state. If the true residual along the remaining path is L-Lipschitz, the transport error is bounded by L\u03b8_t\u00b2/2; model-prediction error of magnitude \u03b7 adds a \u03b8_t\u03b7 term. This converts one local observation into a schedule-aware finite-horizon update while explicitly quantifying the approximation.",
+   "rationale": "This presents a general first-order transport principle with an explicit approximation error bound. The roles of the angular residual, schedule-dependent horizon, Lipschitz variation, and model error are explained, making both the mechanism and its limitations understandable without the source paper.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A predicted clean-endpoint displacement can serve as a second, complementary view of an edit: while a local tangent indicates which direction to move, the difference between target and source endpoint estimates indicates where the two prompt-conditioned denoising outcomes appear to lie. For a shared noisy state, d_t = x\u0302\u2080,target \u2212 x\u0302\u2080,source measures this endpoint separation. Using d_t as the axis of edit is valuable because it expresses the edit in image-latent coordinates rather than only in the instantaneous denoising residual.",
+   "rationale": "The construction and motivation are mostly clear, but the description of the endpoint displacement as a second, complementary view can mislead: under the variance-preserving epsilon-parameterization used elsewhere in the set, this displacement is algebraically related to the tangent residual rather than an independent signal. The idea also does not explain how the endpoint axis is incorporated into the final update. A revision should accurately present it as an alternative coordinate representation of the same edit signal.",
+   "quality": "medium",
+   "revised_idea": "For a shared noisy latent, the clean-endpoint displacement d_t = x\u0302\u2080,target \u2212 x\u0302\u2080,source expresses the prompt-induced edit in clean image-latent coordinates, whereas an angular tangent expresses it as instantaneous denoising motion. Although these representations are algebraically related under standard variance-preserving epsilon prediction, the endpoint form is useful when an edit must be defined relative to the denoiser's estimated clean images."
+  },
+  {
+   "idea": "Nominal transport can be stabilized through a closed-form constrained projection that limits endpoint exposure. Define endpoint exposure as the inner product between the endpoint displacement d_t and a proposed update u, impose an upper bound b_t on that exposure, and choose the update closest to the nominal transported action. The Lagrangian solution has the form u = \u00fb \u2212 \u03c3d, meaning the correction changes magnitude along the existing edit axis rather than introducing a new semantic direction. When the nominal action violates the constraint, the shrinkage coefficient is \u03c3 = (\u27e8d, \u00fb\u27e9 \u2212 b_t)/\u2016d\u2016\u00b2; otherwise no shrinkage is needed.",
+   "rationale": "The constraint, optimization objective, correction direction, and closed-form shrinkage coefficient are all specified. The rationale that the projection preserves semantic direction by changing only the magnitude along the endpoint-displacement axis is clear. This is a complete and transferable constrained-optimization insight.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "When source and target prompts are evaluated on the same noisy latent, the angular tangent and clean-endpoint displacement are algebraically collinear. In variance-preserving epsilon-prediction models, the endpoint difference satisfies d_t = \u2212(\u03c3_t/\u03b1_t)(\u03b5\u0302_target \u2212 \u03b5\u0302_source), while the tangent difference satisfies g_t = (1/\u03b1_t)(\u03b5\u0302_target \u2212 \u03b5\u0302_source), implying g_t = \u2212d_t/\u03c3_t. This relation collapses transport and endpoint correction into a single latent update: x_edit = x_src + \u03bb(\u03b8_t/\u03c3_t \u2212 \u03c3)d_t, where the first coefficient supplies schedule-derived transport gain and the second supplies endpoint-calibrated shrinkage.",
+   "rationale": "The algebraic relation is useful and largely self-contained, but the final expression overloads \u03c3: \u03c3_t denotes the diffusion schedule coefficient, whereas the un-subscripted \u03c3 denotes the shrinkage coefficient. This ambiguity can lead to incorrect implementation or interpretation. The revision should distinguish these quantities explicitly and state the nonzero-coefficient assumptions behind the division.",
+   "quality": "medium",
+   "revised_idea": "At a shared noisy latent in a variance-preserving epsilon-prediction model, the tangent residual and clean-endpoint displacement are collinear: with d_t = x\u0302\u2080,target \u2212 x\u0302\u2080,source and g_t the target-minus-source tangent difference, g_t = \u2212d_t/\u03c3_t when \u03c3_t is nonzero. Therefore the transported and endpoint-shrunk terms can be combined in one update, x_edit = x_src + \u03bb(\u03b8_t/\u03c3_t \u2212 \u03ba)d_t, where \u03b8_t/\u03c3_t is the schedule-derived transport gain and \u03ba is a separately defined endpoint-exposure shrinkage coefficient."
+  },
+  {
+   "idea": "Applying an edit as a residual update to the original latent can preserve image-specific information lost by denoising. Rather than replacing the input latent with a source-prompt reconstruction, one can calculate x_edit = x_src + u_t. The untouched portion x_src \u2212 x\u0302\u2080,source acts as a reconstruction residual containing input-specific detail that the denoiser may have discarded. This separates semantic modification from reconstruction error and allows the edit to operate without requiring the source branch to perfectly regenerate the original image.",
+   "rationale": "This clearly identifies a failure mode of reconstruction-based editing and explains the residual-update mechanism that avoids it. The roles of the original latent, source reconstruction, and proposed update are explicit, and the significance\u2014separating semantic change from reconstruction error\u2014is transferable to other generative-editing systems.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Computational efficiency for diffusion editing depends on temporal support, not merely on the number of calls placed in a batch. Batching several prompt-time evaluations reduces wall-clock overhead but still requires the network to process distinct noisy states, increasing activation traffic, memory pressure, and scheduler work. A source-target query at one shared noisy state retains two conditional branches but only one temporal support, allowing a complete latent update to be derived without traversing or numerically integrating a diffusion trajectory.",
+   "rationale": "The idea distinguishes parallel evaluation from numerical work over the diffusion trajectory and explains the relevant resource costs. It defines temporal support operationally through the number of distinct noisy states and clearly explains how a shared-state comparison can avoid trajectory traversal. The insight applies broadly to diffusion and iterative generative models.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

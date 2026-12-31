@@ -1,0 +1,470 @@
+[
+ {
+  "watch": "fluxion",
+  "kind": "doi",
+  "id": "10.3390/en16189131",
+  "ok": false,
+  "error": "HTTP Error 404: Not Found"
+ },
+ {
+  "watch": "fluxion",
+  "kind": "doi",
+  "id": "10.3390/buildings16173555",
+  "ok": true,
+  "source_url": "https://doi.org/10.3390/buildings16173555",
+  "title": "Conditional Effectiveness of Night Ventilation During Heatwaves: Nonlinear Interactions Among Event Morphology, Thermal Mass and Operating Strategies",
+  "chars": 115595
+ },
+ {
+  "watch": "fluxion",
+  "kind": "doi",
+  "id": "10.3390/buildings16204007",
+  "ok": true,
+  "source_url": "https://doi.org/10.3390/buildings16204007",
+  "title": "Building-Held-Out Validation of Thermal-Sensation Prediction: Implications for Building Design and Operation Across 554 Buildings",
+  "chars": 73703
+ },
+ {
+  "watch": "fluxion",
+  "kind": "doi",
+  "id": "10.1016/j.enbuild.2026.118337",
+  "ok": false,
+  "source_url": "https://doi.org/10.1016/j.enbuild.2026.118337",
+  "title": "Indoor temperature forecasting and control in hydronic systems using grey-box models and model predictive control: A field experiment",
+  "error": "text too short (11 chars)"
+ },
+ {
+  "watch": "fluxion",
+  "kind": "doi",
+  "id": "10.1016/j.rineng.2026.113363",
+  "ok": false,
+  "error": "no OA full text for 10.1016/j.rineng.2026.113363 (last err: HTTP Error 403: Forbidden)"
+ },
+ {
+  "watch": "fluxion",
+  "kind": "doi",
+  "id": "10.2139/ssrn.7656125",
+  "ok": false,
+  "error": "no OA full text for 10.2139/ssrn.7656125 (last err: HTTP Error 403: Forbidden)"
+ },
+ {
+  "watch": "fluxion",
+  "kind": "doi",
+  "id": "10.63044/s26akh004",
+  "ok": false,
+  "error": "no OA full text for 10.63044/s26akh004 (last err: None)"
+ },
+ {
+  "watch": "fluxion",
+  "kind": "doi",
+  "id": "10.1007/s12273-026-1501-5",
+  "ok": true,
+  "recovered": true
+ },
+ {
+  "watch": "fluxion",
+  "kind": "doi",
+  "id": "10.1080/19401493.2026.2751134",
+  "ok": false,
+  "error": "no OA full text for 10.1080/19401493.2026.2751134 (last err: None)"
+ },
+ {
+  "watch": "fluxion",
+  "kind": "doi",
+  "id": "10.1016/j.buildenv.2026.115517",
+  "ok": false,
+  "error": "no OA full text for 10.1016/j.buildenv.2026.115517 (last err: None)"
+ },
+ {
+  "watch": "fluxion",
+  "kind": "doi",
+  "id": "10.1016/j.buildenv.2026.115526",
+  "ok": false,
+  "error": "no OA full text for 10.1016/j.buildenv.2026.115526 (last err: None)"
+ },
+ {
+  "watch": "fluxion",
+  "kind": "arxiv",
+  "id": "2611.03152",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.03152",
+  "chars": 169570
+ },
+ {
+  "watch": "fluxion",
+  "kind": "arxiv",
+  "id": "2611.02124",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.02124",
+  "chars": 92289
+ },
+ {
+  "watch": "fluxion",
+  "kind": "arxiv",
+  "id": "2611.08409",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.08409",
+  "chars": 126611
+ },
+ {
+  "watch": "fluxion",
+  "kind": "arxiv",
+  "id": "2611.07777",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.07777",
+  "chars": 30128
+ },
+ {
+  "watch": "fluxion",
+  "kind": "arxiv",
+  "id": "2611.05238",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.05238",
+  "chars": 97338
+ },
+ {
+  "watch": "fluxion",
+  "kind": "arxiv",
+  "id": "2611.04433",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.04433",
+  "chars": 72149
+ },
+ {
+  "watch": "fluxion",
+  "kind": "arxiv",
+  "id": "2611.03466",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.03466",
+  "chars": 77044
+ },
+ {
+  "watch": "fluxion",
+  "kind": "arxiv",
+  "id": "2611.03301",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.03301",
+  "chars": 139535
+ },
+ {
+  "watch": "fluxion",
+  "kind": "doi",
+  "id": "10.1007/s44515-026-00031-z",
+  "ok": true,
+  "source_url": "https://link.springer.com/content/pdf/10.1007/s44515-026-00031-z.pdf",
+  "title": "Physics-Informed Global Model Development via Federated Learning for Indoor Temperature Prediction Toward Advanced Building Control",
+  "chars": 54967
+ },
+ {
+  "watch": "fluxion",
+  "kind": "doi",
+  "id": "10.3390/buildings16214414",
+  "ok": true,
+  "source_url": "https://doi.org/10.3390/buildings16214414",
+  "title": "Differential Effects of Building Design Parameters on Building Energy Performance in the Western Sichuan Plateau: An Explainable Machine Learning Analysis",
+  "chars": 85265
+ },
+ {
+  "watch": "fluxion",
+  "kind": "arxiv",
+  "id": "2611.20889",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.20889",
+  "chars": 45707
+ },
+ {
+  "watch": "fluxion",
+  "kind": "arxiv",
+  "id": "2611.33656",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.33656",
+  "chars": 77929
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.29248",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.29248",
+  "chars": 58087
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.23535",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.23535",
+  "chars": 44724
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.24173",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.24173",
+  "chars": 48880
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.21287",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.21287",
+  "chars": 142921
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.18072",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.18072",
+  "chars": 140114
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.17829",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.17829",
+  "chars": 46559
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.27960",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.27960",
+  "chars": 74301
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.28316",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.28316",
+  "chars": 80943
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.34597",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.34597",
+  "chars": 10343
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.32635",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.32635",
+  "chars": 42429
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.31950",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.31950",
+  "chars": 52776
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.30827",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.30827",
+  "chars": 83372
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.33810",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.33810",
+  "chars": 20703
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.34177",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.34177",
+  "chars": 42477
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2611.04416",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.04416",
+  "chars": 58553
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.41210",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.41210",
+  "chars": 127494
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2610.39664",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.39664",
+  "chars": 116613
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2611.00804",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.00804",
+  "chars": 38629
+ },
+ {
+  "watch": "staging",
+  "kind": "arxiv",
+  "id": "2611.04448",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.04448",
+  "chars": 91432
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2609.25615",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2609.25615",
+  "chars": 138065
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2609.24565",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2609.24565",
+  "chars": 44759
+ },
+ {
+  "watch": "wisard",
+  "kind": "doi",
+  "id": "10.3389/frai.2026.1911589",
+  "ok": true,
+  "source_url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1911589/pdf",
+  "title": "FloorYOLO: an attention-enhanced YOLOv8n for floor plan object recognition",
+  "chars": 87774
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2610.17776",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.17776",
+  "chars": 77772
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2610.19571",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.19571",
+  "chars": 46745
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2610.29257",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2610.29257",
+  "recovered": true
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2611.02433",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.02433",
+  "chars": 86792
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2611.02659",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.02659",
+  "chars": 72680
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2611.05172",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.05172",
+  "chars": 89067
+ },
+ {
+  "watch": "wisard",
+  "kind": "doi",
+  "id": "10.1016/j.engappai.2026.116556",
+  "ok": false,
+  "error": "no OA full text for 10.1016/j.engappai.2026.116556 (last err: None)"
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2611.17646",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.17646",
+  "chars": 59885
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2611.37262",
+  "ok": true,
+  "recovered": "arxiv-html"
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2611.28853",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.28853",
+  "chars": 77887
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2611.40526",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2611.40526",
+  "chars": 69982
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2612.01873",
+  "ok": true,
+  "source_url": "https://arxiv.org/pdf/2612.01873",
+  "chars": 97765
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2610.39111",
+  "ok": true,
+  "chars": 64603,
+  "topup_from_digest": "paper_watch_run_2026-11-02.md"
+ },
+ {
+  "watch": "wisard",
+  "kind": "arxiv",
+  "id": "2610.36014",
+  "ok": true,
+  "chars": 33198,
+  "topup_from_digest": "paper_watch_run_2026-11-02.md"
+ }
+]

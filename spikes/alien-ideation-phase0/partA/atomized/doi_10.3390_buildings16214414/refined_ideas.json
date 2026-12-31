@@ -1,0 +1,94 @@
+{
+ "ratings": [
+  {
+   "idea": "Physics-based building simulation can serve as a data generator for machine learning: a parametric EnergyPlus workflow creates thousands of controlled building designs, records annual heating, cooling, and total energy outputs, and supplies these simulations as labeled training data for faster surrogate prediction.",
+   "rationale": "The idea clearly identifies the simulation engine's role as a controlled data-generation mechanism, describes the resulting labels, and explains the purpose of replacing repeated physics-based simulations with a faster surrogate model. It is self-contained and transferable to other physics-based simulation domains.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Separating heating, cooling, and total energy-use intensities as distinct prediction targets preserves the fact that different envelope and geometric choices can affect thermal demand in different ways. Heating EUI and cooling EUI are computed as annual heating or cooling demand divided by floor area, while total EUI uses annual site energy divided by the same area.",
+   "rationale": "The three targets are explicitly defined, including their denominators and the distinction between component and whole-building energy. The explanation makes the central insight understandable: a single aggregate target can conceal differences in how design changes affect heating versus cooling.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A controlled parametric building model isolates design effects by varying selected inputs while holding weather, occupancy, internal loads, schedules, setpoints, ventilation, roof, floor, zoning, and HVAC assumptions constant. This design makes output differences attributable to the explicitly varied building parameters rather than to unrelated operating conditions.",
+   "rationale": "The idea explains the mechanism of controlled experimentation in sufficient detail and identifies the relevant classes of fixed operating conditions. Its emphasis on attributing differences to explicitly varied parameters is a broadly transferable insight about simulation-based causal analysis.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A full-factorial simulation design systematically enumerates every combination of predefined continuous and categorical building variables. Although computationally expensive, this approach provides dense coverage of the specified parameter space and avoids relying on sparse observational correlations for training surrogate models.",
+   "rationale": "The design is clearly defined, including what full-factorial enumeration means and how it differs from sparse observational sampling. The tradeoff between computational cost and systematic coverage is explicit, making the idea useful beyond building simulation.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Normalizing annual energy demand by floor area creates a comparable response variable across buildings, but it also makes the target geometry-dependent: increasing length or width changes the normalization denominator as well as the building's energy demand. This must be considered when interpreting learned relationships between dimensions and energy-use intensity.",
+   "rationale": "The idea explains both the comparability benefit of normalization and its important geometric dependence. It identifies the mechanism by which dimensional features enter the prediction target and warns against interpreting their learned associations as simple physical effects.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Gradient-boosted decision trees can model nonlinear and conditional relationships in building-energy data without requiring an explicit functional form. Separate ensembles can be trained for heating, cooling, and total energy use, allowing each target to learn interactions among dimensions, orientation, window proportions, wall construction, and glazing type.",
+   "rationale": "The explanatory power and conditional-interaction mechanism of gradient-boosted trees are stated without relying on model performance claims, and the value of fitting separate ensembles to distinct targets is clear. The idea is technically precise and transferable to other nonlinear regression tasks.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Randomized hyperparameter search with cross-validation provides a data-driven way to tune tree ensembles while reducing dependence on a manually selected configuration. Tuning only within the training partition and then evaluating the selected model on a held-out subset preserves the intended separation between model selection and final assessment.",
+   "rationale": "The idea communicates the main procedural principle and correctly emphasizes keeping model selection separate from final evaluation. However, cross-validation is invoked without briefly explaining that it repeatedly fits and validates candidate configurations on subsets of the training data, which is a minor gap for readers outside machine learning.",
+   "quality": "medium",
+   "revised_idea": "Randomized hyperparameter search can tune tree ensembles by sampling candidate configurations and evaluating them with cross-validation, in which candidate models are repeatedly fitted and assessed on different subsets of the training data. Keeping this search within the training partition and reserving an untouched test subset for final evaluation prevents model-selection information from leaking into the reported test performance."
+  },
+  {
+   "idea": "SHAP interprets a tree-based prediction by decomposing it into a baseline value plus additive feature contributions. For any input, each contribution indicates how much that feature moves the prediction above or below the baseline, while the magnitude of the contribution indicates its strength.",
+   "rationale": "The attribution method is explained directly through its additive decomposition rather than merely named. The distinction between the direction and magnitude of each feature's contribution is clear, making the idea understandable and useful to researchers familiar with predictive modeling.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "One-hot encoded categorical variables can be interpreted at two levels: individual dummy columns reveal the contributions of specific categories, while summing and averaging their absolute SHAP contributions across observations produces a grouped importance measure for the underlying variable as a whole.",
+   "rationale": "The idea explains what one-hot encoding produces and distinguishes category-level attribution from variable-level importance. The proposed aggregation mechanism is sufficiently clear and constitutes a useful, broadly applicable interpretation strategy.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "SHAP dependence analysis can expose nonlinear response directions and feature interactions in a machine-learning model. Comparing SHAP values across related inputs can show, for example, whether the influence of window-to-wall ratio changes under different wall constructions, information that is not visible from prediction accuracy alone.",
+   "rationale": "The idea explains dependence analysis operationally by describing how feature contributions are compared across inputs. It clearly distinguishes structural information revealed by attribution analysis from aggregate measures such as predictive accuracy.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A random train-test split of a systematically enumerated simulation grid evaluates interpolation within the sampled parameter space rather than extrapolation to unseen building types. Equivalent configurations or neighboring parameter combinations may occur in both subsets, so held-out performance should not be interpreted as evidence of generalization beyond the simulation domain.",
+   "rationale": "The warning is explicit and mechanistically justified: neighboring points in a systematic grid can appear in both partitions, making the test set an interpolation test rather than an out-of-domain generalization test. This is a self-contained and important validation principle for simulation-derived datasets.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Missing operational measurements should be represented as unavailable observations rather than as zero consumption or imputed values. Leaving gaps explicit prevents seasonal energy patterns from being distorted and allows the observed data to be used for contextual characterization without falsely asserting behavior during unmonitored periods.",
+   "rationale": "The idea identifies the consequence of treating missing observations as zero, explains how that distorts temporal patterns, and states why explicit gaps preserve the evidentiary limits of measured data. It is a broadly useful principle for working with incomplete time-series observations.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Using a single typical meteorological year and idealized air-side systems creates a deliberately standardized environment for comparing design alternatives. The resulting relationships are conditional on that climate and idealized HVAC behavior, making them useful for controlled analysis but limiting their direct transfer to other climates, equipment, or operating regimes.",
+   "rationale": "The standardization mechanism and its transferability limitation are both clearly stated. The idea makes the important conditional nature of simulation-derived relationships explicit and remains useful even to researchers outside building science.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Operational characterization and parametric analysis can be separated into distinct stages: measured building data establish climatic, seasonal, and usage context, while an independently parameterized simulation is used to infer causal design effects. This separation prevents observational irregularities in the measured building from confounding controlled parameter comparisons.",
+   "rationale": "The two stages, their respective roles, and the benefit of separating observed context from controlled comparisons are explicit. The causal claim is appropriately tied to controlled parameter variation rather than to observational associations.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Automating geometry generation, EnergyPlus input-file creation, simulation execution, output parsing, and target construction makes large simulation campaigns reproducible and scalable. A programmatic pipeline also standardizes feature labeling and prevents manual inconsistencies across thousands of building configurations.",
+   "rationale": "The idea identifies the individual stages that can be automated and explains the resulting benefits in reproducibility, scalability, labeling consistency, and error reduction. Although procedural, it is framed around a transferable engineering insight rather than merely listing steps.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

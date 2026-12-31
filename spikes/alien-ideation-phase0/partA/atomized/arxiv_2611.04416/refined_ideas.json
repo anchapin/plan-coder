@@ -1,0 +1,64 @@
+{
+ "ratings": [
+  {
+   "idea": "High-resolution diffusion editing can use a hierarchical division of labor in which a low-resolution branch determines the global semantic edit and a high-resolution branch synthesizes native-resolution details. The low-resolution branch retains dense global attention for instruction understanding, object localization, and layout, while the high-resolution branch operates with restricted local interactions. This separation avoids requiring every high-resolution token to attend to every other token.",
+   "rationale": "The idea is self-contained and clearly states the mechanism, the role of each branch, and the computational reason for the hierarchy. It explains what information the low-resolution branch handles, what the high-resolution branch handles, and why the topology reduces the cost of high-resolution attention. The transferable insight is broadly applicable to multiscale generative models and sparse attention design.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A flow-matching image editor learns a time-dependent velocity field that transports a noisy target latent toward a clean edited latent. If a clean latent is interpolated with Gaussian noise as x_t = (1-t)z_0 + t*epsilon, the regression target is epsilon-z_0. At inference, integrating the learned conditional velocity produces the edited image while retaining the source image and editing instruction as conditioning information.",
+   "rationale": "This provides the defining equations, explains the role of the velocity field, and states how source-image and instruction conditioning enter the process. A reader can understand the mechanism without prior familiarity with flow matching, and the idea connects naturally to continuous-time generative modeling, transport dynamics, and conditional image synthesis.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "When extending a pretrained diffusion editor to multiple spatial resolutions, each resolution can use a different nonlinear mapping from the shared raw diffusion time to its effective interpolation time and model timestep. This resolution-dependent timestep shifting synchronizes denoising across branches while allowing larger grids to use a noise schedule better suited to their token count and spatial extent.",
+   "rationale": "The idea identifies the problem\u2014different token grids may benefit from different noise schedules\u2014and gives a concrete mechanism for coordinating them: a shared raw time is remapped into resolution-specific effective times and timesteps. Although 'timestep shifting' is source-specific terminology, the idea explains enough of its function and purpose to remain understandable and transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "YaRN extends rotary positional embeddings to larger coordinate grids by mapping target-grid positions into the pretrained coordinate system and altering rotary frequencies according to the required extrapolation range. High frequencies, which are sensitive to small coordinate changes, are extrapolated more strongly, whereas low frequencies are interpolated more aggressively. This permits a pretrained transformer to represent positions beyond its original spatial extent without replacing its positional architecture.",
+   "rationale": "The idea explains both rotary positional embeddings and the YaRN extension mechanism rather than relying on the acronym alone. It identifies how high- and low-frequency components are treated, why that distinction matters, and the resulting benefit for extending a pretrained transformer to larger coordinate grids.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Local Halo attention gives each high-resolution spatial token access to both noisy-target and source-reference tokens from an expanded neighborhood around its low-resolution parent cell. If one parent cell contains an n-by-n block of high-resolution tokens, a Halo width h yields a support of (n+2h)^2 tokens before boundary clipping. The Halo width can be scaled as h=R*n so that the high-resolution neighborhood corresponds approximately to the same physical radius as a low-resolution neighborhood.",
+   "rationale": "The mechanism, token sources, neighborhood geometry, and boundary condition are all defined. The formula for neighborhood size is useful, and the proposed scaling rule explains how attention support can be matched across resolutions. The idea is concrete, self-contained, and transferable to hierarchical vision transformers and sparse spatial attention.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Spatially aligned low-to-high guidance transfers an evolving global edit from a low-resolution diffusion trajectory to corresponding high-resolution positions without dense cross-resolution attention. Each high-resolution location is mapped to a parent cell in the low-resolution grid, and its query reads a small neighborhood of low-resolution noisy-target keys around that cell. This pathway conveys semantic and layout information from the low-resolution branch while leaving native source detail to the high-resolution local-attention pathway.",
+   "rationale": "The idea clearly explains the information flow, the spatial correspondence mechanism, and the division between global semantic guidance and local detail synthesis. It also makes the efficiency benefit explicit by contrasting the pathway with dense cross-resolution attention. The terminology is adequately defined by its surrounding explanation.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A mixed-resolution editing transformer can enforce a directed attention topology rather than allowing all token groups to communicate uniformly. Text and low-resolution tokens use global attention; high-resolution target tokens combine text conditioning, spatially aligned low-resolution target neighborhoods, and local high-resolution Halo neighborhoods; high-resolution reference tokens use text and local Halo attention. Because low-resolution queries do not read high-resolution keys, the high-resolution branch cannot perturb the semantic anchor trajectory.",
+   "rationale": "The idea specifies the token groups, their permitted information sources, and the direction of communication. It also explains the important consequence of that topology: high-resolution processing cannot destabilize the global semantic trajectory. Although the description is somewhat system-specific, it captures a transferable principle about directed cross-scale attention and semantic anchoring.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Sparse attention becomes computationally practical when tokens are reordered so that each low-resolution parent cell owns a contiguous group of its child high-resolution tokens. A compressed-sparse-row attention kernel can then operate on regular key-index ranges without materializing a full square attention matrix. An inverse permutation restores the original token order after computation, allowing implementation efficiency to remain separate from the intended cross-resolution connectivity.",
+   "rationale": "The idea connects a semantic attention pattern to an efficient memory layout: grouping related tokens converts irregular neighborhoods into regular index ranges that specialized kernels can process. The role of the inverse permutation is explicit, and the explanation makes clear that implementation details need not dictate the desired connectivity. This is a broadly useful principle for efficient sparse attention.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A pretrained low-resolution diffusion editor can serve as a frozen semantic anchor while a newly introduced high-resolution branch is adapted with low-rank adapters. During training, both branches process independently noised states, but flow-matching velocity regression is applied only to the high-resolution output. This avoids an auxiliary cross-resolution consistency loss because the frozen branch provides the evolving low-resolution edit directly through the attention topology.",
+   "rationale": "The idea explains the roles of the frozen branch and the adapted branch, defines the training signal, and states why an auxiliary consistency loss is unnecessary. 'Low-rank adapters' is recognizable but also clarified by the functional description of adapting only the new branch. The insight transfers to frozen foundation models, parameter-efficient adaptation, and teacher-anchored multimodal training.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Progressive high-resolution editing can postpone expensive target-resolution computation until a low-resolution trajectory has established the global transformation. After a chosen prefix of denoising steps, the low-resolution state and predicted velocity are converted into an approximate clean latent, decoded to RGB, resized to the target resolution, re-encoded by the VAE, and re-noised to the corresponding high-resolution state. Subsequent joint denoising refines that lifted initialization within the editing model rather than delegating the final result to an external super-resolution cascade.",
+   "rationale": "The procedure is detailed and technically specific, but the underlying insight is clear: first resolve the edit at low cost and semantic scale, then lift that estimate into high resolution for refinement. The explanation identifies each necessary representation conversion, explains the role of the chosen denoising prefix, and contrasts the approach with a separate super-resolution cascade. A foreign reader could follow it without source-paper context.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

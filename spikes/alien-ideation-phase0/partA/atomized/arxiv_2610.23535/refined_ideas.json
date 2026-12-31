@@ -1,0 +1,52 @@
+{
+ "ratings": [
+  {
+   "idea": "Strong Conditional Transport (SCT) strengthens one-step diffusion-model edits by combining two target-directed terms: the residual difference between target- and source-prompt predictions, which captures the requested semantic contrast, and an attraction term proportional to the displacement from the current latent anchor to the target-conditioned prediction. The first term changes the prompt-conditioned behavior, while the second explicitly closes the gap between the current state and the target, providing a stronger update than a constant scaling of the prompt residual.",
+   "rationale": "The idea clearly identifies both components of the update, explains the distinct role of each component, and states why their combination is more effective than simply scaling the prompt residual. Although terms such as \u201clatent anchor\u201d are specific to diffusion editing, the surrounding explanation makes the mechanism understandable without relying on knowledge of the source paper.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A dual-noise-scale strategy can assign different roles to diffusion-model estimates: a higher-noise scale supplies a semantically strong transport field capable of producing large edits, while a lower-noise scale serves as a reference for assessing whether the higher-noise update direction is plausible. This role decomposition is useful in one-step generation, where an incorrect transport direction cannot be corrected by later denoising iterations.",
+   "rationale": "The mechanism and its motivation are clear, particularly the explanation of why agreement with a lower-noise estimate matters more for one-step generation. However, \u201cnoise scale\u201d and \u201ctransport field\u201d are domain-specific terms that are not explicitly defined, and the basis for regarding the higher-noise estimate as semantically strong remains somewhat asserted. A small clarification would make the insight more transferable.",
+   "quality": "medium",
+   "revised_idea": "A diffusion editing system can evaluate an update direction at two noise levels: use the higher-noise prediction to obtain a large semantic change, and use the lower-noise prediction as a plausibility reference for that direction. This division of labor is especially valuable for one-step generation because, without subsequent denoising steps, a wrong direction cannot be recovered."
+  },
+  {
+   "idea": "Cross-scale directional agreement provides a local reliability test for diffusion transport fields. If the normalized update vectors predicted at two noise scales have positive cosine similarity, their directions are treated as mutually consistent; otherwise, the higher-noise update is suppressed at that location. Applying the resulting agreement score to the transport field weakens only contradictory directions rather than uniformly reducing the strength of the entire edit.",
+   "rationale": "The idea defines the reliability test mathematically through normalized vectors and cosine similarity, explains how the resulting gate is applied, and clarifies the advantage over uniformly scaling the entire edit. It is self-contained and offers a transferable principle for validating predictions across scales or models.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "PreciseMask derives an edit region from attention already computed inside a diffusion U-Net, avoiding a separate segmentation network. Cross-attention maps for prompt tokens representing the edit target provide semantic seed evidence, while self-attention affinities define a graph over image patches. A confidence-weighted graph-Laplacian refinement then propagates semantic support across visually coherent structures without overriding patches that already have reliable cross-attention evidence.",
+   "rationale": "The method name is supported by a complete mechanism: prompt-token cross-attention supplies semantic seeds, self-attention defines visual connectivity, and confidence-weighted graph refinement spreads evidence without discarding strong direct observations. The explanation also makes clear why reusing U-Net attention is useful. Although graph-Laplacian refinement is technical, its role is sufficiently explained for the idea to stand alone.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "The spatial extent of a diffusion edit can be adapted to the concentration of its semantic support rather than fixed in advance. A normalized participation ratio distinguishes concentrated evidence, suitable for local attribute changes, from diffuse evidence, suitable for global transformations such as style or weather changes. Sorting support scores and choosing the smallest region reaching a prescribed cumulative mass produces an adaptive threshold that can be converted into a continuous soft mask.",
+   "rationale": "The idea presents a useful principle for adapting mask size to the spatial distribution of semantic evidence and explains the proposed thresholding procedure. Its main weakness is that the central quantity\u2014the normalized participation ratio\u2014is named but not defined, leaving readers to infer that it measures the effective number of locations contributing to the support.",
+   "quality": "medium",
+   "revised_idea": "The spatial extent of a diffusion edit can follow the concentration of its semantic support: concentrated evidence should produce a local mask, whereas diffuse evidence should support region-wide or global changes. A concentration measure such as the participation ratio, computed as the squared sum of support scores divided by the sum of their squares, can distinguish these cases, after which selecting the highest-scoring locations that contain a prescribed fraction of total support yields an adaptive mask."
+  },
+  {
+   "idea": "Selective-release composition combines spatial and directional reliability controls in latent diffusion editing. A transport vector is multiplied by both a direction-agreement gate and a soft spatial mask, so semantic change is released strongly only where the update is both plausible and relevant to the requested edit. The intermediate latent can then undergo a target-conditioned proximal refinement, and the original and refined latents are blended with the same mask to preserve regions outside the edit.",
+   "rationale": "The central composition rule is understandable and transferable: reliability and relevance jointly gate the semantic update, while masked blending preserves unaffected areas. However, \u201ctarget-conditioned proximal refinement\u201d is not defined, and the direction-agreement gate is only described by reference to the broader editing process. These omissions make the second half of the mechanism less self-contained.",
+   "quality": "medium",
+   "revised_idea": "Selective-release composition gates a latent transport vector by both a directional-reliability score and a soft spatial relevance mask, allowing a strong semantic change only where the update is both plausible and pertinent to the requested edit. After the gated update, a small correction toward the target-conditioned model prediction can clean up the result, while masked blending with the original latent preserves regions outside the intended edit."
+  },
+  {
+   "idea": "Quadratic masking of a strong latent transport field provides conservative behavior near uncertain edit boundaries. When a soft spatial mask is only partially open, the primary semantic transport decreases faster than a smaller proximal cleanup term; in confidently selected regions where the mask approaches one, the semantic update is retained. This separates aggressive content transformation from boundary-preserving refinement without requiring a hard, discontinuous mask.",
+   "rationale": "The idea captures a valuable boundary-control principle and explains why a nonlinear mask is preferable to a hard mask. Nevertheless, the relationship described as \u201cquadratic masking\u201d is not stated explicitly: readers are not told that the primary transport is weighted by the square of the mask while the cleanup term is weighted linearly. The term \u201cproximal cleanup term\u201d also remains undefined.",
+   "quality": "medium",
+   "revised_idea": "Applying a squared soft mask to a strong semantic transport field while applying only a linear mask to a smaller cleanup correction suppresses uncertain boundary changes more strongly than the cleanup itself. Thus, locations with mask value near one retain the main transformation, whereas partially open locations receive conservative refinement, avoiding discontinuities at edit boundaries."
+  },
+  {
+   "idea": "Paired stochastic estimates can make prompt-based diffusion editing less sensitive to random noise. The same noised latent samples are evaluated under source and target prompts, and the native predictions are converted into clean-latent estimates using the scheduler appropriate to the backbone. Because the conversion can handle epsilon, flow, or velocity parameterizations, the editing framework can operate across diffusion backbones without requiring latent inversion or additional model training.",
+   "rationale": "The idea clearly explains the pairing of source and target evaluations, the purpose of converting noisy predictions into clean-latent estimates, and the resulting benefit for noise robustness and backbone compatibility. However, \u201cnative predictions,\u201d \u201cscheduler,\u201d and the three parameterizations are important technical terms that are named rather than explained, making the central conversion mechanism less accessible to a reader outside diffusion modeling.",
+   "quality": "medium",
+   "revised_idea": "Prompt-based diffusion editing can reduce sensitivity to initial noise by evaluating the same noised latent under both source and target prompts and pairing the resulting predictions before comparing them. Converting each backbone's native noisy-output form\u2014such as predicted noise, a flow direction, or a velocity\u2014into an estimate of the clean latent using the corresponding sampling schedule enables the comparison without latent inversion or additional training."
+  }
+ ]
+}

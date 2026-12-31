@@ -1,0 +1,52 @@
+{
+ "ratings": [
+  {
+   "idea": "Selective sequential decomposition can reduce inter-object interference in multi-object text-to-image diffusion by jointly generating all but one requested object and then composing the remaining object in a second, context-conditioned pass. This preserves scene-level context while avoiding simultaneous competition among every object token for the diffusion model's limited representational and spatial capacity.",
+   "rationale": "The idea is self-contained and clearly states both the decomposition strategy and the mechanism by which it reduces interference. It explains why sequential composition is useful: the first pass establishes scene context, while the second avoids having every requested object compete simultaneously for model capacity. The term \"object token\" could be interpreted more explicitly, but its role in the stated argument is sufficiently understandable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Cross-attention maps from a pretrained text-to-image diffusion model can be converted into spatial preservation masks for image editing. For each already generated object, the attention map is min-max normalized, the normalized maps are averaged, and a threshold selects high-attention locations as occupied regions to preserve while lower-attention locations remain editable.",
+   "rationale": "This presents a complete and transferable mechanism for deriving editable and protected regions from an existing pretrained model. It defines how cross-attention becomes a preservation mask and clearly explains the relationship between high-attention regions and existing content. A reader can understand the idea without knowing details of the source system.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "An attention-based layout energy can steer a diffusion model toward regions that are available for editing. If the energy measures the fraction of a target object's cross-attention lying outside the editable mask, minimizing that energy through gradient updates of the noisy latent encourages the new object to form in free space rather than over existing content.",
+   "rationale": "The idea clearly defines the guidance energy, the optimization variable, and the intended effect on object placement. It connects a measurable cross-attention quantity to a general spatial-control principle, so it could transfer to other diffusion or attention-based generation systems. The phrase \"noisy latent\" is appropriate technical vocabulary in this context and does not prevent understanding.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Masked latent blending can preserve previously generated content during diffusion-based inpainting by combining the newly denoised latent in editable regions with the original noisy latent in preserved regions. Repeating this blend and the standard denoising update at every timestep allows an object to be inserted while continually restoring the scene outside its permitted editing area.",
+   "rationale": "The mechanism is explicit and directly links per-step latent blending to content preservation during inpainting. It explains which portions of the latent come from each source, why the blend is repeated, and what benefit this provides. Although highly specific to diffusion inpainting, the underlying insight about enforcing regional constraints throughout an iterative update is broadly transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Object-level interference during joint diffusion generation can be estimated by comparing each object's normalized cross-attention map with the average attention map of the other generated objects. A lower normalized difference indicates stronger spatial overlap and therefore greater competition or distortion risk for that object.",
+   "rationale": "The core idea is valuable and identifies an attention-overlap signal for estimating object interference. However, \"normalized difference\" is not defined, and the stated direction of the relationship is potentially confusing because stronger overlap normally produces a larger map difference when the difference is computed from non-overlapping regions. The metric should be identified more precisely as a dissimilarity whose inverse or negative is used to represent overlap.",
+   "quality": "medium",
+   "revised_idea": "Object-level interference during joint diffusion generation can be estimated from spatial overlap among normalized cross-attention maps: compute each object's dissimilarity from the average map of the other objects, then interpret smaller dissimilarity\u2014or equivalently larger normalized map similarity\u2014as greater competition and a higher risk of object distortion."
+  },
+  {
+   "idea": "A candidate for separate generation can be selected using both joint-generation interference and spatial composability. Joint difficulty can be represented by the minimum separation score among the jointly generated objects, while composability can be measured by the fraction of the candidate object's attention that falls in the editable region; multiplying these quantities yields a combined selection score.",
+   "rationale": "The idea identifies two useful criteria for deciding which object to generate separately, but the direction and definition of the \"separation score\" are unclear. The wording calls the minimum separation \"joint difficulty,\" even though a larger separation would ordinarily indicate less interference if separation is represented as dissimilarity. The multiplication rule also requires an explicit statement that both scores are normalized so that larger values consistently favor separation.",
+   "quality": "medium",
+   "revised_idea": "A candidate object can be selected for separate generation by combining two normalized criteria: the minimum pairwise dissimilarity among the attention maps of objects remaining in the joint-generation group, which indicates how much spatial interference they may cause, and the fraction of the candidate object's attention inside the editable region, which indicates how readily it can be composed with the existing scene. Selecting the candidate with the largest product favors objects that address substantial joint interference and are spatially composable."
+  },
+  {
+   "idea": "Conditional object composition can be implemented entirely at inference time without changing the weights of the underlying diffusion model. The process relies on attention-derived masks, gradient-based latent guidance, and masked inpainting, making it compatible with pretrained text-to-image and inpainting models.",
+   "rationale": "The idea clearly states its principal systems-level implication: object composition can be added as an inference-time procedure rather than requiring model retraining. It identifies the three main control mechanisms and explains their compatibility with pretrained models. Although the idea refers to techniques described elsewhere, each is named by its function rather than left as an unexplained method label.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Off-the-shelf object detectors can replace diffusion cross-attention when estimating object presence or location during decomposition. This provides an alternative signal for deciding which object to generate separately and where existing objects should be protected during composition.",
+   "rationale": "The idea proposes a meaningful alternative to attention-based spatial estimation and connects it to two concrete decisions in an object-decomposition workflow. However, it assumes that detector outputs can directly indicate both presence and a spatial region to protect, whereas detectors commonly provide bounding boxes, confidence scores, and sometimes masks. The required conversion from detector outputs to editable or protected regions should be stated.",
+   "quality": "medium",
+   "revised_idea": "Pretrained object detectors can provide presence, confidence, and spatial location estimates as an alternative to diffusion cross-attention when planning multi-object generation. Their bounding boxes or segmentation masks can be converted into protected regions around existing objects and used with attention-based signals to identify an object that should be generated separately and composed afterward."
+  }
+ ]
+}

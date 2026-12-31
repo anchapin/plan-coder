@@ -1,0 +1,52 @@
+{
+ "ratings": [
+  {
+   "idea": "Multimodal diffusion transformers can be analyzed through a four-quadrant decomposition of their self-attention matrix: text-to-text attention models prompt relationships, text-to-vision attention lets text queries inspect visual tokens, vision-to-text attention associates visual regions with semantic prompt tokens, and vision-to-vision attention models relationships among spatial or spatiotemporal visual tokens. This decomposition exposes distinct pathways for semantic conditioning and structural preservation within a unified attention operation.",
+   "rationale": "The idea clearly defines four functional attention pathways, explains the role of each, and identifies why the decomposition matters. Although the phrase \"four-quadrant decomposition\" is a conceptual organization rather than a literal geometric partition of every attention implementation, the mechanism is sufficiently understandable and transferable to researchers working on multimodal transformers.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Training-free editing of a multimodal diffusion transformer can preserve source structure by replacing the target visual queries and keys with source visual queries and keys while retaining the target prompt's text queries and keys. Visual-to-visual attention then retains source layout and motion relationships, whereas vision-to-text attention allows visual regions to acquire the new semantics specified by the target prompt.",
+   "rationale": "The proposed mechanism and its purpose are understandable, but the meaning of \"source\" and \"target\" is implicit, and the idea assumes familiarity with how queries and keys determine attention. Clarifying that the source and target are separate generation trajectories and naming the two affected attention pathways would make the claim more self-contained.",
+   "quality": "medium",
+   "revised_idea": "In a multimodal diffusion transformer, training-free editing can replace visual-token queries and keys from the target generation with timestep-matched queries and keys recorded during source generation or inversion, while leaving the target prompt's text features unchanged. The resulting vision-to-vision pathway carries source spatial or motion structure, while the vision-to-text pathway combines source visual regions with the target prompt's new semantics."
+  },
+  {
+   "idea": "Replacing query and key features is an efficient substitute for directly editing selected quadrants of a multimodal attention matrix. Because visual queries and visual keys jointly determine both vision-to-text and vision-to-vision attention, replacing both components can preserve source structure and accept a new prompt without materializing the full attention matrix, making the approach compatible with memory-efficient attention kernels such as FlashAttention.",
+   "rationale": "The idea explains why feature replacement affects the relevant attention pathways, avoids full attention-matrix construction, and connects the mechanism to broadly useful memory-efficient implementations. FlashAttention is named but explicitly characterized as a memory-efficient attention kernel, so it does not function as an unexplained crutch.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A unified multimodal attention architecture removes the explicit modular separation between text conditioning and image or video self-attention found in U-Net diffusion models. Consequently, editing methods designed around separately manipulating cross-attention and self-attention cannot be transferred directly; they must instead identify and control functional pathways within the unified text-and-visual attention operation.",
+   "rationale": "The architectural distinction and its consequence for editing are clearly stated, but U-Net, cross-attention, and self-attention are not defined for readers outside diffusion modeling. The claim also needs a slight qualification: such methods may provide useful intuitions, but their implementation cannot be transferred unchanged.",
+   "quality": "medium",
+   "revised_idea": "Unlike U-Net diffusion models, which typically separate text-conditioning cross-attention from image or video self-attention, multimodal diffusion transformers compute attention jointly over text and visual tokens. Editing recipes built around manipulating those separate modules therefore do not transfer unchanged; they must instead identify and control functional pathways within the unified attention operation."
+  },
+  {
+   "idea": "Source attention features for diffusion editing can be recorded either during generation of a synthetic source or during inversion of a real image or video into the diffusion latent trajectory. The recorded visual queries and keys must be indexed by diffusion timestep because their representations evolve throughout denoising, and the corresponding timestep-specific features should be reused when generating the edited target.",
+   "rationale": "The idea identifies two sources of reusable features, explains why timestep indexing is necessary, and specifies how the features should be reused. Inversion is explained in context as mapping a real input into a diffusion latent trajectory, making the idea largely self-contained.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Diffusion editing can apply structural feature replacement only during an early portion of denoising and then return to the model's unmodified attention later in the trajectory. Early replacements establish source-derived spatial or temporal organization and incorporate the requested edit, while later native denoising steps refine the result and allow the target content to become coherent.",
+   "rationale": "This presents a clear transferable design principle with both its mechanism and rationale: early structural conditioning followed by native refinement. It explains the roles of the two phases without depending on a named method or an unspecified antecedent.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Visual query-and-key replacement extends from images to videos because video diffusion tokens encode both spatial and temporal relationships. Preserving source visual-to-visual attention can retain cross-frame appearance, object identity, position, and motion trajectories, while allowing the target text to change semantic attributes without requiring a completely new spatiotemporal structure to be generated.",
+   "rationale": "The idea explains why the same feature-replacement principle applies to video as to images, identifies the structural information carried by video tokens, and distinguishes structural preservation from semantic modification. It is a coherent and potentially transferable insight.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Global attention-feature replacement in diffusion editing offers a simple way to preserve content but lacks localized control: because the operation can affect all visual tokens, regions that should remain unchanged may also be modified. Mask-based or region-specific editing would require explicitly constraining which visual tokens receive source-derived queries and keys rather than merely adjusting the replacement schedule.",
+   "rationale": "The idea clearly states the tradeoff between global structure preservation and localized editability, then explains how region-specific control would need to be implemented. Although it focuses on a limitation and extension of the replacement strategy, the underlying insight remains substantive and transferable.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

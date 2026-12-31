@@ -1,0 +1,52 @@
+{
+ "ratings": [
+  {
+   "idea": "Paired furnished\u2013empty room images provide same-scene supervision for geometry-preserving defurnishing: a masked furnished photograph is paired with the corresponding photograph of the same room without furniture, so the learning target specifies both what must be removed and which visible surfaces, boundaries, and textures must be reconstructed in its place.",
+   "rationale": "This clearly states the supervision signal, the role of the mask, and the two things the target must encode: object removal and reconstruction of the exposed scene. It is understandable without paper-specific context and transfers naturally to paired image translation, inpainting, and scene-editing tasks.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Low-Rank Adaptation can specialize a large prompt-based image editor without changing the underlying generative model: the original weights remain frozen while trainable low-rank matrices learn a task-specific behavioral shift, allowing a compact adapter to represent localized editing behavior such as furniture removal and room-surface reconstruction.",
+   "rationale": "The idea defines Low-Rank Adaptation's mechanism, identifies which parameters are trained and frozen, explains the compactness benefit, and gives a concrete application. It is self-contained and readily applicable to parameter-efficient adaptation in other large generative models.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Differential guidance biases a generative editing model to concentrate modifications within masked regions rather than applying changes indiscriminately across the full image. For localized tasks such as object removal, this provides an explicit training signal that separates regions requiring reconstruction from regions intended to remain unchanged.",
+   "rationale": "Although \u201cdifferential guidance\u201d is a technical label, the idea explains its effect and purpose clearly enough: it distinguishes masked regions that should change from unmasked regions that should remain stable. This is a transferable mechanism for localized image synthesis, although the exact formulation of the guidance term may still be paper-specific.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Aligned before-and-after image pairs can teach implicit geometric preservation without depth maps, normal maps, or a persistent 3D representation. By learning how the same scene changes when an object is removed, a model can infer regularities involving wall\u2013floor intersections, perspective convergence, surface continuity, and background structure directly from visual correspondence.",
+   "rationale": "The idea contrasts explicit geometric supervision with learned geometric regularities and explains how aligned pairs supply the relevant correspondence signal. Its examples make the mechanism understandable, and the insight generalizes to image-based models that learn structure from paired observations.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A prompt-based room editor can use a mask both to identify the region requiring modification and as an explicit visual cue to the generative model. Combining a magenta visualization of masked pixels with an instruction to remove the masked objects and preserve unmarked areas creates a simple mask-and-language interface for local inpainting.",
+   "rationale": "The central mechanism is understandable: the same mask defines the editing region and is rendered in the image as an input cue alongside natural-language instructions. However, emphasis on the particular magenta visualization makes the idea more procedural and source-specific than necessary; the transferable principle is the use of a visually marked mask to combine spatial and semantic control.",
+   "quality": "medium",
+   "revised_idea": "A prompt-based image editor can combine spatial and semantic control by rendering a segmentation mask directly into the input image as a colored visual cue while using language instructions to specify both the desired edit and the regions to preserve. This mask-and-language interface lets one model condition on where and what to edit without requiring a separate user interface for each operation."
+  },
+  {
+   "idea": "Adapting a distilled diffusion model with a small task-specific LoRA preserves a short inference process: the frozen base model can generate an edit in four diffusion steps while the adapter redirects its behavior toward room defurnishing, avoiding the computational burden of a large iterative sampling procedure.",
+   "rationale": "This is self-contained and explains how parameter-efficient adaptation and a reduced-step diffusion process work together. It identifies the base model as frozen, the adapter as task-specific, and the practical benefit as lower inference cost, making the insight applicable beyond room editing.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Image-only generative editing can learn image-space geometric regularities but does not inherently maintain a persistent representation of the environment. Consequently, such a method may reconstruct structural cues visible in one viewpoint without guaranteeing that the reconstructed room is consistent across multiple viewpoints or over time.",
+   "rationale": "This is a clear, transferable distinction between learning visual geometry and maintaining an explicit, temporally persistent scene representation. It states the limitation and its practical consequence without depending on unstated details from the source paper.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A lightweight geometry-aware image editor can function as one stage in a larger augmented- or mixed-reality pipeline rather than as a complete scene-reconstruction system. Such modular use separates tasks such as generating an empty-room asset from explicit depth estimation, multi-view synchronization, virtual-object placement, and persistent scene management.",
+   "rationale": "The idea explains the modular architecture, names the responsibilities that belong to other pipeline components, and clarifies why separating them is useful. It is a broadly transferable systems-design insight for mixed-reality and augmented-reality applications.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}

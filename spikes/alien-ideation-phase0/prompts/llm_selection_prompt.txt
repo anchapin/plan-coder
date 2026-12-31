@@ -1,0 +1,25 @@
+<task_description>
+You are selecting super-atoms (high-level research concepts) to form a coherent and novel research methodology.
+
+Given a list of available super-atoms, select {n_select} that work together as components of a unified research approach.
+</task_description>
+
+<available_super_atoms>
+{super_atoms_list}
+</available_super_atoms>
+
+<selection_criteria>
+- Coherence: selected atoms should logically connect into a plausible methodology.
+- Novelty: prefer combinations that are likely to create a novel methodology, one that no scientist would have thought of before.
+- Completeness: together, the selected atoms should suggest a complete research approach.
+</selection_criteria>
+
+<output_format>
+Return only a valid JSON object:
+{{
+  "reasoning": "Brief explanation of why these super-atoms work together",
+  "selected_ids": [id1, id2, id3, ...]
+}}
+
+The selected_ids must be exact cluster IDs from the available list.
+</output_format>

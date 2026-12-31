@@ -1,0 +1,82 @@
+{
+ "ratings": [
+  {
+   "idea": "A grey-box building model uses simplified, interpretable heat-balance equations to represent thermal dynamics while avoiding the data and configuration burden of a detailed building simulation. In a two-state resistance-capacitance formulation, one state represents the building envelope and the other represents room air; thermal resistances describe how heat flows between these states and the surroundings, while thermal capacitances describe their ability to store heat.",
+   "rationale": "The idea is self-contained and clearly explains the physical states, the role of resistances and capacitances, and the trade-off between interpretability and simulation burden. It is transferable beyond buildings to other systems that can be approximated as coupled thermal storage and transfer elements.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Resistance-capacitance thermal models can be calibrated locally through nonlinear optimization by minimizing the normalized mismatch between simulated and measured indoor temperatures. Unknown thermal resistances, capacitances, and heat-gain distribution coefficients are identified separately for each building zone, producing a compact parameterization of that zone's physical behavior.",
+   "rationale": "The calibration mechanism and its purpose are understandable without the source paper: an optimizer adjusts physically interpretable parameters to reduce disagreement with measurements. Although the exact normalization formula is unspecified, that omission does not prevent a foreign reader from understanding the transferable insight that sparse temperature observations can identify a compact zone-level thermal model.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Local physical parameters from differently sized building zones can be aggregated into a shared physical model by normalizing thermal resistances with relevant surface areas and thermal capacitances with associated thermal volumes. This permits a common thermal representation to encode cross-building heat-storage and heat-transfer patterns without averaging incompatible raw parameter scales.",
+   "rationale": "The idea explains both the normalization mechanism and why it matters: scale-adjusted parameters can be compared across zones of different sizes. The principle generalizes to parameter transfer across heterogeneous physical systems and avoids the misleading effects of directly averaging quantities with incompatible units or scales.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A physics-informed neural network can use a grey-box simulator as a soft training constraint by combining a data-fidelity term with a physics-consistency term. The data term penalizes disagreement with measured targets, while the physics term penalizes disagreement with outputs from the physical simulator, allowing predictions to remain plausible even when measured data are sparse or biased.",
+   "rationale": "This is a complete, transferable description of combining observational and physics-based supervision. It defines the two loss components, explains their respective roles, and states the practical benefit under sparse or biased data without relying on unexplained method terminology.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Physical-simulator outputs and neural-network targets should undergo compatible normalization before their discrepancies are combined in a loss function. Applying the same output scaling convention to both quantities prevents differences in numerical scale from causing the physics-consistency term to dominate or disappear relative to the measurement-error term.",
+   "rationale": "The idea clearly identifies the mechanism\u2014common output scaling\u2014and the reason it matters\u2014keeping the two loss terms numerically comparable. The guidance is broadly applicable to any hybrid model that combines predictions from heterogeneous sources in an objective function.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Federated learning across non-identically distributed building sensors can be stabilized with a proximal penalty that constrains each client's locally optimized parameters to remain near the current shared parameters. The FedProx-style objective adds a weighted Euclidean distance between local and global parameters to the local data and physics losses, reducing client drift while still permitting building-specific adaptation.",
+   "rationale": "The proximal regularization mechanism is explained directly rather than delegated to the FedProx name, and its purpose\u2014limiting client drift under non-identical data distributions\u2014is clear. The idea is transferable to other federated learning settings involving heterogeneous clients.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A federated server can aggregate client model updates by weighting each update according to the client's number of training sequences. Applying a sample-count-weighted average of parameter deltas lets clients with more observations contribute proportionally more to the shared update while ensuring that only model changes, rather than raw sensor records, are communicated.",
+   "rationale": "The aggregation rule, weighting basis, and privacy-preserving communication pattern are all explicit. The insight is usable in other federated systems, although sample-count weighting can be affected by differences in data quality or correlation; that caveat does not undermine the stated mechanism.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Client-specific standardization is a practical mechanism for training a shared neural network on heterogeneous sensor streams. Each participant separately centers and scales its measurements before creating training examples, allowing differences in typical indoor temperature, solar gain, HVAC operation, and other input distributions to be handled without requiring all clients to share their raw data distributions.",
+   "rationale": "The idea defines client-specific standardization and clearly connects it to the reduction of cross-client distribution shifts without raw-data sharing. It is a broadly applicable representation-learning insight, though deployment would also require each client to apply its stored statistics consistently at inference time.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Sliding historical windows convert time-series observations into supervised next-step prediction examples. For example, a sequence covering three hours of seven-minute? variables at 15-minute intervals can train a model to predict indoor temperature at the next 15-minute step, turning temporal monitoring into a standard sequence-to-one regression problem.",
+   "rationale": "The core insight about converting temporal monitoring into supervised sequence-to-one examples is clear and transferable. However, the phrase \"seven-minute? variables\" is malformed and makes the example's window length and variable count ambiguous, so the idea is not fully self-contained as written.",
+   "quality": "medium",
+   "revised_idea": "Sliding historical windows transform time-series observations into supervised next-step prediction examples: measurements from a sequence of preceding intervals are used as inputs, and the target is the indoor temperature at the next sampling time. This recasts temporal forecasting as a standard sequence-to-one regression task while preserving temporal order in each example."
+  },
+  {
+   "idea": "Recurrent architectures such as stacked LSTM layers can learn delayed thermal responses from sequences of weather, occupancy-related gains, HVAC actions, and temperature measurements. Their memory mechanism is useful when the effect of an intervention persists across several time steps, while normalization and dropout can control internal-scale variation and overfitting.",
+   "rationale": "The idea explains why recurrent state is useful for delayed effects and identifies the roles of normalization and dropout. Although it is specific to thermal forecasting, it transfers to other sequence-modeling problems involving persistent interventions and delayed responses.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Hybrid physical-data models can separate structural knowledge from learned residual dynamics by keeping the thermal equations in an explicit simulator and using the neural network to fit patterns that the simplified simulator does not capture. In such a design, physics enters through the training objective rather than through specialized network connectivity, making the simulator interchangeable with other equation-based models.",
+   "rationale": "The separation of explicit structural dynamics from learned residuals is clearly stated, as is the distinction between physics imposed through training and physics hard-coded into network architecture. The interchangeability claim makes the design principle applicable to hybrid scientific models beyond buildings.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "Recursive multi-step forecasting reuses a model's prediction as an input to its next prediction step, allowing one trained next-step model to produce longer horizons without training a separate model for every horizon. This rollout propagates early errors forward and generally requires assumptions or forecasts for future disturbance and control variables.",
+   "rationale": "The idea defines recursive forecasting, explains its efficiency benefit, and explicitly states its main limitations: error accumulation and the need to supply future exogenous inputs. These are important, transferable properties of multi-step time-series prediction.",
+   "quality": "strong",
+   "revised_idea": null
+  },
+  {
+   "idea": "A shared physical reference can coordinate federated clients whose operating data are heterogeneous: each client evaluates the common simulator using its own local weather, solar, internal-gain, HVAC, and adjacent-zone inputs, while every client optimizes against the same globally aggregated physical structure. This combines shared thermal knowledge with client-specific operating conditions without centralizing raw measurements.",
+   "rationale": "The idea clearly distinguishes the shared model structure from client-specific inputs and explains how that separation supports heterogeneous operating conditions without centralizing measurements. It is a coherent and transferable form of federated physical-model coordination.",
+   "quality": "strong",
+   "revised_idea": null
+  }
+ ]
+}
